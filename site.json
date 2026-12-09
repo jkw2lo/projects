@@ -5,6 +5,7 @@
   "headline": "Small, careful apps for the things I actually do.",
   "intro": "I design and build web apps for my own life: learning languages, planning trips and weeks, cooking, writing and making things by hand. Each one started with a problem I had, and most run in the browser with no installing.",
   "github": "https://github.com/jkw2lo",
+  "contact": "https://linkedin.com/in/jenniferkwlo",
 
   "featured": ["learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "groundwork_habits_tasks"],
 
@@ -37,7 +38,7 @@
     { "repo": "ring-shortlist", "group": "home" },
     { "repo": "off-script", "group": "home" },
     { "repo": "magpie", "group": "home", "local": "A Chrome extension, not in the Web Store yet" },
-    { "repo": "photobook_studio", "group": "making" },
+    { "repo": "photobook_studio", "group": "making", "links": [{ "label": "Japanese Teas poster", "url": "outputs/japanese-teas-poster.pdf" }] },
     { "repo": "background-studio", "group": "making", "local": "A Mac app, not published yet" }
   ]
 }
