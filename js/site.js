@@ -10,7 +10,7 @@
                         mode, a form for adding to it)
      ./#stats           views, for the signed-in owner only
 
-   The home page also has a timeline of when each project was built, from timeline.json
+   The home page also has a timeline of the month each project started, from timeline.json
    (made from commit history by tools/timeline.mjs, which a workflow runs daily).
 
    Edit mode signs in to GitHub and makes the text editable in place; Save commits the
@@ -107,6 +107,8 @@
       document.getElementById("footName").textContent = "© " + new Date().getFullYear() + " " + s.name;
     }
     if (s.github) document.getElementById("navGithub").href = s.github;
+    var contact = safeUrl(str(s.contact, 300), location.href);
+    if (contact) document.getElementById("navContact").href = contact;
     return Promise.all((s.projects || []).map(function (entry) {
       var repo = String(entry.repo || "");
       if (!/^[A-Za-z0-9._-]+$/.test(repo)) return null;
@@ -121,6 +123,9 @@
           var name = str(d.name, 60) || repo;
           return {
             repo: repo, d: d, base: base, name: name, slug: slugify(name), group: entry.group || "", local: local,
+            // extra buttons on the project page, e.g. a finished file the app made
+            links: list(entry.links, 3).map(function (l) { return { label: str(l && l.label, 40), url: safeUrl(str(l && l.url, 300), location.href) }; })
+              .filter(function (l) { return l.label && l.url; }),
             accent: accent, ink: inkOn(accent), url: local ? "" : "https://jkw2lo.github.io/" + repo + "/"
           };
         });
@@ -133,6 +138,7 @@
     navLinks();
     route();
     window.addEventListener("hashchange", route);
+    startNudge();
   }).catch(function () {
     main.innerHTML = '<p class="loading wrap">Something went wrong loading the projects. Try again in a moment.</p>';
   });
@@ -287,6 +293,11 @@
   }
 
   // ---------- a project ----------
+  function extraLinks(p) {
+    return p.links.map(function (l) {
+      return '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + OUT + "</a>";
+    }).join("");
+  }
   function renderProject(p) {
     lastSlug = p.slug;
     var d = p.d, screens = list(d.screens, 3), i = all.indexOf(p);
@@ -294,7 +305,7 @@
     document.title = p.name + " · " + brand();
     var f = d.facts || {};
     var facts = ["worksOn", "data", "builtWith"].map(function (k) { return [str(f[k], 40), ed(p.repo, "facts." + k)]; })
-      .concat([[built(p) || (str(f.started) ? "Since " + str(f.started, 20) : ""), ""]]).filter(function (x) { return x[0]; });
+      .concat([[built(p) || (str(f.started) ? "Started " + str(f.started, 20) : ""), ""]]).filter(function (x) { return x[0]; });
     var problem = str(d.problem, 100) || (d.problem && str(d.problem.headline, 100)) || "";
     var problemPath = typeof d.problem === "string" ? "problem" : "problem.headline";
     var stats = list(d.stats, 3).map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return x.s && str(x.s.value); });
@@ -317,8 +328,8 @@
         (str(d.tagline) ? '<p class="tagline"' + ed(p.repo, "tagline") + ">" + esc(str(d.tagline, 60)) + "</p>" : "") +
         (str(d.pitch) ? '<p class="pitch"' + ed(p.repo, "pitch") + ">" + esc(str(d.pitch, 200)) + "</p>" : "") +
         (p.url ? '<div class="p-actions"><a class="btn accent" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener">Open the app ' + OUT + "</a>" +
-          '<a class="btn" href="https://github.com/jkw2lo/' + esc(p.repo) + '">Source</a></div>'
-          : '<p class="p-local">' + esc(p.local) + "</p>") +
+          '<a class="btn" href="https://github.com/jkw2lo/' + esc(p.repo) + '">Source</a>' + extraLinks(p) + "</div>"
+          : '<p class="p-local">' + esc(p.local) + "</p>" + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
         (facts.length ? '<ul class="p-facts">' + facts.map(function (x) { return "<li" + x[1] + ">" + esc(x[0]) + "</li>"; }).join("") + "</ul>" : "") +
       "</div>" +
       (screens[0] ? '<div class="frame' + (screens[0].frame === "phone" ? " phone" : "") + '">' + img(p, screens[0], "eager") + "</div>" : "") +
@@ -366,90 +377,37 @@
   }
 
   // ---------- timeline ----------
+  // One row per month, listing the projects started that month. Only the first day of work
+  // counts: later commits are often screenshots or small fixes, so they'd overstate the work.
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var utc = function (s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); };
+  var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var monthOf = function (s) { return MON[+s.slice(5, 7) - 1]; };
-  var dayOf = function (s) { return monthOf(s) + " " + +s.slice(8, 10); };
-  function span(a, b) {
-    if (a === b) return dayOf(a);
-    if (a.slice(0, 7) === b.slice(0, 7)) return dayOf(a) + " – " + +b.slice(8, 10);
-    return dayOf(a) + " – " + dayOf(b) + (a.slice(0, 4) === b.slice(0, 4) ? "" : " " + b.slice(0, 4));
-  }
-  // the "built" fact on a project page: still being worked on, or the months it took
+  // the "started" fact on a project page
   function built(p) {
     var t = timeline && timeline.projects[p.repo];
-    if (!t) return "";
-    var y = t.last.slice(0, 4);
-    if (Date.now() - utc(t.last) < 21 * 864e5) return "Since " + monthOf(t.first) + " " + t.first.slice(0, 4);
-    if (t.first.slice(0, 7) === t.last.slice(0, 7)) return "Built " + monthOf(t.last) + " " + y;
-    return "Built " + monthOf(t.first) + (t.first.slice(0, 4) === y ? "" : " " + t.first.slice(0, 4)) + " – " + monthOf(t.last) + " " + y;
+    return t && t.first ? "Started " + monthOf(t.first) + " " + t.first.slice(0, 4) : "";
   }
-  // rough words for the simple view: "Early Sep", "about 3 weeks"
-  function roughStart(s) { var d = +s.slice(8, 10); return (d <= 10 ? "Early " : d <= 20 ? "Mid " : "Late ") + monthOf(s); }
-  function roughLength(t) {
-    if (Date.now() - utc(t.last) < 21 * 864e5 && utc(t.last) - utc(t.first) > 14 * 864e5) return "ongoing";
-    var days = Math.round((utc(t.last) - utc(t.first)) / 864e5) + 1;
-    if (days === 1) return "a day";
-    if (days <= 5) return "a few days";
-    if (days <= 10) return "about a week";
-    if (days <= 45) return "about " + Math.round(days / 7) + " weeks";
-    return "about " + Math.round(days / 30) + " months";
-  }
-  var tlDetail = false;
-  main.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-tl]");
-    if (!b) return;
-    tlDetail = b.dataset.tl === "detail";
-    var old = document.getElementById("timeline");
-    old.outerHTML = timelineSection();
-    document.getElementById("timeline").querySelector("[data-tl]").focus({ preventScroll: true });
-  });
   function timelineSection() {
     var rows = all.map(function (p) { return { p: p, t: timeline && timeline.projects[p.repo] }; })
-      .filter(function (r) { return r.t && r.t.first && r.t.last; })
-      .sort(function (a, b) { return a.t.first < b.t.first ? -1 : a.t.first > b.t.first ? 1 : a.t.last < b.t.last ? -1 : 1; });
+      .filter(function (r) { return r.t && r.t.first; })
+      .sort(function (a, b) { return a.t.first < b.t.first ? -1 : a.t.first > b.t.first ? 1 : 0; });
     if (!rows.length) return "";
-    var lo = rows[0].t.first, hi = rows.reduce(function (m, r) { return r.t.last > m ? r.t.last : m; }, "");
-    var start = Date.UTC(+lo.slice(0, 4), +lo.slice(5, 7) - 1, 1);
-    var end = Date.UTC(+hi.slice(0, 4), +hi.slice(5, 7), 1);
-    var at = function (t) { return ((t - start) / (end - start) * 100).toFixed(3) + "%"; };
-    var dayW = (864e5 / (end - start) * 100).toFixed(3) + "%";
     var months = [];
-    for (var m = new Date(start); m < end; m.setUTCMonth(m.getUTCMonth() + 1)) months.push(new Date(m));
-    var lines = months.slice(1).map(function (m) { return '<span class="tl-line" style="left:' + at(+m) + '"></span>'; }).join("");
-    var axis = months.map(function (m, i) {
-      var label = MON[m.getUTCMonth()] + (i === 0 || m.getUTCMonth() === 0 ? " " + m.getUTCFullYear() : "");
-      return '<span style="left:' + at(+m) + '">' + label + "</span>";
-    }).join("");
-    var howLong = months.length === 1 ? "one month" : months.length + " months";
-    var head = '<section class="wrap timeline' + (tlDetail ? " detail" : "") + '" id="timeline" aria-labelledby="timelineTitle">' +
-      '<div class="section-title"><h2 id="timelineTitle">Timeline</h2>' +
-        '<button type="button" class="tl-toggle" data-tl="' + (tlDetail ? "simple" : "detail") + '">' + (tlDetail ? "Simpler view" : "Show each day") + "</button></div>" +
-      '<p class="section-sub">' + (tlDetail
-        ? rows.length + " projects over " + howLong + ", from each one’s commit history. Each mark is a day of work."
-        : "Roughly when each project started and how long it took.") + "</p>" +
-      '<div class="tl"><div class="tl-head" aria-hidden="true"><span></span><div class="tl-axis">' + axis + "</div><span></span></div>";
-    if (!tlDetail) {
-      return head + '<ol class="tl-rows">' + rows.map(function (r) {
-        var t = r.t, left = utc(t.first), right = utc(t.last) + 864e5;
-        return '<li class="tl-row"' + vars(r.p) + '><a class="tl-name" href="#' + r.p.slug + '">' + esc(r.p.name) + "</a>" +
-          '<div class="tl-track" aria-hidden="true">' + lines +
-            '<span class="tl-span" style="left:' + at(left) + ";width:calc(" + at(right) + " - " + at(left) + ')"></span></div>' +
-          '<span class="tl-meta">' + roughStart(t.first) + " · " + roughLength(t) + "</span></li>";
-      }).join("") + "</ol></div></section>";
-    }
-    return head +
-      '<ol class="tl-rows">' + rows.map(function (r) {
-        var t = r.t, days = Object.keys(t.days || {}).sort();
-        var ticks = days.map(function (d) {
-          var n = t.days[d];
-          return '<i style="left:' + at(utc(d)) + ";width:" + dayW + '" title="' + dayOf(d) + ": " + n + (n === 1 ? " commit" : " commits") + '"></i>';
-        }).join("");
-        return '<li class="tl-row"' + vars(r.p) + '><a class="tl-name" href="#' + r.p.slug + '">' + esc(r.p.name) + "</a>" +
-          '<div class="tl-track" aria-hidden="true">' + lines +
-            '<span class="tl-bar" style="left:' + at(utc(t.first)) + ";width:calc(" + at(utc(t.last)) + " - " + at(utc(t.first)) + " + " + dayW + ')"></span>' + ticks + "</div>" +
-          '<span class="tl-meta">' + span(t.first, t.last) + " · " + t.commits + (t.commits === 1 ? " commit" : " commits") + "</span></li>";
-      }).join("") + "</ol></div></section>";
+    rows.forEach(function (r) {
+      var m = r.t.first.slice(0, 7), last = months[months.length - 1];
+      if (!last || last.m !== m) months.push(last = { m: m, rows: [] });
+      last.rows.push(r);
+    });
+    return '<section class="wrap timeline" id="timeline" aria-labelledby="timelineTitle">' +
+      '<div class="section-title"><h2 id="timelineTitle">Timeline</h2></div>' +
+      '<p class="section-sub">The month each project started.</p>' +
+      '<ol class="tl-months">' + months.map(function (g) {
+        return '<li class="tl-month"><h3>' + MONTH[+g.m.slice(5, 7) - 1] + " <span>" + g.m.slice(0, 4) + "</span></h3>" +
+          '<p class="tl-count">' + g.rows.length + (g.rows.length === 1 ? " project" : " projects") + "</p>" +
+          '<ul class="tl-list">' + g.rows.map(function (r) {
+            return '<li><a href="#' + r.p.slug + '"' + vars(r.p) + "><i></i>" + esc(r.p.name) + "</a></li>";
+          }).join("") + "</ul></li>";
+      }).join("") + "</ol></section>";
   }
 
   // ---------- editing the text in place ----------
@@ -1027,5 +985,46 @@
         });
       });
     }, function () { body('<p class="lead">Couldn’t load the sign-in library. Check the connection and try again.</p>'); });
+  }
+
+  // ---------- a nudge after a while ----------
+  // After two minutes of looking (only while the tab is in view), a small card suggests the
+  // resume and getting in touch. Once per visit; never in edit mode or on the stats page.
+  // On a local copy, ?nudge-now shows it after 3 seconds.
+  var NUDGE_AFTER = !LIVE && /[?&]nudge-now/.test(location.search) ? 3e3 : 120e3, NUDGE_KEY = "projects:nudged";
+  function startNudge() {
+    try { if (sessionStorage.getItem(NUDGE_KEY)) return; } catch (e) {}
+    var seen = 0, last = Date.now();
+    var timer = setInterval(function () {
+      var now = Date.now();
+      if (document.visibilityState === "visible") seen += now - last;
+      last = now;
+      var h = location.hash;
+      if (seen < NUDGE_AFTER || editing || h === "#stats" || h === "#resume") return;
+      clearInterval(timer);
+      showNudge();
+    }, 1000);
+  }
+  function showNudge() {
+    try { sessionStorage.setItem(NUDGE_KEY, "1"); } catch (e) {}
+    var contact = document.getElementById("navContact");
+    var el = document.createElement("aside");
+    el.className = "nudge";
+    el.setAttribute("aria-label", "Before you go");
+    el.innerHTML = '<button type="button" class="nudge-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6L6 18"/>') + "</button>" +
+      "<p><b>Thanks for looking around.</b> If you like what you see, here’s the short version of me, or a way to say hello.</p>" +
+      '<div class="p-actions">' +
+        (resume ? '<a class="btn solid" href="./#resume">See my resume</a>' : "") +
+        '<a class="btn cta" href="' + esc(contact.href) + '" target="_blank" rel="noopener">Get in touch</a></div>';
+    var close = function () {
+      el.classList.remove("in");
+      setTimeout(function () { el.remove(); }, 250);
+      document.removeEventListener("keydown", onKey);
+    };
+    var onKey = function (e) { if (e.key === "Escape") close(); };
+    el.addEventListener("click", function (e) { if (e.target.closest(".nudge-x, a")) close(); });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("in"); }); });
   }
 })();

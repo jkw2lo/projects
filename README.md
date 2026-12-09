@@ -10,7 +10,8 @@ Everything is in `site.json`:
 
 - `headline`, `intro`: the top of the home page.
 - `featured`: repos shown large, in order, above the grid (up to 4; also the resume's Selected projects). In edit mode the home page has a panel to add, remove and reorder them.
-- `projects`: every repo on the site, in grid order, each with a `group` (one of `groups`, which become the filter buttons). Remove a line to hide a project.
+- `projects`: every repo on the site, in grid order, each with a `group` (one of `groups`, which become the filter buttons). Remove a line to hide a project. An entry can add `"links": [{ "label": "…", "url": "…" }]` (up to 3): extra buttons beside Source on its page, for something the app made (Photobook Studio links `outputs/japanese-teas-poster.pdf`). Files like that live in `outputs/`.
+- `contact`: where the **Get in touch** button in the nav (and in the nudge, below) goes. A `mailto:` link works too.
 
 A project that doesn't have a Pages site (a Chrome extension, a Mac app, a private repo) gets `"local": "<how it runs>"` in its entry. Its overview, screenshots and `shots.json` then live in this repo under `local/<repo>/`, along with `days.json` (its commit days, for the timeline, taken from the project's own git history). Its page shows the `local` text where the Open button would be.
 
@@ -18,9 +19,13 @@ A project page lives at `#<slug>`, where the slug is the project's name in lower
 
 ## Timeline
 
-The home page ends with a timeline of when each project was built, from `timeline.json`. It starts simple: one bar per project with a rough start and length ("Mid Sep · about 2 weeks"). **Show each day** switches to a mark for every day with commits. `tools/timeline.mjs` makes that file from each repo's commit history, leaving out commits whose message mentions the overview. The Timeline workflow runs it every morning and commits the result when it changes; run it by hand from the Actions tab, or locally with `node tools/timeline.mjs`.
+The home page ends with a timeline: one row per month, listing the projects started that month. Only a project's first day of work counts, since later commits are often screenshots or small fixes and would make the work look bigger than it was. `tools/timeline.mjs` makes `timeline.json` from each repo's commit history, leaving out commits whose message mentions the overview. The Timeline workflow runs it every morning and commits the result when it changes; run it by hand from the Actions tab, or locally with `node tools/timeline.mjs`.
 
-A project page's "Built Sep – Oct 2026" (or "Since …" while it's still being worked on) comes from the same file.
+A project page's "Started Sep 2026" comes from the same file.
+
+## The nudge
+
+After two minutes of looking around (counted only while the tab is in view), a small card in the corner suggests the resume and Get in touch. It shows once per visit, and never on the resume or stats pages or in edit mode. On a local copy, `?nudge-now` shows it after 3 seconds.
 
 ## Editing the text
 
