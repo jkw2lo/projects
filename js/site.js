@@ -6,6 +6,7 @@
    Pages (one HTML file, routed by the hash):
      ./                 home: intro, featured projects, every project with filters
      ./#recipe-book     a project, laid out from its overview
+     ./#photobook-studio/japanese-teas-poster   something a project made, from its links in site.json
      ./#resume          the resume, from resume.json, with resume.pdf to download (in edit
                         mode, a form for adding to it)
      ./#stats           views, for the signed-in owner only
@@ -126,7 +127,12 @@
           return {
             repo: repo, d: d, base: base, name: name, slug: slugify(name), group: entry.group || "", local: local, here: here,
             // extra buttons on the project page, e.g. a finished file the app made
-            links: list(entry.links, 3).map(function (l) { return { label: str(l && l.label, 40), url: safeUrl(str(l && l.url, 300), location.href) }; })
+            // (with an "image", it's shown on a page of its own here rather than opened)
+            links: list(entry.links, 3).map(function (l) {
+              l = l || {};
+              var at = function (k) { return safeUrl(str(l[k], 300), location.href); };
+              return { label: str(l.label, 40), url: at("url"), image: at("image"), note: str(l.note, 200), alt: str(l.alt, 300) };
+            })
               .filter(function (l) { return l.label && l.url; }),
             examples: examples(entry.examples),
             accent: accent, ink: inkOn(accent), url: app || (local ? "" : "https://jkw2lo.github.io/" + repo + "/")
@@ -154,6 +160,7 @@
     else if (h === "resume" && resume) renderResume();
     else if (h === "resume" && isMe()) renderNoResume();
     else if (bySlug[h]) renderProject(bySlug[h]);
+    else if (outputAt(h)) renderOutput(outputAt(h));
     else renderHome(h);
     armEditor();
   }
@@ -245,17 +252,18 @@
     var gs = (site.groups || []).filter(function (g) { return used[g.id]; });
     // back from a featured project: show that one
     var was = featured.map(function (p) { return p.slug; }).indexOf(lastSlug);
-    if (was >= 0) reelAt = was;
+    if (was >= 0) homeReel.at = was;
+    reelNow = homeReel;
     main.innerHTML =
       '<section class="hero wrap">' +
         "<h1" + ed("@site", "headline") + ">" + accented(site.headline || "") + "</h1>" +
         (site.intro || editing ? "<p" + ed("@site", "intro") + ">" + esc(site.intro || "") + "</p>" : "") +
       "</section>" +
       (featured.length || editing ? '<section class="wrap sec first" aria-labelledby="featuredTitle">' +
-        secHead(++n, "featuredTitle", "Featured") + (editing ? featurePicker() : "") +
+        secHead(++n, "featuredTitle", "Featured") + (editing ? picker("featured") : "") +
         (featured.length ? reel(featured) : "") + "</section>" : "") +
       '<section class="wrap sec" id="work" aria-labelledby="workTitle">' +
-        secHead(++n, "workTitle", "All projects", all.length + " projects") +
+        secHead(++n, "workTitle", "All projects", all.length + " projects") + (editing ? picker("showFirst") : "") +
         (gs.length > 1 ? '<ul class="filters" aria-label="Filter by area">' +
           [["all", "All", all.length]].concat(gs.map(function (g) { return [g.id, g.label, used[g.id]]; })).map(function (f) {
             return '<li><button type="button" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + esc(f[1]) + '<span class="n">' + f[2] + "</span></button></li>";
@@ -278,25 +286,35 @@
     else window.scrollTo(0, 0);
     count(tagged("pf"));
   }
-  // the featured list, with any unsaved change from edit mode
-  var featuredRepos = function () { return list(pending["@site|featured"] || site.featured, 4); };
-  // edit mode: pick and order up to 4; it waits in `pending` like any other change
-  function featurePicker() {
-    var on = featuredRepos(), rest = all.filter(function (p) { return on.indexOf(p.repo) < 0; });
+  // the two lists picked by hand, with any unsaved change from edit mode: the featured projects, and the
+  // ones that come first among all projects (in the grid, in each filter, and in Previous / Next)
+  var PICKS = {
+    featured: { max: 4, note: "Shown large, in this order, and on your resume. Up to 4.", off: "Stop featuring" },
+    showFirst: { max: 99, note: "These come first below, in this order, and in each filter. Only you see this list.", off: "Don’t show first" }
+  };
+  function picked(key) { return list(pending["@site|" + key] || site[key], PICKS[key].max); }
+  var featuredRepos = function () { return picked("featured"); };
+  function ranked() {
+    var first = picked("showFirst");
+    return first.map(function (r) { return byRepo[r]; }).filter(Boolean).concat(all.filter(function (p) { return first.indexOf(p.repo) < 0; }));
+  }
+  // edit mode: pick and order one of those lists; it waits in `pending` like any other change
+  function picker(key) {
+    var on = picked(key), max = PICKS[key].max, rest = all.filter(function (p) { return on.indexOf(p.repo) < 0; });
     var btn = function (act, i, label, off) {
-      return '<button type="button" class="icon-btn" data-fp="' + act + '" data-i="' + i + '" aria-label="' + label + '" title="' + label + '"' + (off ? " disabled" : "") + ">" + ICON[act] + "</button>";
+      return '<button type="button" class="icon-btn" data-fp="' + act + '" data-fk="' + key + '" data-i="' + i + '" aria-label="' + label + '" title="' + label + '"' + (off ? " disabled" : "") + ">" + ICON[act] + "</button>";
     };
-    return '<div class="fp"><p class="fp-note">Shown large, in this order, and on your resume. Up to 4.</p><ol class="fp-list">' + on.map(function (r, i) {
+    return '<div class="fp"><p class="fp-note">' + PICKS[key].note + '</p><ol class="fp-list">' + on.map(function (r, i) {
         var p = byRepo[r];
         return '<li' + (p ? vars(p) : "") + '><b>' + esc(p ? p.name : r) + '</b><span class="rf-moves">' +
-          btn("up", i, "Move up", i === 0) + btn("down", i, "Move down", i === on.length - 1) + btn("remove", i, "Stop featuring") + "</span></li>";
+          btn("up", i, "Move up", i === 0) + btn("down", i, "Move down", i === on.length - 1) + btn("remove", i, PICKS[key].off) + "</span></li>";
       }).join("") + "</ol>" +
-      (on.length < 4 ? '<label class="fp-add"><span>Add a project</span><select data-fp-add><option value="">Choose…</option>' +
+      (on.length < max && rest.length ? '<label class="fp-add"><span>Add a project</span><select data-fp-add="' + key + '"><option value="">Choose…</option>' +
         rest.map(function (p) { return '<option value="' + esc(p.repo) + '">' + esc(p.name) + "</option>"; }).join("") + "</select></label>" : "") + "</div>";
   }
-  function setFeatured(next) {
-    var same = JSON.stringify(next) === JSON.stringify(list(site.featured, 4));
-    if (same) delete pending["@site|featured"]; else pending["@site|featured"] = next;
+  function setPicked(key, next) {
+    var same = JSON.stringify(next) === JSON.stringify(list(site[key], PICKS[key].max));
+    if (same) delete pending["@site|" + key]; else pending["@site|" + key] = next;
     var y = window.scrollY;
     note = "";
     route();
@@ -305,20 +323,23 @@
   main.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-fp]");
     if (!b) return;
-    var on = featuredRepos().slice(), i = +b.dataset.i, act = b.dataset.fp;
+    var key = b.dataset.fk, on = picked(key).slice(), i = +b.dataset.i, act = b.dataset.fp;
     if (act === "remove") on.splice(i, 1);
     else on.splice(act === "up" ? i - 1 : i + 1, 0, on.splice(i, 1)[0]);
-    setFeatured(on);
-    var again = main.querySelector('[data-fp="' + act + '"][data-i="' + (act === "up" ? i - 1 : act === "down" ? i + 1 : i) + '"]:not(:disabled)');
+    setPicked(key, on);
+    var again = main.querySelector('[data-fk="' + key + '"][data-fp="' + act + '"][data-i="' + (act === "up" ? i - 1 : act === "down" ? i + 1 : i) + '"]:not(:disabled)');
     if (again) again.focus({ preventScroll: true });
   });
   main.addEventListener("change", function (e) {
-    if (e.target.matches && e.target.matches("[data-fp-add]") && e.target.value) setFeatured(featuredRepos().concat(e.target.value));
+    var key = e.target.matches && e.target.matches("[data-fp-add]") && e.target.dataset.fpAdd;
+    if (key && e.target.value) setPicked(key, picked(key).concat(e.target.value));
   });
   // The featured projects, as a slide show: their names, a stage for the current one's picture, and
   // what it is below. It moves on by itself (pausing under the pointer or keyboard focus) until
   // someone picks a name or clicks the picture; then it stays put for the rest of the visit.
-  var REEL_MS = 6000, reelAt = 0, reelHeld = false, reelTimer = null; // REEL_MS matches .reel's --ms
+  var REEL_MS = 6000, reelTimer = null; // REEL_MS matches .reel's --ms
+  // which slide is showing, and whether it's been stopped: the home page's, and the one on the page now
+  var homeReel = { at: 0, held: false }, reelNow = homeReel;
   // the paragraph under the picture: site.json's "blurbs", else the pitch and its first two features
   function blurb(p) {
     return str(site.blurbs && site.blurbs[p.repo], 400) ||
@@ -327,21 +348,35 @@
   function phones(p) {
     var set = site.phones && site.phones[p.repo];
     var images = list(set && set.images, 4).map(function (u) { return safeUrl(str(u, 300), location.href); }).filter(Boolean);
-    return images.length ? { alt: str(set.alt, 200), images: images } : null;
+    var screens = list(set && set.screens, 3).map(function (x) { return { src: safeUrl(str(x && x.src, 300), location.href), alt: x && x.alt }; });
+    return images.length ? { alt: str(set.alt, 200), images: images, screens: screens } : null;
+  }
+  // one picture on a stage: a set of phone screens side by side, or a screenshot
+  function slide(p, pic, on, attrs) {
+    var cls = '<div class="reel-slide' + (on ? " on" : "");
+    if (pic && pic.images) return cls + ' phones" role="img" aria-label="' + esc(pic.alt) + '"' + (attrs || "") + ">" +
+      pic.images.map(function (u) { return '<img src="' + esc(u) + '" alt=""' + (on ? "" : ' loading="lazy"') + ">"; }).join("") + "</div>";
+    return cls + (pic && pic.frame === "phone" ? " phone" : "") + '"' + (attrs || "") + ">" + img(p, pic, on ? "eager" : "") + "</div>";
+  }
+  // a project page's pictures, at the top: a slide show when there's more than one
+  function gallery(p) {
+    var set = phones(p), pics = (set ? [set] : []).concat(set && set.screens.length ? set.screens : list(p.d.screens, 3));
+    if (!pics.length) return "";
+    if (pics.length === 1 && !set) return '<div class="frame' + (pics[0].frame === "phone" ? " phone" : "") + '">' + img(p, pics[0], "eager") + "</div>";
+    return '<div class="reel gallery" id="reel"><div class="reel-stage">' + pics.map(function (pic, i) { return slide(p, pic, !i); }).join("") + "</div>" +
+      (pics.length > 1 ? '<div class="reel-dots" role="group" aria-label="Pictures of ' + esc(p.name) + '">' + pics.map(function (pic, i) {
+        return '<button type="button" data-reel="' + i + '" aria-pressed="' + !i + '" aria-label="Picture ' + (i + 1) + " of " + pics.length + '"><i></i></button>';
+      }).join("") + "</div>" : "") + "</div>";
   }
   function reel(ps) {
-    if (reelAt >= ps.length) reelAt = 0;
-    var on = function (i) { return i === reelAt ? " on" : ""; };
+    if (homeReel.at >= ps.length) homeReel.at = 0;
+    var on = function (i) { return i === homeReel.at ? " on" : ""; };
     return '<div class="reel" id="reel" style="--n:' + ps.length + '">' +
       '<div class="reel-names" role="group" aria-label="Featured projects">' + ps.map(function (p, i) {
-        return '<button type="button" data-reel="' + i + '" aria-pressed="' + (i === reelAt) + '">' + esc(p.name) + "<i></i></button>";
+        return '<button type="button" data-reel="' + i + '" aria-pressed="' + (i === homeReel.at) + '">' + esc(p.name) + "<i></i></button>";
       }).join("") + "</div>" +
       '<div class="reel-stage">' + ps.map(function (p, i) {
-        var shot = list(p.d.screens, 1)[0], lazy = i === reelAt ? "" : ' loading="lazy"', set = phones(p);
-        // a set of phone screens from site.json's "phones", side by side, or the project's own first picture
-        if (set) return '<div class="reel-slide phones' + on(i) + '" data-slug="' + p.slug + '" role="img" aria-label="' + esc(set.alt) + '">' +
-          set.images.map(function (u) { return '<img src="' + esc(u) + '" alt=""' + lazy + ">"; }).join("") + "</div>";
-        return '<div class="reel-slide' + (shot && shot.frame === "phone" ? " phone" : "") + on(i) + '" data-slug="' + p.slug + '">' + img(p, shot, lazy ? "" : "eager") + "</div>";
+        return slide(p, phones(p) || list(p.d.screens, 1)[0], i === homeReel.at, ' data-slug="' + p.slug + '"');
       }).join("") + "</div>" +
       // all in one place, one shown: the space is always the longest one's, so nothing below moves
       '<div class="reel-text">' + ps.map(function (p, i) {
@@ -356,7 +391,7 @@
   function reelShow(i) {
     var box = document.getElementById("reel");
     if (!box) return;
-    reelAt = i;
+    reelNow.at = i;
     box.querySelectorAll("[data-reel]").forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
     [".reel-slide", ".reel-panel"].forEach(function (sel) {
       box.querySelectorAll(sel).forEach(function (el, k) { el.classList.toggle("on", k === i); });
@@ -369,10 +404,10 @@
     if (!box) return;
     box.classList.remove("auto", "paused");
     var n = box.querySelectorAll("[data-reel]").length;
-    if (reelHeld || editing || n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reelNow.held || editing || n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     void box.offsetWidth; // so the bar starts from empty again
     box.classList.add("auto");
-    reelTimer = setTimeout(function () { reelShow((reelAt + 1) % n); reelRun(); }, REEL_MS);
+    reelTimer = setTimeout(function () { reelShow((reelNow.at + 1) % n); reelRun(); }, REEL_MS);
   }
   function reelStart() {
     var box = document.getElementById("reel");
@@ -385,7 +420,7 @@
       box.addEventListener("click", function (e) {
         var b = e.target.closest("[data-reel]");
         if (!b && !e.target.closest(".reel-stage")) return;
-        reelHeld = true;
+        reelNow.held = true;
         if (b) reelShow(+b.dataset.reel);
         reelRun();
       });
@@ -398,7 +433,7 @@
       '<div class="p-actions">' + emailChip(ed("@site", "email")) + (resume ? '<a class="btn" href="./#resume">See my resume</a>' : "") + "</div></section>";
   }
   function renderGrid() {
-    var shown = all.filter(function (p) { return filter === "all" || p.group === filter; });
+    var shown = ranked().filter(function (p) { return filter === "all" || p.group === filter; });
     document.getElementById("grid").innerHTML = shown.map(function (p) {
       var shot = list(p.d.screens, 1)[0];
       return '<li><a class="card" href="#' + p.slug + '" data-slug="' + p.slug + '">' +
@@ -417,6 +452,34 @@
     var more = e.more && link(e.more);
     return { title: str(e.title, 60) || "Examples", note: str(e.note, 200), items: items, more: more && more.label && more.url ? more : null };
   }
+  // a wall of what it can make, from site.json's "showcase": { title, groups: [{ title, text, cols, items: [{ image, label }] }] }
+  function showcaseSection(p) {
+    var w = site.showcase && site.showcase[p.repo], at = "showcase." + p.repo;
+    if (!w || !list(w.groups, 6).length) return "";
+    return '<section class="p-wall" aria-labelledby="wallTitle"><div class="section-title"><h2 id="wallTitle"' + ed("@site", at + ".title") + ">" + esc(str(w.title, 60)) + "</h2></div>" +
+      list(w.groups, 6).map(function (g, i) {
+        var path = at + ".groups." + i;
+        return '<div class="wall"><h3' + ed("@site", path + ".title") + ">" + esc(str(g.title, 60)) + "</h3><p" + ed("@site", path + ".text") + ">" + esc(str(g.text, 200)) + "</p>" +
+          '<ul style="--cols:' + Math.min(6, Math.max(2, +g.cols || 3)) + '">' + list(g.items, 12).map(function (x) {
+            return '<li><figure><img src="' + esc(safeUrl(str(x.image, 300), location.href)) + '" alt="" loading="lazy"><figcaption>' + esc(str(x.label, 40)) + "</figcaption></figure></li>";
+          }).join("") + "</ul></div>";
+      }).join("") + "</section>";
+  }
+  // how it was designed, from site.json's "notes": { title, items: [{ title, text, details, image, alt }] }
+  function notesSection(p) {
+    var n = site.notes && site.notes[p.repo], at = "notes." + p.repo;
+    if (!n || !list(n.items, 6).length) return "";
+    return '<section class="p-notes" aria-labelledby="notesTitle"><div class="section-title"><h2 id="notesTitle"' + ed("@site", at + ".title") + ">" + esc(str(n.title, 60) || "How it’s designed") + "</h2></div>" +
+      '<div class="note-grid">' + list(n.items, 6).map(function (x, i) {
+        var path = at + ".items." + i, src = safeUrl(str(x.image, 300), location.href);
+        return '<article class="note"><div><h3' + ed("@site", path + ".title") + ">" + esc(str(x.title, 60)) + "</h3>" +
+          "<p" + ed("@site", path + ".text") + ">" + esc(str(x.text, 500)) + "</p>" +
+          (list(x.details, 3).length ? '<ul class="feature-points">' + list(x.details, 3).map(function (t, j) {
+            return "<li" + ed("@site", path + ".details." + j) + ">" + esc(str(t, 120)) + "</li>";
+          }).join("") + "</ul>" : "") + "</div>" +
+          (src ? '<img src="' + esc(src) + '" alt="' + esc(str(x.alt, 300)) + '" loading="lazy">' : "") + "</article>";
+      }).join("") + "</div></section>";
+  }
   function examplesSection(p) {
     var e = p.examples;
     if (!e) return "";
@@ -430,13 +493,32 @@
   }
   function extraLinks(p) {
     return p.links.map(function (l) {
-      return '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + OUT + "</a>";
+      return l.image ? '<a class="btn" href="#' + outputSlug(p, l) + '">' + esc(l.label) + "</a>"
+        : '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + OUT + "</a>";
     }).join("");
+  }
+  // something a project made, shown on a page of its own: #<project>/<label>
+  function outputSlug(p, l) { return p.slug + "/" + slugify(l.label); }
+  function outputAt(h) {
+    var p = bySlug[h.split("/")[0]];
+    var l = p && p.links.filter(function (l) { return l.image && outputSlug(p, l) === h; })[0];
+    return l ? { p: p, l: l } : null;
+  }
+  function renderOutput(o) {
+    var p = o.p, l = o.l;
+    lastSlug = p.slug;
+    document.title = l.label + " · " + brand();
+    main.innerHTML = '<div class="wrap output"><a class="back" href="#' + p.slug + '">' + BACK + esc(p.name) + "</a>" +
+      '<header class="o-head"><div><h1>' + esc(l.label) + "</h1>" + (l.note ? "<p>" + esc(l.note) + "</p>" : "") + "</div>" +
+        '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">Open the ' + (/\.pdf$/i.test(l.url) ? "PDF" : "file") + " " + OUT + "</a></header>" +
+      '<img class="o-img" src="' + esc(l.image) + '" alt="' + esc(l.alt || l.label) + '"></div>';
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
   }
   function renderProject(p) {
     lastSlug = p.slug;
-    var d = p.d, screens = list(d.screens, 3), i = all.indexOf(p);
-    var prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
+    var d = p.d, order = ranked(), i = order.indexOf(p);
+    var prev = order[(i - 1 + order.length) % order.length], next = order[(i + 1) % order.length];
     document.title = p.name + " · " + brand();
     var f = d.facts || {};
     var facts = ["worksOn", "data", "builtWith"].map(function (k) { return [str(f[k], 40), ed(p.repo, "facts." + k)]; })
@@ -458,7 +540,6 @@
     var html = '<div class="wrap"' + vars(p) + ">" +
       '<a class="back" href="./#work">' + BACK + "All projects</a>" +
       '<section class="p-hero"><div>' +
-        '<span class="eyebrow"><i></i>' + esc(groups[p.group] || "") + (str(d.status, 30) ? " · " + esc(str(d.status, 30)) : "") + "</span>" +
         "<h1>" + esc(p.name) + "</h1>" +
         (str(d.tagline) ? '<p class="tagline"' + ed(p.repo, "tagline") + ">" + esc(str(d.tagline, 60)) + "</p>" : "") +
         (str(d.pitch) ? '<p class="pitch"' + ed(p.repo, "pitch") + ">" + esc(str(d.pitch, 200)) + "</p>" : "") +
@@ -467,7 +548,7 @@
           : '<p class="p-local">' + esc(p.local) + "</p>" + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
         (facts.length ? '<ul class="p-facts">' + facts.map(function (x) { return "<li" + x[1] + ">" + esc(x[0]) + "</li>"; }).join("") + "</ul>" : "") +
       "</div>" +
-      (screens[0] ? '<div class="frame' + (screens[0].frame === "phone" ? " phone" : "") + '">' + img(p, screens[0], "eager") + "</div>" : "") +
+      gallery(p) +
       "</section>";
     if (problem || stats.length) {
       html += '<section class="band">' +
@@ -495,18 +576,15 @@
       flush();
       html += "</section>";
     }
-    html += examplesSection(p);
-    if (screens.length > 1) {
-      html += '<section class="p-features"><div class="p-cards" style="border:0;padding:0">' + screens.slice(1).map(function (s) {
-        return '<div class="frame' + (s.frame === "phone" ? " phone" : "") + '" style="padding:0">' + img(p, s) + "</div>";
-      }).join("") + "</div></section>";
-    }
+    html += showcaseSection(p) + notesSection(p) + examplesSection(p);
     if (all.length > 1) {
       html += '<nav class="pn" aria-label="More projects">' +
         '<a class="prev" href="#' + prev.slug + '"><small>← Previous</small><b>' + esc(prev.name) + "</b></a>" +
         '<a class="next" href="#' + next.slug + '"><small>Next →</small><b>' + esc(next.name) + "</b></a></nav>";
     }
     main.innerHTML = html + "</div>";
+    reelNow = { at: 0, held: false };
+    reelStart();
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
     count("pp-" + p.slug);
@@ -553,12 +631,13 @@
   var editing = false, ghToken = "", pending = {}, note = "", bar = null;
   // ?edit-preview on a local copy shows edit mode without signing in (Save won't work)
   if (!LIVE && /[?&]edit-preview/.test(location.search)) editing = true;
-  var LIMITS = { headline: 90, intro: 600, closing: 60, email: 60, tagline: 40, pitch: 120, problem: 70, "problem.headline": 70,
+  var LIMITS = { headline: 90, intro: 600, closing: 60, email: 60, tagline: 40, pitch: 120, problem: 100, "problem.headline": 100,
     value: 8, label: 45, title: 25, text: 80, details: 70, worksOn: 30, data: 30, builtWith: 30 };
   function ed(repo, path) {
     if (!editing) return "";
     var leaf = path.split(".").filter(function (s) { return !/^\d+$/.test(s); }).pop();
-    var max = /^blurbs\./.test(path) ? 320 : LIMITS[path] || LIMITS[leaf] || 200;
+    var note = /^(notes|showcase)\./.test(path) && { title: 45, text: 420, details: 90 }[leaf];
+    var max = note || (/^blurbs\./.test(path) ? 320 : LIMITS[path] || LIMITS[leaf] || 200);
     return ' data-edit="' + esc(repo + "|" + path) + '" data-max="' + max + '"';
   }
   var source = function (key) { return key === "@site" ? site : byRepo[key] && byRepo[key].d; };
@@ -707,7 +786,7 @@
       var n = Object.keys(changes).length;
       return gh("repos/" + OWNER + "/" + repo + "/contents/" + got.path, {
         method: "PUT",
-        body: JSON.stringify({ message: (n === 1 && changes.featured ? "Change the featured projects" : "Edit " + (n === 1 ? "the " + Object.keys(changes)[0] : n + " bits of text")) + " from the portfolio", content: encode(out), sha: got.f.sha })
+        body: JSON.stringify({ message: (n === 1 && changes.featured ? "Change the featured projects" : n === 1 && changes.showFirst ? "Change which projects come first" : "Edit " + (n === 1 ? "the " + Object.keys(changes)[0] : n + " bits of text")) + " from the portfolio", content: encode(out), sha: got.f.sha })
       });
     });
   }
