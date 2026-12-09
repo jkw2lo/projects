@@ -13,6 +13,10 @@ Everything is in `site.json`:
 - `projects`: every repo on the site, in grid order, each with a `group` (one of `groups`, which become the filter buttons). Remove a line to hide a project. An entry can add `"links": [{ "label": "…", "url": "…" }]` (up to 3): extra buttons beside Source on its page, for something the app made (Photobook Studio links `outputs/japanese-teas-poster.pdf`). Files like that live in `outputs/`.
 - `contact`: where the **Get in touch** button in the nav (and in the nudge, below) goes. A `mailto:` link works too.
 
+A project whose app lives somewhere other than its own Pages site gets `"app": "<its address>"` instead: the Open button goes there, and its overview and screenshots live here under `local/<repo>/` (Shop OS opens the offline edition; Value Maxxing opens its read-only demo). Its timeline still comes from the repo's own commits.
+
+An entry can also add `"examples"`: a grid of things the app made, for visitors to open, shown on its page after the features. `{ "title", "note", "more": { "label", "url" }, "items": [{ "label", "note", "url" }] }`, up to 9 items. Value Maxxing uses it for its sample reports, each opening straight to that report in the demo (`…/value-maxxing/#<report-slug>`).
+
 A project that doesn't have a Pages site (a Chrome extension, a Mac app, a private repo) gets `"local": "<how it runs>"` in its entry. Its overview, screenshots and `shots.json` then live in this repo under `local/<repo>/`, along with `days.json` (its commit days, for the timeline, taken from the project's own git history). Its page shows the `local` text where the Open button would be.
 
 A project page lives at `#<slug>`, where the slug is the project's name in lowercase with dashes (`#writers-blocks`).

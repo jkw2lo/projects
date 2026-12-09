@@ -380,3 +380,15 @@ body.editing .nudge { display: none; }
 @media (prefers-reduced-motion: reduce) { .nudge { transition: none; } }
 @media print { .nudge { display: none !important; } }
 
+/* a project's examples: things the app made, to open */
+.p-examples { margin-top: 56px; }
+.p-examples .section-title { margin-top: 0; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.ex-grid a { display: grid; align-content: start; gap: 6px; height: 100%; padding: 18px 20px; background: var(--paper); border: 1px solid var(--line-2); border-radius: 16px; color: var(--ink); text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
+.ex-grid a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.ex-grid b { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 500 1.15rem/1.25 var(--serif); }
+.ex-grid b svg { flex: none; width: 15px; height: 15px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ex-grid span { color: var(--ink-2); font-size: 0.9rem; }
+@media (max-width: 599px) { .p-examples .section-title { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { .ex-grid a { transition: none; } }
+

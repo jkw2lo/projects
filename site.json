@@ -18,6 +18,22 @@
   ],
 
   "projects": [
+    { "repo": "coffee-shop-os", "group": "planning", "app": "https://jkw2lo.github.io/shop-os-offline/",
+      "links": [{ "label": "Full version in Codespaces", "url": "https://codespaces.new/jkw2lo/coffee-shop-os?quickstart=1" }] },
+    { "repo": "value-maxxing", "group": "home", "app": "https://jkw2lo.github.io/value-maxxing/",
+      "examples": {
+        "title": "Reports it has made",
+        "note": "Finished reports from the demo, as they were on their research date. Prices have likely moved since.",
+        "more": { "label": "All 12 reports", "url": "https://jkw2lo.github.io/value-maxxing/" },
+        "items": [
+          { "label": "Robot vacuums", "note": "A mid-range mop-washing dock in early Black Friday; flagships add little for most homes.", "url": "https://jkw2lo.github.io/value-maxxing/#robot-vacuums" },
+          { "label": "Diamond tennis bracelets", "note": "Lab-grown in 14K online; 5 ct costs barely more than 2–3 ct.", "url": "https://jkw2lo.github.io/value-maxxing/#diamond-tennis-bracelets" },
+          { "label": "Whey protein powder", "note": "Kirkland whey at about 3¢ per gram is the value floor; most people don't need isolate.", "url": "https://jkw2lo.github.io/value-maxxing/#whey-protein-powder" },
+          { "label": "Japanese sunscreen", "note": "Biore UV Aqua Rich around $10; add Anessa only for outdoor days.", "url": "https://jkw2lo.github.io/value-maxxing/#japanese-sunscreen" },
+          { "label": "Champagne", "note": "Grower Champagne at the $50–70 sweet spot beats famous names at full price.", "url": "https://jkw2lo.github.io/value-maxxing/#champagne" },
+          { "label": "Tube watercolor paint", "note": "Daniel Smith tubes at Merri Artist, at or near the buy-under price.", "url": "https://jkw2lo.github.io/value-maxxing/#tube-watercolor-paint" }
+        ]
+      } },
     { "repo": "writers-blocks", "group": "making" },
     { "repo": "learn_japanese_nihongo_quest", "group": "learning" },
     { "repo": "trip_planner", "group": "planning" },

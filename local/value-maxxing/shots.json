@@ -1,0 +1,18 @@
+{
+  "url": "https://jkw2lo.github.io/value-maxxing/",
+  "note": "Shot from the live read-only demo, which opens finished sample reports. A report opens from its slug in the hash. Sections are cropped by wrapping a heading and what follows it (up to the next heading) in #shot.",
+  "shots": [
+    { "file": "desktop.png", "settle": 2500 },
+    { "file": "report.png", "url": "https://jkw2lo.github.io/value-maxxing/#robot-vacuums", "settle": 2500 },
+    {
+      "file": "picks.png", "url": "https://jkw2lo.github.io/value-maxxing/#robot-vacuums", "settle": 2500, "scale": 2,
+      "steps": ["eval:const h=[...document.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Top 3 picks'); const w=document.createElement('div'); w.id='shot'; h.before(w); let n=h; while(n && !(n!==h && n.tagName==='H2')){const nx=n.nextElementSibling; w.appendChild(n); n=nx;}", "wait:500"],
+      "clip": "#shot", "pad": 12
+    },
+    {
+      "file": "pay.png", "url": "https://jkw2lo.github.io/value-maxxing/#diamond-tennis-bracelets", "settle": 2500, "scale": 2,
+      "steps": ["eval:const h=[...document.querySelectorAll('h2')].find(x=>x.textContent.trim()==='What to pay'); const w=document.createElement('div'); w.id='shot'; h.before(w); let n=h; while(n && !(n!==h && n.tagName==='H2')){const nx=n.nextElementSibling; w.appendChild(n); n=nx;}", "wait:500"],
+      "clip": "#shot", "pad": 12, "maxHeight": 900
+    }
+  ]
+}

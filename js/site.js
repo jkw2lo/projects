@@ -53,6 +53,7 @@
   var str = function (v, max) { return typeof v === "string" ? v.trim().slice(0, max || 600) : ""; };
   var list = function (v, max) { return Array.isArray(v) ? v.slice(0, max) : []; };
   function safeUrl(u, base) {
+    if (!u) return "";
     try { var url = new URL(u, base); return /^https?:$/.test(url.protocol) ? url.href : ""; } catch (e) { return ""; }
   }
   function inkOn(hex) {
@@ -112,9 +113,11 @@
     return Promise.all((s.projects || []).map(function (entry) {
       var repo = String(entry.repo || "");
       if (!/^[A-Za-z0-9._-]+$/.test(repo)) return null;
-      // a project that only runs on a computer (no Pages site) keeps its overview here, in local/<repo>/
-      var local = str(entry.local, 80);
-      var base = new URL(local ? "local/" + repo + "/" : "../" + repo + "/overview/", location.href).href;
+      // a project that only runs on a computer (no Pages site) keeps its overview here, in local/<repo>/;
+      // so does one whose app lives somewhere else ("app": its address, for the Open button)
+      var local = str(entry.local, 80), app = safeUrl(str(entry.app, 300), location.href);
+      var here = !!(local || app);
+      var base = new URL(here ? "local/" + repo + "/" : "../" + repo + "/overview/", location.href).href;
       return fetch(base + "overview.json", { cache: "no-cache" })
         .then(function (r) { return r.ok ? r.json() : null; }, function () { return null; })
         .then(function (d) {
@@ -122,11 +125,12 @@
           var accent = /^#[0-9a-f]{6}$/i.test(d.accent || "") ? d.accent : "#141414";
           var name = str(d.name, 60) || repo;
           return {
-            repo: repo, d: d, base: base, name: name, slug: slugify(name), group: entry.group || "", local: local,
+            repo: repo, d: d, base: base, name: name, slug: slugify(name), group: entry.group || "", local: local, here: here,
             // extra buttons on the project page, e.g. a finished file the app made
             links: list(entry.links, 3).map(function (l) { return { label: str(l && l.label, 40), url: safeUrl(str(l && l.url, 300), location.href) }; })
               .filter(function (l) { return l.label && l.url; }),
-            accent: accent, ink: inkOn(accent), url: local ? "" : "https://jkw2lo.github.io/" + repo + "/"
+            examples: examples(entry.examples),
+            accent: accent, ink: inkOn(accent), url: app || (local ? "" : "https://jkw2lo.github.io/" + repo + "/")
           };
         });
     }));
@@ -293,6 +297,26 @@
   }
 
   // ---------- a project ----------
+  // things the app has made, for visitors to open: { title, note, items: [{ label, note, url }], more: { label, url } }
+  function examples(e) {
+    if (!e || typeof e !== "object") return null;
+    var link = function (l) { return { label: str(l && l.label, 60), note: str(l && l.note, 140), url: safeUrl(str(l && l.url, 300), location.href) }; };
+    var items = list(e.items, 9).map(link).filter(function (l) { return l.label && l.url; });
+    if (!items.length) return null;
+    var more = e.more && link(e.more);
+    return { title: str(e.title, 60) || "Examples", note: str(e.note, 200), items: items, more: more && more.label && more.url ? more : null };
+  }
+  function examplesSection(p) {
+    var e = p.examples;
+    if (!e) return "";
+    return '<section class="p-examples" aria-labelledby="examplesTitle"><div class="section-title"><h2 id="examplesTitle">' + esc(e.title) + "</h2>" +
+        (e.more ? '<a class="btn" href="' + esc(e.more.url) + '" target="_blank" rel="noopener">' + esc(e.more.label) + " " + OUT + "</a>" : "") + "</div>" +
+      (e.note ? '<p class="section-sub">' + esc(e.note) + "</p>" : "") +
+      '<ul class="ex-grid">' + e.items.map(function (l) {
+        return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.label) + " " + OUT + "</b>" +
+          (l.note ? "<span>" + esc(l.note) + "</span>" : "") + "</a></li>";
+      }).join("") + "</ul></section>";
+  }
   function extraLinks(p) {
     return p.links.map(function (l) {
       return '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + OUT + "</a>";
@@ -360,6 +384,7 @@
       flush();
       html += "</section>";
     }
+    html += examplesSection(p);
     if (screens.length > 1) {
       html += '<section class="p-features"><div class="p-cards" style="border:0;padding:0">' + screens.slice(1).map(function (s) {
         return '<div class="frame' + (s.frame === "phone" ? " phone" : "") + '" style="padding:0">' + img(p, s) + "</div>";
@@ -546,7 +571,7 @@
   // Commits one repo's changes. Each value is swapped in where it sits in the file, so the
   // file keeps its hand formatting; if a value can't be found exactly once, it's rewritten.
   function commit(key, changes) {
-    var local = byRepo[key] && byRepo[key].local;
+    var local = byRepo[key] && byRepo[key].here;
     var repo = key.charAt(0) === "@" || local ? SITE : key;
     var files = key === "@site" ? ["site.json"] : local ? ["local/" + key + "/overview.json"] : ["overview/overview.json", "public/overview/overview.json"];
     var get = function (i) {
