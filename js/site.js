@@ -108,8 +108,7 @@
       document.getElementById("footName").textContent = "© " + new Date().getFullYear() + " " + s.name;
     }
     if (s.github) document.getElementById("navGithub").href = s.github;
-    var contact = safeUrl(str(s.contact, 300), location.href);
-    if (contact) document.getElementById("navContact").href = contact;
+    if (s.github) document.getElementById("footGithub").href = s.github;
     return Promise.all((s.projects || []).map(function (entry) {
       var repo = String(entry.repo || "");
       if (!/^[A-Za-z0-9._-]+$/.test(repo)) return null;
@@ -140,6 +139,7 @@
     all = items.filter(Boolean);
     all.forEach(function (p) { bySlug[p.slug] = p; byRepo[p.repo] = p; });
     navLinks();
+    contactPop();
     route();
     window.addEventListener("hashchange", route);
     startNudge();
@@ -190,33 +190,79 @@
     document.getElementById("navEdit").addEventListener("click", function (e) { e.preventDefault(); beginEdit(); });
   }
 
+  // ---------- getting in touch ----------
+  // the email address itself, to read or copy; nothing opens
+  function emailChip(attrs) {
+    return site.email ? '<span class="email"><span class="email-at"' + (attrs || "") + ">" + esc(site.email) + "</span>" +
+      '<button type="button" data-copy aria-live="polite">Copy</button></span>' : "";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-copy]");
+    if (!b) return;
+    var at = b.parentNode.querySelector(".email-at");
+    var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy"; }, 2000); };
+    // no clipboard? leave the address selected instead
+    var select = function () { getSelection().selectAllChildren(at); say("Selected"); };
+    if (navigator.clipboard) navigator.clipboard.writeText(at.textContent.trim()).then(function () { say("Copied"); }, select);
+    else select();
+  });
+  // the nav's Get in touch button drops the address down
+  function contactPop() {
+    var btn = document.getElementById("navContact"), pop = null;
+    if (!site.email) return;
+    btn.hidden = false;
+    var close = function () {
+      if (!pop) return;
+      pop.remove(); pop = null;
+      btn.setAttribute("aria-expanded", "false");
+    };
+    btn.addEventListener("click", function () {
+      if (pop) return close();
+      pop = document.createElement("div");
+      pop.className = "contact-pop";
+      pop.innerHTML = "<p>Here’s my email:</p>" + emailChip();
+      btn.insertAdjacentElement("afterend", pop);
+      btn.setAttribute("aria-expanded", "true");
+    });
+    document.addEventListener("click", function (e) { if (pop && !pop.contains(e.target) && !btn.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop) { close(); btn.focus(); } });
+    window.addEventListener("hashchange", close);
+  }
+
   // ---------- home ----------
   var lastSlug = "";
+  // a word between *asterisks* in the headline is set in the site's colour
+  var accented = function (t) { return esc(t).replace(/\*([^*]+)\*/g, "<em>$1</em>"); };
+  function secHead(n, id, title, aside) {
+    return '<div class="sec-head"><span class="num" aria-hidden="true">0' + n + '</span><h2 id="' + id + '">' + title + "</h2>" +
+      (aside ? '<span class="count">' + aside + "</span>" : "") + "</div>";
+  }
   function renderHome(anchor) {
     document.title = brand();
     var featured = featuredRepos().map(function (r) { return byRepo[r]; }).filter(Boolean);
-    var used = {};
+    var used = {}, n = 0;
     all.forEach(function (p) { used[p.group] = (used[p.group] || 0) + 1; });
     var gs = (site.groups || []).filter(function (g) { return used[g.id]; });
+    // back from a featured project: show that one
+    var was = featured.map(function (p) { return p.slug; }).indexOf(lastSlug);
+    if (was >= 0) reelAt = was;
     main.innerHTML =
       '<section class="hero wrap">' +
-        "<h1" + ed("@site", "headline") + ">" + esc(site.headline || "") + "</h1>" +
+        "<h1" + ed("@site", "headline") + ">" + accented(site.headline || "") + "</h1>" +
         (site.intro || editing ? "<p" + ed("@site", "intro") + ">" + esc(site.intro || "") + "</p>" : "") +
-        '<div class="hero-meta"><span><b>' + all.length + "</b> projects</span>" +
-          (gs.length ? "<span>" + gs.map(function (g) { return esc(g.label); }).join(" · ") + "</span>" : "") +
-          (site.github ? '<a href="' + esc(site.github) + '">Code on GitHub</a>' : "") + "</div>" +
       "</section>" +
-      (featured.length || editing ? '<section class="wrap" aria-labelledby="featuredTitle">' +
-        '<div class="section-title"><h2 id="featuredTitle">Featured</h2></div>' + (editing ? featurePicker() : "") +
-        '<div class="featured">' + featured.map(featureRow).join("") + "</div></section>" : "") +
-      '<section class="wrap" id="work" aria-labelledby="workTitle">' +
-        '<div class="section-title"><h2 id="workTitle">All projects</h2></div>' +
+      (featured.length || editing ? '<section class="wrap sec first" aria-labelledby="featuredTitle">' +
+        secHead(++n, "featuredTitle", "Featured") + (editing ? featurePicker() : "") +
+        (featured.length ? reel(featured) : "") + "</section>" : "") +
+      '<section class="wrap sec" id="work" aria-labelledby="workTitle">' +
+        secHead(++n, "workTitle", "All projects", all.length + " projects") +
         (gs.length > 1 ? '<ul class="filters" aria-label="Filter by area">' +
           [["all", "All", all.length]].concat(gs.map(function (g) { return [g.id, g.label, used[g.id]]; })).map(function (f) {
             return '<li><button type="button" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + esc(f[1]) + '<span class="n">' + f[2] + "</span></button></li>";
           }).join("") + "</ul>" : "") +
         '<ul class="grid" id="grid"></ul>' +
-      "</section>" + timelineSection();
+      "</section>" + timelineSection(++n) + closing();
+    reelStart();
     renderGrid();
     main.querySelector(".filters") && main.querySelector(".filters").addEventListener("click", function (e) {
       var b = e.target.closest("[data-filter]");
@@ -269,30 +315,95 @@
   main.addEventListener("change", function (e) {
     if (e.target.matches && e.target.matches("[data-fp-add]") && e.target.value) setFeatured(featuredRepos().concat(e.target.value));
   });
-  function featureRow(p) {
-    var shot = list(p.d.screens, 1)[0];
-    var points = list(p.d.features, 3).map(function (f, i) { return [str(f && f.title, 40), i]; }).filter(function (x) { return x[0]; });
-    return '<a class="feature" href="#' + p.slug + '" data-slug="' + p.slug + '"' + vars(p) + ">" +
-      '<div class="feature-shot' + (shot && shot.frame === "phone" ? " phone" : "") + '">' + img(p, shot) + "</div>" +
-      '<div class="feature-text">' +
-        '<span class="eyebrow"><i></i>' + esc(groups[p.group] || "") + "</span>" +
-        "<h3>" + esc(p.name) + "</h3>" +
-        '<p class="tagline"' + ed(p.repo, "tagline") + ">" + esc(str(p.d.tagline, 60)) + "</p>" +
-        '<p class="pitch"' + ed(p.repo, "pitch") + ">" + esc(str(p.d.pitch, 200)) + "</p>" +
-        (points.length ? '<ul class="feature-points">' + points.map(function (x) {
-          return "<li" + ed(p.repo, "features." + x[1] + ".title") + ">" + esc(x[0]) + "</li>";
-        }).join("") + "</ul>" : "") +
-        '<p class="feature-more"><span>See the project</span> →</p>' +
-      "</div></a>";
+  // The featured projects, as a slide show: their names, a stage for the current one's picture, and
+  // what it is below. It moves on by itself (pausing under the pointer or keyboard focus) until
+  // someone picks a name or clicks the picture; then it stays put for the rest of the visit.
+  var REEL_MS = 6000, reelAt = 0, reelHeld = false, reelTimer = null; // REEL_MS matches .reel's --ms
+  // the paragraph under the picture: site.json's "blurbs", else the pitch and its first two features
+  function blurb(p) {
+    return str(site.blurbs && site.blurbs[p.repo], 400) ||
+      [str(p.d.pitch, 200)].concat(list(p.d.features, 2).map(function (f) { return str(f && f.text, 120); })).filter(Boolean).join(" ");
+  }
+  function phones(p) {
+    var set = site.phones && site.phones[p.repo];
+    var images = list(set && set.images, 4).map(function (u) { return safeUrl(str(u, 300), location.href); }).filter(Boolean);
+    return images.length ? { alt: str(set.alt, 200), images: images } : null;
+  }
+  function reel(ps) {
+    if (reelAt >= ps.length) reelAt = 0;
+    var on = function (i) { return i === reelAt ? " on" : ""; };
+    return '<div class="reel" id="reel" style="--n:' + ps.length + '">' +
+      '<div class="reel-names" role="group" aria-label="Featured projects">' + ps.map(function (p, i) {
+        return '<button type="button" data-reel="' + i + '" aria-pressed="' + (i === reelAt) + '">' + esc(p.name) + "<i></i></button>";
+      }).join("") + "</div>" +
+      '<div class="reel-stage">' + ps.map(function (p, i) {
+        var shot = list(p.d.screens, 1)[0], lazy = i === reelAt ? "" : ' loading="lazy"', set = phones(p);
+        // a set of phone screens from site.json's "phones", side by side, or the project's own first picture
+        if (set) return '<div class="reel-slide phones' + on(i) + '" data-slug="' + p.slug + '" role="img" aria-label="' + esc(set.alt) + '">' +
+          set.images.map(function (u) { return '<img src="' + esc(u) + '" alt=""' + lazy + ">"; }).join("") + "</div>";
+        return '<div class="reel-slide' + (shot && shot.frame === "phone" ? " phone" : "") + on(i) + '" data-slug="' + p.slug + '">' + img(p, shot, lazy ? "" : "eager") + "</div>";
+      }).join("") + "</div>" +
+      // all in one place, one shown: the space is always the longest one's, so nothing below moves
+      '<div class="reel-text">' + ps.map(function (p, i) {
+        return '<div class="reel-panel' + on(i) + '"><div class="reel-top">' +
+          "<h3" + ed(p.repo, "tagline") + ">" + esc(str(p.d.tagline, 60)) + "</h3>" +
+          '<div class="reel-acts">' +
+            (p.url ? '<a class="btn cta" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener" aria-label="Try it out: ' + esc(p.name) + '">Try it out ' + OUT + "</a>" : "") +
+            '<a class="btn" href="#' + p.slug + '" aria-label="More details: ' + esc(p.name) + '">More details</a></div></div>' +
+          "<p" + ed("@site", "blurbs." + p.repo) + ">" + esc(blurb(p)) + "</p></div>";
+      }).join("") + "</div></div>";
+  }
+  function reelShow(i) {
+    var box = document.getElementById("reel");
+    if (!box) return;
+    reelAt = i;
+    box.querySelectorAll("[data-reel]").forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
+    [".reel-slide", ".reel-panel"].forEach(function (sel) {
+      box.querySelectorAll(sel).forEach(function (el, k) { el.classList.toggle("on", k === i); });
+    });
+  }
+  // start the countdown to the next one over
+  function reelRun() {
+    clearTimeout(reelTimer);
+    var box = document.getElementById("reel");
+    if (!box) return;
+    box.classList.remove("auto", "paused");
+    var n = box.querySelectorAll("[data-reel]").length;
+    if (reelHeld || editing || n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    void box.offsetWidth; // so the bar starts from empty again
+    box.classList.add("auto");
+    reelTimer = setTimeout(function () { reelShow((reelAt + 1) % n); reelRun(); }, REEL_MS);
+  }
+  function reelStart() {
+    var box = document.getElementById("reel");
+    if (box) {
+      var pause = function () { clearTimeout(reelTimer); box.classList.add("paused"); };
+      box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pause(); });
+      box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") reelRun(); });
+      box.addEventListener("focusin", pause);
+      box.addEventListener("focusout", function (e) { if (!box.contains(e.relatedTarget) && !box.matches(":hover")) reelRun(); });
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-reel]");
+        if (!b && !e.target.closest(".reel-stage")) return;
+        reelHeld = true;
+        if (b) reelShow(+b.dataset.reel);
+        reelRun();
+      });
+    }
+    reelRun();
+  }
+  function closing() {
+    return '<section class="wrap talk" aria-labelledby="talkTitle">' +
+      '<h2 id="talkTitle"' + ed("@site", "closing") + ">" + esc(site.closing || "Got an idea, a role, or a question?") + "</h2>" +
+      '<div class="p-actions">' + emailChip(ed("@site", "email")) + (resume ? '<a class="btn" href="./#resume">See my resume</a>' : "") + "</div></section>";
   }
   function renderGrid() {
     var shown = all.filter(function (p) { return filter === "all" || p.group === filter; });
     document.getElementById("grid").innerHTML = shown.map(function (p) {
       var shot = list(p.d.screens, 1)[0];
-      return '<li><a class="card" href="#' + p.slug + '" data-slug="' + p.slug + '"' + vars(p) + ">" +
+      return '<li><a class="card" href="#' + p.slug + '" data-slug="' + p.slug + '">' +
         '<div class="card-shot' + (shot && shot.frame === "phone" ? " phone" : "") + '">' + img(p, shot) + "</div>" +
-        '<div class="card-body"><span class="eyebrow"><i></i>' + esc(groups[p.group] || "") + "</span>" +
-          "<h3>" + esc(p.name) + "</h3><p" + ed(p.repo, "tagline") + ">" + esc(str(p.d.tagline, 60)) + "</p></div></a></li>";
+        '<div class="card-body"><h3>' + esc(p.name) + "</h3><p" + ed(p.repo, "tagline") + ">" + esc(str(p.d.tagline, 60)) + "</p></div></a></li>";
     }).join("");
   }
 
@@ -412,7 +523,7 @@
     var t = timeline && timeline.projects[p.repo];
     return t && t.first ? "Started " + monthOf(t.first) + " " + t.first.slice(0, 4) : "";
   }
-  function timelineSection() {
+  function timelineSection(n) {
     var rows = all.map(function (p) { return { p: p, t: timeline && timeline.projects[p.repo] }; })
       .filter(function (r) { return r.t && r.t.first; })
       .sort(function (a, b) { return a.t.first < b.t.first ? -1 : a.t.first > b.t.first ? 1 : 0; });
@@ -423,8 +534,8 @@
       if (!last || last.m !== m) months.push(last = { m: m, rows: [] });
       last.rows.push(r);
     });
-    return '<section class="wrap timeline" id="timeline" aria-labelledby="timelineTitle">' +
-      '<div class="section-title"><h2 id="timelineTitle">Timeline</h2></div>' +
+    return '<section class="wrap sec timeline" id="timeline" aria-labelledby="timelineTitle">' +
+      secHead(n, "timelineTitle", "Timeline") +
       '<p class="section-sub">The month each project started.</p>' +
       '<ol class="tl-months">' + months.map(function (g) {
         return '<li class="tl-month"><h3>' + MONTH[+g.m.slice(5, 7) - 1] + " <span>" + g.m.slice(0, 4) + "</span></h3>" +
@@ -442,12 +553,12 @@
   var editing = false, ghToken = "", pending = {}, note = "", bar = null;
   // ?edit-preview on a local copy shows edit mode without signing in (Save won't work)
   if (!LIVE && /[?&]edit-preview/.test(location.search)) editing = true;
-  var LIMITS = { headline: 90, intro: 600, tagline: 40, pitch: 120, problem: 70, "problem.headline": 70,
+  var LIMITS = { headline: 90, intro: 600, closing: 60, email: 60, tagline: 40, pitch: 120, problem: 70, "problem.headline": 70,
     value: 8, label: 45, title: 25, text: 80, details: 70, worksOn: 30, data: 30, builtWith: 30 };
   function ed(repo, path) {
     if (!editing) return "";
     var leaf = path.split(".").filter(function (s) { return !/^\d+$/.test(s); }).pop();
-    var max = LIMITS[path] || LIMITS[leaf] || 200;
+    var max = /^blurbs\./.test(path) ? 320 : LIMITS[path] || LIMITS[leaf] || 200;
     return ' data-edit="' + esc(repo + "|" + path) + '" data-max="' + max + '"';
   }
   var source = function (key) { return key === "@site" ? site : byRepo[key] && byRepo[key].d; };
@@ -1013,10 +1124,10 @@
   }
 
   // ---------- a nudge after a while ----------
-  // After two minutes of looking (only while the tab is in view), a small card suggests the
+  // After a minute of looking (only while the tab is in view), a small card suggests the
   // resume and getting in touch. Once per visit; never in edit mode or on the stats page.
   // On a local copy, ?nudge-now shows it after 3 seconds.
-  var NUDGE_AFTER = !LIVE && /[?&]nudge-now/.test(location.search) ? 3e3 : 120e3, NUDGE_KEY = "projects:nudged";
+  var NUDGE_AFTER = !LIVE && /[?&]nudge-now/.test(location.search) ? 3e3 : 60e3, NUDGE_KEY = "projects:nudged";
   function startNudge() {
     try { if (sessionStorage.getItem(NUDGE_KEY)) return; } catch (e) {}
     var seen = 0, last = Date.now();
@@ -1032,15 +1143,13 @@
   }
   function showNudge() {
     try { sessionStorage.setItem(NUDGE_KEY, "1"); } catch (e) {}
-    var contact = document.getElementById("navContact");
     var el = document.createElement("aside");
     el.className = "nudge";
     el.setAttribute("aria-label", "Before you go");
     el.innerHTML = '<button type="button" class="nudge-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6L6 18"/>') + "</button>" +
-      "<p><b>Thanks for looking around.</b> If you like what you see, here’s the short version of me, or a way to say hello.</p>" +
-      '<div class="p-actions">' +
-        (resume ? '<a class="btn solid" href="./#resume">See my resume</a>' : "") +
-        '<a class="btn cta" href="' + esc(contact.href) + '" target="_blank" rel="noopener">Get in touch</a></div>';
+      "<p><b>Thanks for stopping by!</b> I’d love to hear what you think, and I’m happy to get in touch via email! My resume’s here too if you’re interested.</p>" +
+      '<div class="p-actions">' + emailChip() +
+        (resume ? '<a class="btn solid" href="./#resume">See my resume</a>' : "") + "</div>";
     var close = function () {
       el.classList.remove("in");
       setTimeout(function () { el.remove(); }, 250);
