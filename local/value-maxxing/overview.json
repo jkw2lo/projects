@@ -5,11 +5,11 @@
   "pitch": "Type a product category and get a buying strategy: the picks worth buying, the price to wait for, and when.",
   "accent": "#1f5c4a",
   "status": "Demo live",
-  "problem": "Every “best of” list names a product, but never what to pay for it.",
+  "problem": "Understand what you’re buying, and what to look for to get the most out of every dollar.",
   "stats": [
-    { "value": "12", "label": "sample reports, from whey protein to Porsches" },
-    { "value": "3", "label": "picks per report, each with a price gauge" },
-    { "value": "3 min", "label": "Quick read, or the full report" }
+    { "value": "12", "label": "detailed sections breaking a market down" },
+    { "value": "4", "label": "steps of research, from rivals to prices" },
+    { "value": "2", "label": "lengths: a 3-minute read or the full report" }
   ],
   "features": [
     {

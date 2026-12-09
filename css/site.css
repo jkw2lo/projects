@@ -14,6 +14,7 @@
   --accent: #141414;
   --cta: #b4532a;
   --on-cta: #ffffff;
+  --phone: #1b1a17;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -29,6 +30,7 @@
     --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 26px 50px -24px rgba(0, 0, 0, 0.85);
     --cta: #e8895c;
     --on-cta: #141414;
+    --phone: #57544c;
     color-scheme: dark;
   }
 }
@@ -98,10 +100,10 @@ main:focus { outline: none; }
 .reel-names { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 20px; }
 .reel-names button { position: relative; padding: 0 0 14px; border: 0; background: none; color: var(--muted); font: 500 clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem)/1.2 var(--serif); text-align: left; cursor: pointer; transition: color 0.2s ease; }
 .reel-names button:hover, .reel-names button[aria-pressed="true"] { color: var(--ink); }
-.reel-names button::before, .reel-names i { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--line); }
+.reel [data-reel]::before, .reel [data-reel] i { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--line); }
 /* the countdown: fills under the current name, or just marks it once the show has stopped */
-.reel-names i { background: var(--cta); transform: scaleX(0); transform-origin: left; }
-.reel-names [aria-pressed="true"] i { transform: none; }
+.reel [data-reel] i { background: var(--cta); transform: scaleX(0); transform-origin: left; }
+.reel [data-reel][aria-pressed="true"] i { transform: none; }
 .reel.auto [aria-pressed="true"] i { animation: reel-count var(--ms) linear both; }
 .reel.paused [aria-pressed="true"] i { animation-play-state: paused; }
 @keyframes reel-count { from { transform: scaleX(0); } to { transform: none; } }
@@ -112,7 +114,15 @@ main:focus { outline: none; }
 .reel-slide.phone img { object-fit: contain; object-position: center bottom; padding-top: 24px; }
 /* phones side by side, running off the bottom of the stage */
 .reel-slide.phones { display: flex; justify-content: center; align-items: flex-start; gap: 2.2%; padding: 3.2% 3.4% 0; background: color-mix(in srgb, var(--ink) 7%, var(--bg)); }
-.reel-slide.phones img { flex: 1 1 0; width: 0; min-width: 0; height: auto; border: 4px solid #1b1a17; border-radius: 26px; }
+.reel-slide.phones img { flex: 1 1 0; width: 0; min-width: 0; height: auto; border: 2px solid var(--phone); border-radius: 24px; }
+/* on a project page: a smaller stage, with just the bars under it */
+.gallery { min-width: 0; }
+.gallery .reel-stage { margin-top: 0; aspect-ratio: 16 / 10; border-radius: 14px; box-shadow: var(--shadow); }
+.reel-dots { display: flex; justify-content: center; gap: 10px; margin-top: 4px; }
+.reel-dots button { position: relative; width: 52px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.reel-dots [data-reel]::before, .reel-dots [data-reel] i { bottom: 14px; }
+.reel-dots button:hover::before { background: color-mix(in srgb, var(--ink) 30%, transparent); }
+@media (min-width: 600px) { .gallery .reel-slide.phones { align-items: center; padding: 0 4.5%; } .gallery .reel-slide.phones img { border-radius: 14px; } }
 .reel-text { display: grid; margin-top: 28px; }
 .reel-panel { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s 0.45s; }
 .reel-panel.on { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
@@ -124,7 +134,7 @@ main:focus { outline: none; }
   .reel-names { grid-template-columns: repeat(min(2, var(--n, 4)), minmax(0, 1fr)); gap: 14px 16px; }
   .reel-stage { aspect-ratio: 16 / 11; border-radius: 12px; }
   .reel-slide.phones { gap: 3%; padding: 5% 5% 0; }
-  .reel-slide.phones img { border-width: 3px; border-radius: 14px; }
+  .reel-slide.phones img { border-width: 1.5px; border-radius: 13px; }
   .reel-slide.phones img:nth-child(n + 4) { display: none; }
   /* the buttons go below the paragraph */
   .reel-panel { display: flex; flex-direction: column; align-items: flex-start; }
@@ -168,7 +178,7 @@ main:focus { outline: none; }
 .back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .p-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; padding: 36px 0 56px; }
 @media (max-width: 859px) { .p-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 24px 0 40px; } }
-.p-hero h1 { margin-top: 14px; font: 500 clamp(2.4rem, 1.8rem + 2.6vw, 3.8rem)/1.04 var(--serif); letter-spacing: -0.02em; }
+.p-hero h1 { font: 500 clamp(2.4rem, 1.8rem + 2.6vw, 3.8rem)/1.04 var(--serif); letter-spacing: -0.02em; }
 .p-hero .tagline { margin-top: 10px; color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font-weight: 600; font-size: 1.15rem; }
 .p-hero .pitch { margin-top: 16px; color: var(--ink-2); font-size: 1.08rem; max-width: 44ch; }
 .p-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -441,3 +451,32 @@ body.editing .nudge { display: none; }
 @media (max-width: 599px) { .p-examples .section-title { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) { .ex-grid a { transition: none; } }
 
+/* how a project was designed: what the problem was, what I did, and the screen it became */
+.p-notes { margin-top: 64px; }
+.note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 20px; }
+.note { display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 28px; align-items: center; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+.note > div { align-self: start; }
+.note h3 { font: 500 clamp(1.4rem, 1.2rem + 0.6vw, 1.7rem)/1.15 var(--serif); text-wrap: balance; }
+.note p { margin-top: 12px; color: var(--ink-2); font-size: 0.98rem; }
+.note .feature-points { margin-top: 16px; }
+.note > img { width: 100%; border: 2px solid var(--phone); border-radius: 20px; }
+@media (max-width: 599px) { .note { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 22px; } .note > img { width: 200px; margin: 0 auto; } }
+
+/* something a project made, on a page of its own */
+.o-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 32px; margin: 24px 0 32px; }
+.o-head h1 { font: 500 clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem)/1.04 var(--serif); }
+.o-head p { max-width: 56ch; margin-top: 12px; color: var(--ink-2); }
+.o-img { width: min(100%, 900px); height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); }
+
+/* a wall of what a project can make */
+.p-wall { margin-top: 64px; }
+.wall + .wall { margin-top: 44px; }
+.wall h3 { font: 500 1.4rem/1.2 var(--serif); }
+.wall p { max-width: 64ch; margin-top: 4px; color: var(--ink-2); }
+.wall ul { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 20px; margin: 18px 0 0; padding: 0; list-style: none; }
+.wall figure { margin: 0; }
+.wall img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.wall figcaption { margin-top: 8px; color: var(--muted); font-size: 0.88rem; font-weight: 500; }
+@media (max-width: 799px) { .wall ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } }
+/* notes with no picture: words all the way across */
+.note:not(:has(> img)) { grid-template-columns: minmax(0, 1fr); align-items: start; }
