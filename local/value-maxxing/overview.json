@@ -1,0 +1,59 @@
+{
+  "version": 3,
+  "name": "Value Maxxing",
+  "tagline": "What to buy, and what to pay",
+  "pitch": "Type a product category and get a buying strategy: the picks worth buying, the price to wait for, and when.",
+  "accent": "#1f5c4a",
+  "status": "Demo live",
+  "problem": "Every “best of” list names a product, but never what to pay for it.",
+  "stats": [
+    { "value": "12", "label": "sample reports, from whey protein to Porsches" },
+    { "value": "3", "label": "picks per report, each with a price gauge" },
+    { "value": "3 min", "label": "Quick read, or the full report" }
+  ],
+  "features": [
+    {
+      "title": "Top 3 picks",
+      "text": "Best value, best of class and a budget pick, each with a target price.",
+      "details": [
+        "A gauge shows if today's price is low or high",
+        "On sale now, or which sale to wait for"
+      ],
+      "screen": { "src": "picks.png", "alt": "Top 3 picks for robot vacuums: best value, best of class and budget, each with a price gauge and target" }
+    },
+    {
+      "title": "A fair price per unit",
+      "text": "¢ per pod, $ per ml of paint, $ per carat: packs compare fairly.",
+      "details": [
+        "Where extra money stops paying off",
+        "Prices by segment, split by what drives price"
+      ],
+      "screen": { "src": "pay.png", "alt": "What to pay for diamond tennis bracelets: a sweet spot of $700 per carat and price ranges by total carat weight" }
+    },
+    {
+      "title": "Brands compared",
+      "text": "Every brand's positioning, pros, cons, price range and a verdict.",
+      "details": [
+        "Value traps and claims that don't matter",
+        "Sale timing and ready-made shopping lists"
+      ]
+    },
+    {
+      "title": "Works with any AI",
+      "text": "Copy-paste prompts and a viewer turn any AI chat into a report.",
+      "details": [
+        "Export as an HTML file, Word or PDF"
+      ]
+    }
+  ],
+  "screens": [
+    { "src": "report.png", "alt": "A robot vacuum report: the verdict, then top 3 picks with their prices" },
+    { "src": "desktop.png", "alt": "The demo's home: twelve finished sample reports to open" }
+  ],
+  "facts": {
+    "worksOn": "Any browser",
+    "data": "In your Claude account",
+    "builtWith": "Claude, plain JS and SVG",
+    "started": "Nov 2026"
+  }
+}

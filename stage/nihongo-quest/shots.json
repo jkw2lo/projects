@@ -1,0 +1,58 @@
+{
+  "url": "https://jkw2lo.github.io/learn_japanese_nihongo_quest/",
+  "note": "Nihongo Quest on a phone, shown side by side in the home page's featured slide show (site.json's \"phones\"). Uses the sample learner from that repo's overview/shots.json. Made with the launchpad's tools/shoot.mjs, then scaled to 585 px wide (sips --resampleWidth 585 *.png).",
+  "shots": [
+    {
+      "file": "kana.png",
+      "size": "phone",
+      "settle": 1500,
+      "steps": [
+        "eval:/* the trailer's learner a few weeks in (tools/trailer/cam.mjs) */ const t = today(); KANA.forEach(e => learn(e.k)); const ws = Object.keys(WORD_BY); ws.slice(0, Math.floor(ws.length * 0.55)).forEach(k => learn(k)); Object.keys(KANJI_BY).slice(0, 60).forEach(k => learn(k)); Object.keys(PATTERN_BY).slice(0, 28).forEach(k => learn(k)); state.gacha.earned = 520; state.gacha.spent = 300; TOY_SETS[0].toys.forEach(x => state.gacha.owned[x.id] = 1); TOY_SETS[1].toys.slice(0, 7).forEach(x => state.gacha.owned[x.id] = 1); for (let i = 1; i < 45; i++) { const k = addDays(t, -i); if (i > 41 || i % 13 !== 6) state.days[k] = { n: 20 + (i * 7) % 30, ok: { r: [], p: [] }, learned: [], rev: [], ms: 600000 + (i * 37 % 11) * 90000 }; } MILESTONES.forEach(m => { if (m.test()) state.milestones[m.id] = addDays(t, -3); }); save();",
+        "reload",
+        "eval:go('kana')",
+        "wait:1200",
+        "eval:[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).position==='fixed'&&e.getBoundingClientRect().top>600&&e.getBoundingClientRect().width<90).forEach(e=>e.style.visibility='hidden')",
+        "wait:300"
+      ]
+    },
+    {
+      "file": "grammar.png",
+      "size": "phone",
+      "settle": 1500,
+      "steps": [
+        "eval:/* the trailer's learner a few weeks in (tools/trailer/cam.mjs) */ const t = today(); KANA.forEach(e => learn(e.k)); const ws = Object.keys(WORD_BY); ws.slice(0, Math.floor(ws.length * 0.55)).forEach(k => learn(k)); Object.keys(KANJI_BY).slice(0, 60).forEach(k => learn(k)); Object.keys(PATTERN_BY).slice(0, 28).forEach(k => learn(k)); state.gacha.earned = 520; state.gacha.spent = 300; TOY_SETS[0].toys.forEach(x => state.gacha.owned[x.id] = 1); TOY_SETS[1].toys.slice(0, 7).forEach(x => state.gacha.owned[x.id] = 1); for (let i = 1; i < 45; i++) { const k = addDays(t, -i); if (i > 41 || i % 13 !== 6) state.days[k] = { n: 20 + (i * 7) % 30, ok: { r: [], p: [] }, learned: [], rev: [], ms: 600000 + (i * 37 % 11) * 90000 }; } MILESTONES.forEach(m => { if (m.test()) state.milestones[m.id] = addDays(t, -3); }); save();",
+        "reload",
+        "eval:go('grammar')",
+        "wait:1200",
+        "eval:[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).position==='fixed'&&e.getBoundingClientRect().top>600&&e.getBoundingClientRect().width<90).forEach(e=>e.style.visibility='hidden')",
+        "wait:300"
+      ]
+    },
+    {
+      "file": "cafe.png",
+      "size": "phone",
+      "settle": 1500,
+      "steps": [
+        "eval:/* the trailer's learner a few weeks in (tools/trailer/cam.mjs) */ const t = today(); KANA.forEach(e => learn(e.k)); const ws = Object.keys(WORD_BY); ws.slice(0, Math.floor(ws.length * 0.55)).forEach(k => learn(k)); Object.keys(KANJI_BY).slice(0, 60).forEach(k => learn(k)); Object.keys(PATTERN_BY).slice(0, 28).forEach(k => learn(k)); state.gacha.earned = 520; state.gacha.spent = 300; TOY_SETS[0].toys.forEach(x => state.gacha.owned[x.id] = 1); TOY_SETS[1].toys.slice(0, 7).forEach(x => state.gacha.owned[x.id] = 1); for (let i = 1; i < 45; i++) { const k = addDays(t, -i); if (i > 41 || i % 13 !== 6) state.days[k] = { n: 20 + (i * 7) % 30, ok: { r: [], p: [] }, learned: [], rev: [], ms: 600000 + (i * 37 % 11) * 90000 }; } MILESTONES.forEach(m => { if (m.test()) state.milestones[m.id] = addDays(t, -3); }); save();",
+        "reload",
+        "eval:go('menu'); menuId='cafe'; renderMenu(); scrollTo(0,372)",
+        "wait:1200",
+        "eval:[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).position==='fixed'&&e.getBoundingClientRect().top>600&&e.getBoundingClientRect().width<90).forEach(e=>e.style.visibility='hidden')",
+        "wait:300"
+      ]
+    },
+    {
+      "file": "games.png",
+      "size": "phone",
+      "settle": 1500,
+      "steps": [
+        "eval:/* the trailer's learner a few weeks in (tools/trailer/cam.mjs) */ const t = today(); KANA.forEach(e => learn(e.k)); const ws = Object.keys(WORD_BY); ws.slice(0, Math.floor(ws.length * 0.55)).forEach(k => learn(k)); Object.keys(KANJI_BY).slice(0, 60).forEach(k => learn(k)); Object.keys(PATTERN_BY).slice(0, 28).forEach(k => learn(k)); state.gacha.earned = 520; state.gacha.spent = 300; TOY_SETS[0].toys.forEach(x => state.gacha.owned[x.id] = 1); TOY_SETS[1].toys.slice(0, 7).forEach(x => state.gacha.owned[x.id] = 1); for (let i = 1; i < 45; i++) { const k = addDays(t, -i); if (i > 41 || i % 13 !== 6) state.days[k] = { n: 20 + (i * 7) % 30, ok: { r: [], p: [] }, learned: [], rev: [], ms: 600000 + (i * 37 % 11) * 90000 }; } MILESTONES.forEach(m => { if (m.test()) state.milestones[m.id] = addDays(t, -3); }); save();",
+        "reload",
+        "eval:go('games'); await new Promise(r=>setTimeout(r,600)); scrollTo(0,250)",
+        "wait:1200",
+        "eval:[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).position==='fixed'&&e.getBoundingClientRect().top>600&&e.getBoundingClientRect().width<90).forEach(e=>e.style.visibility='hidden')",
+        "wait:300"
+      ]
+    }
+  ]
+}

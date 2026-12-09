@@ -1,0 +1,64 @@
+{
+  "version": 3,
+  "name": "Shop OS",
+  "tagline": "The back of house for coffee shops",
+  "pitch": "Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.",
+  "accent": "#8a5a36",
+  "status": "In progress",
+  "problem": "A café runs on sticky notes, group chats and five different apps.",
+  "stats": [
+    { "value": "5", "label": "roles, from owner to barista" },
+    { "value": "2", "label": "languages: English and Simplified Chinese" },
+    { "value": "0", "label": "servers needed for the offline edition" }
+  ],
+  "features": [
+    {
+      "title": "Recipes with costing",
+      "text": "Sizes, sub-recipes and allergens, with cost and margin per size.",
+      "details": [
+        "Syrups and cold brew nest inside drinks",
+        "Version history with a note on every save",
+        "About 20 starter café recipes to begin with"
+      ],
+      "screen": { "src": "recipe.webp", "alt": "A latte recipe with ingredients per size, cost per serving and margin" }
+    },
+    {
+      "title": "Today, on any screen",
+      "text": "Only what needs doing: late checklists, low stock and orders due.",
+      "details": [
+        "Readings with −/+ nudges and same as last",
+        "Every screen in Simplified Chinese, per person"
+      ],
+      "screen": { "src": "today-phone.webp", "alt": "The Today screen on a phone, listing what needs attention", "frame": "phone" }
+    },
+    {
+      "title": "Menus and boards",
+      "text": "Seasonal menus go live by date, and the TV menu board follows.",
+      "details": [
+        "Board names for customers, recipe names for staff",
+        "Sold out in one tap from the bar"
+      ],
+      "screen": { "src": "menu-board.webp", "alt": "The menu board designer showing a chalkboard-style TV menu" }
+    },
+    {
+      "title": "A brand from one kit",
+      "text": "Cups, stickers, signs and posts that update with a colour or price.",
+      "details": [
+        "Logo set and a printable brand guide",
+        "Allergen labels filled in from recipes"
+      ],
+      "screen": { "src": "brand-studio.webp", "alt": "The brand studio with cups, bags, menu boards, stickers, labels, signs and social posts" }
+    }
+  ],
+  "screens": [
+    { "src": "today.webp", "alt": "The Today screen: a greeting from the shop mascot, the time clock, and a list of everything that needs attention" },
+    { "src": "bar-mode.webp", "alt": "Bar mode on a tablet: big recipe tiles on a dark background" },
+    { "src": "plan.webp", "alt": "Plan overview with net sales, food cost percentage, waste and a sales chart" }
+  ],
+  "facts": {
+    "worksOn": "iPad, phone and desktop",
+    "data": "Your server, or the device",
+    "builtWith": "Next.js, React and SQLite",
+    "started": "Dec 2026"
+  }
+}
