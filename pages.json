@@ -1,0 +1,1228 @@
+{
+  "coffee-shop-os": {
+    "slides": [
+      {
+        "src": "local/coffee-shop-os/procedures.jpg",
+        "alt": "The Playbook: procedures grouped by cleaning, equipment, food safety and opening"
+      },
+      {
+        "src": "local/coffee-shop-os/plan.webp",
+        "alt": "Plan overview with net sales, food cost percentage, waste and a sales chart"
+      }
+    ],
+    "notes": {
+      "title": "Procedures that run the shop",
+      "items": [
+        {
+          "title": "Write it down once",
+          "text": "Every routine becomes a numbered procedure with photos, warnings and its past versions, so how things are done doesn't live in one person's head.",
+          "details": [
+            "Steps that mention a wait get a timer suggested"
+          ],
+          "image": "local/coffee-shop-os/procedure-phone.png",
+          "alt": "A procedure for backflushing the espresso machine: numbered steps, with a warning never to use dish soap"
+        },
+        {
+          "title": "Follow it with your hands full",
+          "text": "Step through shows one big step at a time, full screen. Tap anywhere to tick it off, and timers keep running and chime while you carry on.",
+          "details": [
+            "The screen stays awake until you're done"
+          ],
+          "image": "local/coffee-shop-os/step-phone.png",
+          "alt": "Step 3 of 5, full screen: run the group for 10 seconds, with a timer"
+        },
+        {
+          "title": "Tied to the daily checklist",
+          "text": "Each item on a checklist can link to the procedure behind it, so nobody has to guess. A reading that's out of range needs a fix written down before anyone signs off.",
+          "details": [
+            "Readings are kept as a food safety log for inspectors"
+          ],
+          "image": "local/coffee-shop-os/checklist-phone.png",
+          "alt": "A checklist on a phone, with temperature readings and plus and minus buttons"
+        },
+        {
+          "title": "Know who's trained on what",
+          "text": "Procedures build into training paths. Trainees mark what they've learned, someone signs off on what they've watched, and a changed procedure asks the team to confirm they've read it.",
+          "details": [
+            "A skills matrix shows the whole team at a glance"
+          ],
+          "image": "local/coffee-shop-os/training-phone.png",
+          "alt": "Training on a phone: one sign-off waiting, and paths for a new barista and a shift lead"
+        }
+      ]
+    },
+    "nerdy": {
+      "text": "A full-stack app with a real database, plus an offline edition that runs the same screens on one tablet with no server at all.",
+      "details": [
+        "Who can see and change what is checked on the server for every page and action",
+        "Recipe costs roll up through sub-recipes to any depth, with protection against loops",
+        "A test fails if any text on screen is missing its Chinese translation"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "iPad, phone and desktop"
+        ],
+        [
+          "Built with",
+          "Next.js, React and TypeScript"
+        ],
+        [
+          "Saves to",
+          "SQLite, or the tablet itself"
+        ],
+        [
+          "Languages",
+          "English and Simplified Chinese"
+        ],
+        [
+          "Offline",
+          "Yes, in the offline edition"
+        ],
+        [
+          "Code",
+          "About 43,000 lines"
+        ]
+      ]
+    }
+  },
+  "value-maxxing": {
+    "notes": {
+      "title": "How it researches",
+      "items": [
+        {
+          "title": "1. Map the whole market",
+          "text": "Before it searches for anything, it lists the 15 to 25 brands a shopper would expect to see: top sellers, store brands, premium names, niche ones and enthusiast favourites. That way, whatever ranks first in a search never decides what gets compared."
+        },
+        {
+          "title": "2. Ask the independents",
+          "text": "Testing labs and review sites come first, then forums and owners who live with the product. Any brand they rate that the map missed gets added to the list."
+        },
+        {
+          "title": "3. Price every product",
+          "text": "Then it goes product by product across stores for today's prices. A price only counts as current if it actually saw it. Anything else is marked as an estimate."
+        },
+        {
+          "title": "4. Check for gaps",
+          "text": "Last, it holds the research up against the first map and goes back for any brand that got left out, so the report covers the market rather than just the easy results."
+        }
+      ]
+    },
+    "slides": [
+      {
+        "src": "local/value-maxxing/full.jpg",
+        "alt": "A full report on robot vacuums"
+      },
+      {
+        "src": "local/value-maxxing/brands.jpg",
+        "alt": "Brands compared: pros, cons and who each one suits"
+      },
+      {
+        "src": "local/value-maxxing/curve.jpg",
+        "alt": "A chart of where paying more stops paying off"
+      }
+    ],
+    "nerdy": {
+      "text": "One self-contained HTML file that runs as a Claude artifact: it does the research, checks the answer and draws the report.",
+      "details": [
+        "Research and formatting are separate steps, so neither gets shortchanged",
+        "The report is written in three parts at once against a JSON schema, then merged and cleaned",
+        "Charts are drawn as inline SVG, with no chart library"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Any browser"
+        ],
+        [
+          "Built with",
+          "Claude, plain JavaScript and SVG"
+        ],
+        [
+          "Saves to",
+          "Your Claude account"
+        ],
+        [
+          "Exports",
+          "HTML, Word and PDF"
+        ],
+        [
+          "Code",
+          "About 4,900 lines"
+        ]
+      ]
+    }
+  },
+  "writers-blocks": {
+    "slides": [
+      {
+        "src": "stage/writers-blocks/draft.jpg",
+        "alt": "Writing a scene, with its purpose pinned above the page"
+      },
+      {
+        "src": "stage/writers-blocks/board.jpg",
+        "alt": "The Board: a chapter's sections as cards"
+      },
+      {
+        "src": "stage/writers-blocks/revise.jpg",
+        "alt": "Reading the whole manuscript through to revise it"
+      }
+    ],
+    "nerdy": {
+      "text": "A writing app where your book is one file on your own computer, so there's no account and nothing to export your way out of.",
+      "details": [
+        "If the file changes on another device, it asks rather than overwriting",
+        "A service worker keeps it working offline, fonts included",
+        "Typing sounds are synthesised on the fly, with no audio files"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers, installable"
+        ],
+        [
+          "Built with",
+          "Plain HTML, CSS and JavaScript"
+        ],
+        [
+          "Saves to",
+          "A file on your computer"
+        ],
+        [
+          "Offline",
+          "Yes"
+        ],
+        [
+          "Code",
+          "About 10,000 lines"
+        ]
+      ]
+    }
+  },
+  "learn_japanese_nihongo_quest": {
+    "phones": {
+      "alt": "Nihongo Quest on a phone: the hiragana chart, how a sentence is built, a café menu and the capsule toy machine",
+      "images": [
+        "stage/nihongo-quest/kana.png",
+        "stage/nihongo-quest/grammar.png",
+        "stage/nihongo-quest/cafe.png",
+        "stage/nihongo-quest/games.png"
+      ]
+    },
+    "notes": {
+      "title": "Design challenges",
+      "items": [
+        {
+          "title": "A menu one thumb can reach",
+          "text": "Eleven sections won't fit across a phone, and a menu in the top corner is the hardest place to reach one-handed. So I put one round button at the bottom right. It opens a wheel of five groups, and whichever is in the middle shows its sections as squares: spin to a group, tap a square.",
+          "details": [
+            "The wheel loops, so no group is ever far away",
+            "The bottom third is for doing, the top is for reading"
+          ],
+          "image": "stage/nihongo-quest/menu.png",
+          "alt": "The menu open at the foot of the screen: a wheel with Practise, Play and Out, and seven squares of games above it"
+        },
+        {
+          "title": "A writing pad that marks like a teacher",
+          "text": "Marking strokes strictly kept failing good handwriting: か came back wrong over one short tick. Now the pad lines your drawing up with the character first, so a little small or off-centre is fine. One thing off earns a △, the mark Japanese teachers give for nearly, and replays only that stroke.",
+          "details": [
+            "Direction still counts: it's what tells ソ from ン",
+            "The box fills the phone's width, with its tools underneath"
+          ],
+          "image": "stage/nihongo-quest/writing.png",
+          "alt": "か written in the practice box with its last stroke in gold, and the verdict: Nearly, stroke 3 goes the wrong way round"
+        },
+        {
+          "title": "A notebook of what you miss",
+          "text": "Going back over everything spends most of your time on what you already know. So every miss, from lessons, practice and sprints, lands in one notebook with a count beside it. Practise these then builds a session out of the twelve you miss most.",
+          "details": [
+            "Each comes back its own way: kana heard, words typed",
+            "A △ is practice, so it never counts as a mistake"
+          ],
+          "image": "stage/nihongo-quest/mistakes.png",
+          "alt": "The mistakes notebook: kana and words, each with how many times it was missed, and a Practise these link"
+        },
+        {
+          "title": "Minute math, for kana",
+          "text": "Knowing a kana and reading it at speed are different things, and speed comes from repetition. So I borrowed the timed math sheet from school: a set number of questions in one to five minutes, short enough for a train ride, and it works offline.",
+          "details": [
+            "Six kinds: read, listen, type, write, and two for words",
+            "A miss goes to the notebook and never sets reviews back"
+          ],
+          "image": "stage/nihongo-quest/sprint.png",
+          "alt": "A sprint part-way through: the kana も, four answers to tap, a strip of marks and 1:57 on the clock"
+        }
+      ]
+    },
+    "slides": [
+      {
+        "src": "stage/nihongo-quest/desktop-sushi.jpg",
+        "alt": "The sushi counter on a desktop: a cat chef behind a belt of plates with name cards"
+      },
+      {
+        "src": "stage/nihongo-quest/desktop-konbini.jpg",
+        "alt": "The convenience store on a desktop: a wall of drinks to pick up and read"
+      },
+      {
+        "src": "stage/nihongo-quest/desktop.png",
+        "alt": "The Record page: study streak and time, minutes a day, and a wall of milestone medals"
+      }
+    ],
+    "features": [
+      {
+        "title": "Practical and gamified",
+        "text": "It moves in small steps: a handful of new characters a day, street scenes and games to make them stick, and a review day every so often to catch what slipped.",
+        "details": [
+          "New lessons pause every fourth day, or after a break, to go back over the last few",
+          "15 places to visit open up as you learn to read them, from a sushi counter to a train station",
+          "Every game pays coins for a capsule machine full of Japanese toys"
+        ],
+        "media": [
+          {
+            "alt": "Out and about on a phone: the sushi counter, the train station and a festival stall",
+            "images": [
+              "stage/nihongo-quest/sushi.png",
+              "stage/nihongo-quest/station.png",
+              "stage/nihongo-quest/festival.png"
+            ]
+          },
+          {
+            "alt": "Three games on a phone: slicing kana in Ninja slice, finding a word in Trails, and the capsule machine",
+            "images": [
+              "stage/nihongo-quest/ninja.png",
+              "stage/nihongo-quest/trail.png",
+              "stage/nihongo-quest/games.png"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Grammar you can see",
+        "text": "Sentences come apart into pieces you put back together yourself, and the harder patterns stay locked until you've learned every word they use.",
+        "details": [
+          "40 patterns open a few at a time, each with a short lesson",
+          "Sprints are yours to set up: what to drill, how many, how long and how it's marked",
+          "Six kinds of sprint, from reading a character to writing it by hand"
+        ],
+        "media": [
+          {
+            "alt": "Building a sentence from tiles, the list of grammar patterns with the later ones locked, and the options for a sprint",
+            "images": [
+              "stage/nihongo-quest/build.png",
+              "stage/nihongo-quest/grammar-list.png",
+              "stage/nihongo-quest/sprint-setup.png"
+            ]
+          }
+        ]
+      }
+    ],
+    "nerdy": {
+      "text": "Plain HTML, CSS and JavaScript with no framework and no build step, so pushing to GitHub is the whole deploy.",
+      "details": [
+        "A service worker keeps the app, fonts and audio on your device, so it works with no signal",
+        "Signing in with Google syncs through Firestore, and merges two devices without losing anything from either",
+        "Handwriting is checked by comparing strokes as geometry, right in the browser, with no AI"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Phone and desktop, installable"
+        ],
+        [
+          "Built with",
+          "Plain HTML, CSS and JavaScript"
+        ],
+        [
+          "Saves to",
+          "The browser, or your Google account"
+        ],
+        [
+          "Syncs with",
+          "Firebase sign-in and Firestore"
+        ],
+        [
+          "Offline",
+          "Yes"
+        ],
+        [
+          "Code",
+          "About 23,000 lines"
+        ]
+      ]
+    }
+  },
+  "trip_planner": {
+    "slides": [
+      {
+        "src": "stage/trip-board/coverage.jpg",
+        "alt": "Coverage: each day's plans on a city map"
+      },
+      {
+        "src": "stage/trip-board/food.jpg",
+        "alt": "Eat and drink: the restaurants from each city's guide"
+      }
+    ],
+    "nerdy": {
+      "text": "One HTML file that holds a whole trip, city guides included, so a plan can be sent as a single file.",
+      "details": [
+        "Maps can be drawn from coordinates alone, so they work offline and print",
+        "Drop in a booking as a PDF or screenshot and it reads the details out",
+        "Trips export as a file anyone can import"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Phone and desktop"
+        ],
+        [
+          "Built with",
+          "One HTML file, no framework"
+        ],
+        [
+          "Saves to",
+          "The browser, or a linked file"
+        ],
+        [
+          "Offline",
+          "Yes, with plain maps"
+        ],
+        [
+          "Code",
+          "About 11,600 lines"
+        ]
+      ]
+    }
+  },
+  "notebook_portfolio": {
+    "nerdy": {
+      "text": "One static page with nothing to fetch. Editing, reading, printing and exporting all use the same renderer, so they always match.",
+      "details": [
+        "Photos live in the browser's database, so a notebook can hold plenty",
+        "A finished notebook exports as one file that opens anywhere"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "One HTML file, no framework"
+        ],
+        [
+          "Saves to",
+          "The browser, photos included"
+        ],
+        [
+          "Exports",
+          "A standalone page or print"
+        ],
+        [
+          "Code",
+          "About 4,200 lines of JavaScript"
+        ]
+      ]
+    }
+  },
+  "room-to-breathe": {
+    "nerdy": {
+      "text": "Everything is drawn on a canvas in plain JavaScript, down to the furniture.",
+      "details": [
+        "Scoring checks for a real 75 cm walking path to every door, bed and sofa",
+        "Furniture turns in 15° steps, and every plan has three saves"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "Plain JavaScript and canvas"
+        ],
+        [
+          "Saves to",
+          "The browser"
+        ],
+        [
+          "Furniture",
+          "70 pieces"
+        ],
+        [
+          "Code",
+          "About 3,400 lines"
+        ]
+      ]
+    }
+  },
+  "awl-gusset": {
+    "nerdy": {
+      "text": "A geometry engine in plain JavaScript, working in millimetres from the first measurement to the printed sheet.",
+      "details": [
+        "Every seam is planned once, so two pieces that meet always get the same number of holes",
+        "The PDF export was written from scratch"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "Plain JavaScript, no libraries"
+        ],
+        [
+          "Saves to",
+          "The browser, or a file"
+        ],
+        [
+          "Exports",
+          "Vector PDF at full size"
+        ],
+        [
+          "Code",
+          "About 12,000 lines"
+        ]
+      ]
+    }
+  },
+  "learn_chinese_hanzi_quest": {
+    "slides": [
+      {
+        "src": "stage/hanzi-quest/library.jpg",
+        "alt": "The library: every character so far, underlined by how well it's known"
+      },
+      {
+        "src": "stage/hanzi-quest/write.jpg",
+        "alt": "The exercise book: squared paper to write on, with characters to trace"
+      },
+      {
+        "src": "stage/hanzi-quest/today.jpg",
+        "alt": "Today: the session, practice and decks"
+      }
+    ],
+    "nerdy": {
+      "text": "Plain HTML, CSS and JavaScript with no build step. Its engine went on to power Nihongo Quest and Cantonese Quest too.",
+      "details": [
+        "Your handwriting is saved as strokes rather than pictures, so a full page is about 30 KB instead of 333",
+        "All the spoken audio ships in one 2 MB file",
+        "A smoke test runs before every push"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop and phone browsers"
+        ],
+        [
+          "Built with",
+          "Plain HTML, CSS and JavaScript"
+        ],
+        [
+          "Saves to",
+          "The browser, or your Google account"
+        ],
+        [
+          "Syncs with",
+          "Firebase sign-in and Firestore"
+        ],
+        [
+          "Code",
+          "About 20,000 lines"
+        ]
+      ]
+    }
+  },
+  "learn_cantonese_quest": {
+    "slides": [
+      {
+        "src": "stage/cantonese-quest/library.jpg",
+        "alt": "The library: characters learned so far, with the rest waiting in grey"
+      },
+      {
+        "src": "stage/cantonese-quest/record.jpg",
+        "alt": "The record: streak, study days and how solid each skill is"
+      }
+    ],
+    "nerdy": {
+      "text": "Built on Hanzi Quest's engine, with its own curriculum, tone system and fonts.",
+      "details": [
+        "370 spoken clips load after the page does, so it opens fast",
+        "Scripts check every romanisation and character breakdown",
+        "A smoke test runs before every push"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop and phone browsers"
+        ],
+        [
+          "Built with",
+          "Plain HTML, CSS and JavaScript"
+        ],
+        [
+          "Saves to",
+          "The browser, or your Google account"
+        ],
+        [
+          "Syncs with",
+          "Firebase sign-in and Firestore"
+        ],
+        [
+          "Code",
+          "About 22,000 lines"
+        ]
+      ]
+    }
+  },
+  "groundwork_habits_tasks": {
+    "phones": {
+      "alt": "Groundwork on a phone: today's habit rings, a focus timer growing a seedling, leg exercises to tap off, and the year in check-ins",
+      "images": [
+        "stage/groundwork/habits.png",
+        "stage/groundwork/focus.png",
+        "stage/groundwork/workout.png",
+        "stage/groundwork/year.png"
+      ]
+    },
+    "slides": [
+      {
+        "src": "stage/groundwork/desktop.png",
+        "alt": "Groundwork on a desktop: 2 of 5 done, with a ring for each habit"
+      },
+      {
+        "src": "stage/groundwork/month.jpg",
+        "alt": "The Month view: a small calendar for each habit, with this month against last"
+      },
+      {
+        "src": "stage/groundwork/year-desktop.jpg",
+        "alt": "The Year view: 417 check-ins and a grid for each habit"
+      },
+      {
+        "src": "stage/groundwork/workout-desktop.jpg",
+        "alt": "Workout mode: Pull day, with a circle for each exercise"
+      }
+    ],
+    "nerdy": {
+      "text": "The whole app is one HTML file with no framework: habits, focus timer, workouts, charts and all.",
+      "details": [
+        "Sign in with Google or GitHub and changes arrive live on every device through Firestore",
+        "Each device can keep its own layout of the same data",
+        "A backup is one file, and restoring keeps a copy of what it replaced"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Phone and desktop"
+        ],
+        [
+          "Built with",
+          "One HTML file, no framework"
+        ],
+        [
+          "Saves to",
+          "The browser, or your account"
+        ],
+        [
+          "Syncs with",
+          "Firebase sign-in and Firestore"
+        ],
+        [
+          "Code",
+          "About 8,600 lines"
+        ]
+      ]
+    }
+  },
+  "recipe_book": {
+    "slides": [
+      {
+        "src": "stage/recipe-book/recipe.jpg",
+        "alt": "Chewy chocolate chip cookies: the real times, then the ingredients"
+      },
+      {
+        "src": "stage/recipe-book/tonkatsu.jpg",
+        "alt": "Tonkatsu, with a note on why it takes longer than the source claims"
+      }
+    ],
+    "nerdy": {
+      "text": "One HTML file that works offline by double-clicking it, recipes and all.",
+      "details": [
+        "Tests cover the timers, imports and backups",
+        "It keeps the screen awake while you cook"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Phone and desktop"
+        ],
+        [
+          "Built with",
+          "One HTML file, no framework"
+        ],
+        [
+          "Saves to",
+          "The browser"
+        ],
+        [
+          "Offline",
+          "Yes"
+        ],
+        [
+          "Code",
+          "About 4,500 lines"
+        ]
+      ]
+    }
+  },
+  "cha-chaan-teng-rush": {
+    "slides": [
+      {
+        "src": "stage/cha-chaan-teng-rush/regions.jpg",
+        "alt": "The opening screen: choose Hong Kong or Japan in neon"
+      },
+      {
+        "src": "stage/cha-chaan-teng-rush/kitchen.jpg",
+        "alt": "The kitchen up close in the middle of a rush"
+      }
+    ],
+    "nerdy": {
+      "text": "One game engine runs both restaurants, and each one is a theme on top. Every pixel is drawn in code.",
+      "details": [
+        "All the sound is made in the browser, with no audio files",
+        "Orders are called out in Cantonese if the device has a voice for it"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "Plain JavaScript and canvas"
+        ],
+        [
+          "Saves to",
+          "The browser"
+        ],
+        [
+          "Assets",
+          "None: drawn and synthesised"
+        ],
+        [
+          "Code",
+          "About 8,900 lines"
+        ]
+      ]
+    }
+  },
+  "pyon_mart": {
+    "nerdy": {
+      "text": "A 3D shop with no 3D files: the building, the products and every label are generated in code.",
+      "details": [
+        "Labels remember where each word was drawn, which is how hovering can translate them",
+        "The sounds are synthesised too"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop, with a keyboard"
+        ],
+        [
+          "Built with",
+          "three.js and Vite"
+        ],
+        [
+          "Assets",
+          "None: all made in code"
+        ],
+        [
+          "Code",
+          "About 5,500 lines"
+        ]
+      ]
+    }
+  },
+  "ui_field_guide": {
+    "nerdy": {
+      "text": "The library, the previews and the mockup builder are one HTML file.",
+      "details": [
+        "A bookmarklet can send any live page into it to be redesigned",
+        "Mockups carry their own element definitions, so they open complete anywhere"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "One HTML file, no framework"
+        ],
+        [
+          "Saves to",
+          "The browser"
+        ],
+        [
+          "Elements",
+          "379"
+        ]
+      ]
+    }
+  },
+  "yearly_calendar": {
+    "nerdy": {
+      "text": "One HTML file that packs overlapping plans into lanes, so a clash shows up as a taller row.",
+      "details": [
+        "Lead time joins the packing, so two busy run-ups clash even when the events don't",
+        "Backups restore exactly, checked by a test"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "One HTML file, no framework"
+        ],
+        [
+          "Saves to",
+          "The browser"
+        ],
+        [
+          "Exports",
+          "CSV and print"
+        ],
+        [
+          "Code",
+          "About 1,900 lines"
+        ]
+      ]
+    }
+  },
+  "planner": {
+    "nerdy": {
+      "text": "Plain HTML, CSS and JavaScript on a grid that's accurate to the minute.",
+      "details": [
+        "Neighbouring blocks of the same activity merge by themselves",
+        "Anything locked can't be overwritten by accident"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "Plain HTML, CSS and JavaScript"
+        ],
+        [
+          "Saves to",
+          "The browser"
+        ],
+        [
+          "Code",
+          "About 2,800 lines"
+        ]
+      ]
+    }
+  },
+  "loose_leaf_notes": {
+    "nerdy": {
+      "text": "Plain HTML, CSS and JavaScript, with the teaware and charts drawn as SVG.",
+      "details": [
+        "Pages can be rearranged by dragging, using a layout editor I wrote to drop into any project",
+        "Rearranged pages export straight into UI Field Guide"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "Plain HTML, CSS and JavaScript"
+        ],
+        [
+          "Saves to",
+          "The browser"
+        ],
+        [
+          "Exports",
+          "CSV and JSON"
+        ],
+        [
+          "Code",
+          "About 7,200 lines"
+        ]
+      ]
+    }
+  },
+  "skincare_shelf": {
+    "nerdy": {
+      "text": "One HTML file that installs on a phone like an app. No account and no server.",
+      "details": [
+        "The camera scans barcodes to find a product",
+        "A service worker keeps it working offline"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Phones, installable"
+        ],
+        [
+          "Built with",
+          "One HTML file, no framework"
+        ],
+        [
+          "Saves to",
+          "The browser"
+        ],
+        [
+          "Offline",
+          "Yes"
+        ],
+        [
+          "Code",
+          "About 2,000 lines"
+        ]
+      ]
+    }
+  },
+  "ring-shortlist": {
+    "nerdy": {
+      "text": "Every ring is drawn as SVG from its measurements, so there isn't a single picture file.",
+      "details": [
+        "Marking your finger's edges sets the scale, so rings appear at their true size on your hand"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "One HTML file and SVG"
+        ],
+        [
+          "Saves to",
+          "The browser"
+        ],
+        [
+          "Code",
+          "About 2,100 lines"
+        ]
+      ]
+    }
+  },
+  "off-script": {
+    "slides": [
+      {
+        "src": "stage/off-script/sort.jpg",
+        "alt": "Quick sort: tapping through titles already seen"
+      },
+      {
+        "src": "stage/off-script/pick.jpg",
+        "alt": "A pick, with buttons for watching, seen, later and not interested"
+      }
+    ],
+    "nerdy": {
+      "text": "A small page and a big catalog. Every pick happens in the browser, with no AI and no popularity data.",
+      "details": [
+        "A GitHub Action refreshes the catalog on the first of each month",
+        "Your dislikes fade by half every six months, and some picks ignore them on purpose"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Desktop browsers"
+        ],
+        [
+          "Built with",
+          "One HTML file and a JSON catalog"
+        ],
+        [
+          "Saves to",
+          "The browser, or your Google account"
+        ],
+        [
+          "Syncs with",
+          "Firebase sign-in and Firestore"
+        ],
+        [
+          "Catalog",
+          "TMDB, refreshed monthly"
+        ]
+      ]
+    }
+  },
+  "magpie": {
+    "nerdy": {
+      "text": "A Chrome extension in plain JavaScript. Everything stays in your own Chrome profile.",
+      "details": [
+        "Full-size photos are kept, but cards load small thumbnails so the board stays quick",
+        "With your own API key, Claude reads each page for the details that matter"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Chrome on desktop"
+        ],
+        [
+          "Built with",
+          "Plain JavaScript and esbuild"
+        ],
+        [
+          "Saves to",
+          "Your Chrome profile"
+        ],
+        [
+          "Optional",
+          "Claude, with your own key"
+        ],
+        [
+          "Code",
+          "About 4,900 lines"
+        ]
+      ]
+    }
+  },
+  "photobook_studio": {
+    "showcase": {
+      "title": "Styles, templates and stickers",
+      "groups": [
+        {
+          "title": "Book templates",
+          "text": "One click restyles the whole book: the paper, type, layouts and colour.",
+          "cols": 3,
+          "items": [
+            {
+              "image": "stage/photobook-studio/book-travel-journal.jpg",
+              "label": "Travel journal"
+            },
+            {
+              "image": "stage/photobook-studio/book-wedding.jpg",
+              "label": "Wedding album"
+            },
+            {
+              "image": "stage/photobook-studio/book-baby.jpg",
+              "label": "First year"
+            },
+            {
+              "image": "stage/photobook-studio/book-family.jpg",
+              "label": "Family yearbook"
+            },
+            {
+              "image": "stage/photobook-studio/book-year-review.jpg",
+              "label": "Year in review"
+            },
+            {
+              "image": "stage/photobook-studio/book-field-notes.jpg",
+              "label": "Field notes"
+            }
+          ]
+        },
+        {
+          "title": "Poster templates",
+          "text": "The same photos on one big sheet, in very different moods.",
+          "cols": 4,
+          "items": [
+            {
+              "image": "stage/photobook-studio/poster-postcard.jpg",
+              "label": "Greetings from"
+            },
+            {
+              "image": "stage/photobook-studio/poster-circles.jpg",
+              "label": "Night circles"
+            },
+            {
+              "image": "stage/photobook-studio/poster-party.jpg",
+              "label": "Pinboard party"
+            },
+            {
+              "image": "stage/photobook-studio/poster-magazine.jpg",
+              "label": "Magazine cover"
+            },
+            {
+              "image": "stage/photobook-studio/poster-film.jpg",
+              "label": "Film strip"
+            },
+            {
+              "image": "stage/photobook-studio/poster-gallery.jpg",
+              "label": "Gallery"
+            },
+            {
+              "image": "stage/photobook-studio/poster-year.jpg",
+              "label": "Year in review"
+            },
+            {
+              "image": "stage/photobook-studio/poster-minimal.jpg",
+              "label": "Minimal hero"
+            }
+          ]
+        },
+        {
+          "title": "Sticker packs",
+          "text": "Six packs with their own colours and effects, from die-cut borders to glowing neon. In the Mac version.",
+          "cols": 3,
+          "items": [
+            {
+              "image": "stage/photobook-studio/stickers-retro.jpg",
+              "label": "Retro"
+            },
+            {
+              "image": "stage/photobook-studio/stickers-neon.jpg",
+              "label": "Neon"
+            },
+            {
+              "image": "stage/photobook-studio/stickers-playful.jpg",
+              "label": "Playful"
+            },
+            {
+              "image": "stage/photobook-studio/stickers-bold.jpg",
+              "label": "Bold"
+            },
+            {
+              "image": "stage/photobook-studio/stickers-y2k.jpg",
+              "label": "Y2K"
+            },
+            {
+              "image": "stage/photobook-studio/stickers-editorial.jpg",
+              "label": "Editorial"
+            }
+          ]
+        },
+        {
+          "title": "Lettering looks",
+          "text": "A dozen of the 42 title styles, with shadows, glows and 3D built in. In the Mac version.",
+          "cols": 4,
+          "items": [
+            {
+              "image": "stage/photobook-studio/look-groovy.jpg",
+              "label": "70s groovy"
+            },
+            {
+              "image": "stage/photobook-studio/look-postcard.jpg",
+              "label": "Postcard"
+            },
+            {
+              "image": "stage/photobook-studio/look-western.jpg",
+              "label": "Western"
+            },
+            {
+              "image": "stage/photobook-studio/look-vogue.jpg",
+              "label": "Fashion masthead"
+            },
+            {
+              "image": "stage/photobook-studio/look-swash.jpg",
+              "label": "Italic swash"
+            },
+            {
+              "image": "stage/photobook-studio/look-gig.jpg",
+              "label": "Gig poster"
+            },
+            {
+              "image": "stage/photobook-studio/look-pop3d.jpg",
+              "label": "3D pop"
+            },
+            {
+              "image": "stage/photobook-studio/look-long.jpg",
+              "label": "Long shadow"
+            },
+            {
+              "image": "stage/photobook-studio/look-neon-pink.jpg",
+              "label": "Neon pink"
+            },
+            {
+              "image": "stage/photobook-studio/look-neon-sign.jpg",
+              "label": "Neon sign"
+            },
+            {
+              "image": "stage/photobook-studio/look-y2k-chrome.jpg",
+              "label": "Bubble chrome"
+            },
+            {
+              "image": "stage/photobook-studio/look-bubblegum.jpg",
+              "label": "Bubblegum"
+            }
+          ]
+        }
+      ]
+    },
+    "slides": [
+      {
+        "src": "stage/photobook-studio/editor-stickers.jpg",
+        "alt": "A pink pinboard poster in the editor, with the sticker packs open beside it"
+      },
+      {
+        "src": "stage/photobook-studio/editor-room.jpg",
+        "alt": "See it in a room: the poster framed on a wall above a sofa, at its real size"
+      },
+      {
+        "src": "stage/photobook-studio/editor-text.jpg",
+        "alt": "The editor's text styles beside a finished poster"
+      }
+    ],
+    "nerdy": {
+      "text": "The same TypeScript app runs two ways: as a Mac app with a local server, and entirely inside the browser with nothing uploaded.",
+      "details": [
+        "Photos are scored for sharpness and exposure, and near-duplicates are found by comparing image fingerprints",
+        "Every PDF is reopened and checked after export",
+        "The tests include a 500-photo import and a 60-page draft"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Any desktop browser, or a Mac"
+        ],
+        [
+          "Built with",
+          "TypeScript, React and PDFKit"
+        ],
+        [
+          "Saves to",
+          "Your device: IndexedDB or SQLite"
+        ],
+        [
+          "Offline",
+          "Yes, on the Mac"
+        ],
+        [
+          "Code",
+          "About 25,000 lines"
+        ]
+      ]
+    }
+  },
+  "background-studio": {
+    "nerdy": {
+      "text": "Open-source image models running entirely on a Mac, behind a local web page.",
+      "details": [
+        "Finished images are remembered by fingerprint, so a batch never does the same work twice",
+        "A small image model learns your categories from the pictures you tag"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Mac"
+        ],
+        [
+          "Built with",
+          "Python, Flask and rembg"
+        ],
+        [
+          "Saves to",
+          "Your Mac, never uploaded"
+        ],
+        [
+          "Offline",
+          "Yes, after setup"
+        ],
+        [
+          "Code",
+          "About 17,000 lines"
+        ]
+      ]
+    }
+  }
+}

@@ -43,7 +43,7 @@
   var HOME = "https://jkw2lo.github.io/projects/"; // absolute, so links still work in resume.pdf
 
   var main = document.getElementById("main");
-  var site = null, timeline = null, resume = null, all = [], bySlug = {}, byRepo = {}, groups = {}, filter = "all";
+  var site = null, pages = {}, timeline = null, resume = null, all = [], bySlug = {}, byRepo = {}, groups = {}, filter = "all";
 
   // ---------- helpers ----------
   function esc(s) {
@@ -101,6 +101,10 @@
     .then(function (d) { resume = d && d.name ? d : null; }, function () {});
   var timelineReady = fetch("timeline.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (t) { timeline = t && t.projects ? t : null; }, function () {});
+  // what this site adds to each project's page, by repo (its overview has the rest)
+  var pagesReady = fetch("pages.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (d) { pages = d || {}; }, function () {});
+  var page = function (p) { return pages[p.repo] || {}; };
   fetch("site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (s) {
     site = s;
     (s.groups || []).forEach(function (g) { groups[g.id] = g.label; });
@@ -140,7 +144,7 @@
         });
     }));
   }).then(function (items) {
-    return Promise.all([timelineReady, resumeReady]).then(function () { return items; });
+    return Promise.all([timelineReady, resumeReady, pagesReady]).then(function () { return items; });
   }).then(function (items) {
     all = items.filter(Boolean);
     all.forEach(function (p) { bySlug[p.slug] = p; byRepo[p.repo] = p; });
@@ -155,6 +159,7 @@
 
   function route() {
     var h = decodeURIComponent(location.hash.slice(1));
+    document.body.classList.remove("on-project");
     if (h === "stats") return renderStats();
     if (h === "resume" && editing) { startDraft(); if (resumeView === "preview") renderResume(tidy(draft)); else renderResumeForm(); }
     else if (h === "resume" && resume) renderResume();
@@ -253,7 +258,6 @@
     // back from a featured project: show that one
     var was = featured.map(function (p) { return p.slug; }).indexOf(lastSlug);
     if (was >= 0) homeReel.at = was;
-    reelNow = homeReel;
     main.innerHTML =
       '<section class="hero wrap">' +
         "<h1" + ed("@site", "headline") + ">" + accented(site.headline || "") + "</h1>" +
@@ -337,20 +341,22 @@
   // The featured projects, as a slide show: their names, a stage for the current one's picture, and
   // what it is below. It moves on by itself (pausing under the pointer or keyboard focus) until
   // someone picks a name or clicks the picture; then it stays put for the rest of the visit.
-  var REEL_MS = 6000, reelTimer = null; // REEL_MS matches .reel's --ms
-  // which slide is showing, and whether it's been stopped: the home page's, and the one on the page now
-  var homeReel = { at: 0, held: false }, reelNow = homeReel;
+  var REEL_MS = 6000; // matches .reel's --ms
+  // where the home page's show is, and whether it's been stopped, kept while you visit other pages
+  var homeReel = { at: 0, held: false }, reelWatch = null;
   // the paragraph under the picture: site.json's "blurbs", else the pitch and its first two features
   function blurb(p) {
     return str(site.blurbs && site.blurbs[p.repo], 400) ||
       [str(p.d.pitch, 200)].concat(list(p.d.features, 2).map(function (f) { return str(f && f.text, 120); })).filter(Boolean).join(" ");
   }
-  function phones(p) {
-    var set = site.phones && site.phones[p.repo];
-    var images = list(set && set.images, 4).map(function (u) { return safeUrl(str(u, 300), location.href); }).filter(Boolean);
-    var screens = list(set && set.screens, 3).map(function (x) { return { src: safeUrl(str(x && x.src, 300), location.href), alt: x && x.alt }; });
-    return images.length ? { alt: str(set.alt, 200), images: images, screens: screens } : null;
+  // pages.json's pictures: a set of phone screens to show side by side, or a screenshot
+  function picture(x) {
+    var at = function (u) { return safeUrl(str(u, 300), location.href); };
+    var images = list(x && x.images, 4).map(at).filter(Boolean);
+    if (images.length) return { alt: str(x.alt, 300), images: images };
+    return x && at(x.src) ? { src: at(x.src), alt: str(x.alt, 300), frame: x.frame } : null;
   }
+  function phones(p) { return picture(page(p).phones); }
   // one picture on a stage: a set of phone screens side by side, or a screenshot
   function slide(p, pic, on, attrs) {
     var cls = '<div class="reel-slide' + (on ? " on" : "");
@@ -358,15 +364,19 @@
       pic.images.map(function (u) { return '<img src="' + esc(u) + '" alt=""' + (on ? "" : ' loading="lazy"') + ">"; }).join("") + "</div>";
     return cls + (pic && pic.frame === "phone" ? " phone" : "") + '"' + (attrs || "") + ">" + img(p, pic, on ? "eager" : "") + "</div>";
   }
-  // a project page's pictures, at the top: a slide show when there's more than one
-  function gallery(p) {
-    var set = phones(p), pics = (set ? [set] : []).concat(set && set.screens.length ? set.screens : list(p.d.screens, 3));
+  // pictures on a project page: a slide show when there's more than one
+  function gallery(p, pics, first) {
     if (!pics.length) return "";
-    if (pics.length === 1 && !set) return '<div class="frame' + (pics[0].frame === "phone" ? " phone" : "") + '">' + img(p, pics[0], "eager") + "</div>";
-    return '<div class="reel gallery" id="reel"><div class="reel-stage">' + pics.map(function (pic, i) { return slide(p, pic, !i); }).join("") + "</div>" +
+    if (pics.length === 1 && !pics[0].images) return '<div class="frame' + (pics[0].frame === "phone" ? " phone" : "") + '">' + img(p, pics[0], first ? "eager" : "") + "</div>";
+    return '<div class="reel gallery"><div class="reel-stage">' + pics.map(function (pic, i) { return slide(p, pic, !i); }).join("") + "</div>" +
       (pics.length > 1 ? '<div class="reel-dots" role="group" aria-label="Pictures of ' + esc(p.name) + '">' + pics.map(function (pic, i) {
         return '<button type="button" data-reel="' + i + '" aria-pressed="' + !i + '" aria-label="Picture ' + (i + 1) + " of " + pics.length + '"><i></i></button>';
       }).join("") + "</div>" : "") + "</div>";
+  }
+  // the ones at the top: the phone screens, or the overview's own, then any extra from pages.json
+  function topPictures(p) {
+    var set = phones(p);
+    return (set ? [set] : list(p.d.screens, 3)).concat(list(page(p).slides, 6).map(picture).filter(Boolean));
   }
   function reel(ps) {
     if (homeReel.at >= ps.length) homeReel.at = 0;
@@ -388,44 +398,47 @@
           "<p" + ed("@site", "blurbs." + p.repo) + ">" + esc(blurb(p)) + "</p></div>";
       }).join("") + "</div></div>";
   }
-  function reelShow(i) {
-    var box = document.getElementById("reel");
-    if (!box) return;
-    reelNow.at = i;
+  function reelShow(box, i) {
+    box.reel.at = i;
     box.querySelectorAll("[data-reel]").forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
     [".reel-slide", ".reel-panel"].forEach(function (sel) {
       box.querySelectorAll(sel).forEach(function (el, k) { el.classList.toggle("on", k === i); });
     });
   }
-  // start the countdown to the next one over
-  function reelRun() {
-    clearTimeout(reelTimer);
-    var box = document.getElementById("reel");
-    if (!box) return;
+  function reelStop(box) {
+    clearTimeout(box.timer);
     box.classList.remove("auto", "paused");
+  }
+  // start the countdown to the next one over
+  function reelRun(box) {
+    reelStop(box);
     var n = box.querySelectorAll("[data-reel]").length;
-    if (reelNow.held || editing || n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!box.isConnected || box.unseen || box.reel.held || editing || n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     void box.offsetWidth; // so the bar starts from empty again
     box.classList.add("auto");
-    reelTimer = setTimeout(function () { reelShow((reelNow.at + 1) % n); reelRun(); }, REEL_MS);
+    box.timer = setTimeout(function () { if (box.isConnected) { reelShow(box, (box.reel.at + 1) % n); reelRun(box); } }, REEL_MS);
   }
   function reelStart() {
-    var box = document.getElementById("reel");
-    if (box) {
-      var pause = function () { clearTimeout(reelTimer); box.classList.add("paused"); };
+    if (reelWatch) reelWatch.disconnect();
+    reelWatch = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.unseen = !e.isIntersecting; reelRun(e.target); });
+    }, { threshold: 0.3 }) : null;
+    main.querySelectorAll(".reel").forEach(function (box) {
+      box.reel = box.id === "reel" ? homeReel : { at: 0, held: false };
+      var pause = function () { clearTimeout(box.timer); box.classList.add("paused"); };
       box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pause(); });
-      box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") reelRun(); });
+      box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") reelRun(box); });
       box.addEventListener("focusin", pause);
-      box.addEventListener("focusout", function (e) { if (!box.contains(e.relatedTarget) && !box.matches(":hover")) reelRun(); });
+      box.addEventListener("focusout", function (e) { if (!box.contains(e.relatedTarget) && !box.matches(":hover")) reelRun(box); });
       box.addEventListener("click", function (e) {
         var b = e.target.closest("[data-reel]");
         if (!b && !e.target.closest(".reel-stage")) return;
-        reelNow.held = true;
-        if (b) reelShow(+b.dataset.reel);
-        reelRun();
+        box.reel.held = true;
+        if (b) reelShow(box, +b.dataset.reel);
+        reelRun(box);
       });
-    }
-    reelRun();
+      if (reelWatch) reelWatch.observe(box); else reelRun(box);
+    });
   }
   function closing() {
     return '<section class="wrap talk" aria-labelledby="talkTitle">' +
@@ -452,33 +465,46 @@
     var more = e.more && link(e.more);
     return { title: str(e.title, 60) || "Examples", note: str(e.note, 200), items: items, more: more && more.label && more.url ? more : null };
   }
-  // a wall of what it can make, from site.json's "showcase": { title, groups: [{ title, text, cols, items: [{ image, label }] }] }
+  // a wall of what it can make, from pages.json's "showcase": { title, groups: [{ title, text, cols, items: [{ image, label }] }] }
   function showcaseSection(p) {
-    var w = site.showcase && site.showcase[p.repo], at = "showcase." + p.repo;
+    var w = page(p).showcase, at = p.repo + ".showcase";
     if (!w || !list(w.groups, 6).length) return "";
-    return '<section class="p-wall" aria-labelledby="wallTitle"><div class="section-title"><h2 id="wallTitle"' + ed("@site", at + ".title") + ">" + esc(str(w.title, 60)) + "</h2></div>" +
+    return '<section class="p-wall" aria-labelledby="wallTitle"><div class="section-title"><h2 id="wallTitle"' + ed("@pages", at + ".title") + ">" + esc(str(w.title, 60)) + "</h2></div>" +
       list(w.groups, 6).map(function (g, i) {
         var path = at + ".groups." + i;
-        return '<div class="wall"><h3' + ed("@site", path + ".title") + ">" + esc(str(g.title, 60)) + "</h3><p" + ed("@site", path + ".text") + ">" + esc(str(g.text, 200)) + "</p>" +
+        return '<div class="wall"><h3' + ed("@pages", path + ".title") + ">" + esc(str(g.title, 60)) + "</h3><p" + ed("@pages", path + ".text") + ">" + esc(str(g.text, 200)) + "</p>" +
           '<ul style="--cols:' + Math.min(6, Math.max(2, +g.cols || 3)) + '">' + list(g.items, 12).map(function (x) {
             return '<li><figure><img src="' + esc(safeUrl(str(x.image, 300), location.href)) + '" alt="" loading="lazy"><figcaption>' + esc(str(x.label, 40)) + "</figcaption></figure></li>";
           }).join("") + "</ul></div>";
       }).join("") + "</section>";
   }
-  // how it was designed, from site.json's "notes": { title, items: [{ title, text, details, image, alt }] }
+  // how it was designed, from pages.json's "notes": { title, items: [{ title, text, details, image, alt }] }
   function notesSection(p) {
-    var n = site.notes && site.notes[p.repo], at = "notes." + p.repo;
+    var n = page(p).notes, at = p.repo + ".notes";
     if (!n || !list(n.items, 6).length) return "";
-    return '<section class="p-notes" aria-labelledby="notesTitle"><div class="section-title"><h2 id="notesTitle"' + ed("@site", at + ".title") + ">" + esc(str(n.title, 60) || "How it’s designed") + "</h2></div>" +
+    return '<section class="p-notes" aria-labelledby="notesTitle"><div class="section-title"><h2 id="notesTitle"' + ed("@pages", at + ".title") + ">" + esc(str(n.title, 60) || "How it’s designed") + "</h2></div>" +
       '<div class="note-grid">' + list(n.items, 6).map(function (x, i) {
         var path = at + ".items." + i, src = safeUrl(str(x.image, 300), location.href);
-        return '<article class="note"><div><h3' + ed("@site", path + ".title") + ">" + esc(str(x.title, 60)) + "</h3>" +
-          "<p" + ed("@site", path + ".text") + ">" + esc(str(x.text, 500)) + "</p>" +
+        return '<article class="note"><div><h3' + ed("@pages", path + ".title") + ">" + esc(str(x.title, 60)) + "</h3>" +
+          "<p" + ed("@pages", path + ".text") + ">" + esc(str(x.text, 500)) + "</p>" +
           (list(x.details, 3).length ? '<ul class="feature-points">' + list(x.details, 3).map(function (t, j) {
-            return "<li" + ed("@site", path + ".details." + j) + ">" + esc(str(t, 120)) + "</li>";
+            return "<li" + ed("@pages", path + ".details." + j) + ">" + esc(str(t, 120)) + "</li>";
           }).join("") + "</ul>" : "") + "</div>" +
           (src ? '<img src="' + esc(src) + '" alt="' + esc(str(x.alt, 300)) + '" loading="lazy">' : "") + "</article>";
       }).join("") + "</div></section>";
+  }
+  // how it's built, from pages.json's "nerdy": { text, details, specs: [[name, value]] }
+  function nerdySection(p) {
+    var n = page(p).nerdy, at = p.repo + ".nerdy.";
+    if (!n || !str(n.text)) return "";
+    return '<section class="p-features" aria-label="The nerdy details"><div class="p-feature"><div><h3>The nerdy details</h3>' +
+      "<p" + ed("@pages", at + "text") + ">" + esc(str(n.text, 300)) + "</p>" +
+      (list(n.details, 4).length ? '<ul class="feature-points">' + list(n.details, 4).map(function (t, i) {
+        return "<li" + ed("@pages", at + "details." + i) + ">" + esc(str(t, 160)) + "</li>";
+      }).join("") + "</ul>" : "") + "</div>" +
+      '<dl class="specs">' + list(n.specs, 8).map(function (x, i) {
+        return "<div><dt>" + esc(str(x && x[0], 30)) + "</dt><dd" + ed("@pages", at + "specs." + i + ".1") + ">" + esc(str(x && x[1], 60)) + "</dd></div>";
+      }).join("") + "</dl></div></section>";
   }
   function examplesSection(p) {
     var e = p.examples;
@@ -526,16 +552,21 @@
     var problem = str(d.problem, 100) || (d.problem && str(d.problem.headline, 100)) || "";
     var problemPath = typeof d.problem === "string" ? "problem" : "problem.headline";
     var stats = list(d.stats, 3).map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return x.s && str(x.s.value); });
-    var features = list(d.features, 4).map(function (x, i) { return { x: x, at: "features." + i }; }).filter(function (o) { return o.x && str(o.x.title); });
+    // its own features, or the longer ones pages.json has for it (with any number of pictures each)
+    var mine = list(page(p).features, 6), long = mine.length > 0, from = long ? "@pages" : p.repo;
+    var features = (long ? mine : list(d.features, 4)).map(function (x, i) {
+      var pics = !x ? [] : long ? list(x.media, 4).map(picture).filter(Boolean) : x.screen && x.screen.src ? [x.screen] : [];
+      return { x: x, at: (long ? p.repo + "." : "") + "features." + i, pics: pics };
+    }).filter(function (o) { return o.x && str(o.x.title); });
     var details = function (o) {
-      var items = list(o.x.details, 3).map(function (t, j) { return [str(t, 90), j]; }).filter(function (t) { return t[0]; });
+      var items = list(o.x.details, 3).map(function (t, j) { return [str(t, long ? 160 : 90), j]; }).filter(function (t) { return t[0]; });
       return items.length ? '<ul class="feature-points">' + items.map(function (t) {
-        return "<li" + ed(p.repo, o.at + ".details." + t[1]) + ">" + esc(t[0]) + "</li>";
+        return "<li" + ed(from, o.at + ".details." + t[1]) + ">" + esc(t[0]) + "</li>";
       }).join("") + "</ul>" : "";
     };
     var heading = function (o) {
-      return "<h3" + ed(p.repo, o.at + ".title") + ">" + esc(str(o.x.title, 30)) + "</h3>" +
-        (str(o.x.text) ? "<p" + ed(p.repo, o.at + ".text") + ">" + esc(str(o.x.text, 100)) + "</p>" : "") + details(o);
+      return "<h3" + ed(from, o.at + ".title") + ">" + esc(str(o.x.title, 40)) + "</h3>" +
+        (str(o.x.text) ? "<p" + ed(from, o.at + ".text") + ">" + esc(str(o.x.text, long ? 300 : 100)) + "</p>" : "");
     };
     var html = '<div class="wrap"' + vars(p) + ">" +
       '<a class="back" href="./#work">' + BACK + "All projects</a>" +
@@ -548,7 +579,7 @@
           : '<p class="p-local">' + esc(p.local) + "</p>" + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
         (facts.length ? '<ul class="p-facts">' + facts.map(function (x) { return "<li" + x[1] + ">" + esc(x[0]) + "</li>"; }).join("") + "</ul>" : "") +
       "</div>" +
-      gallery(p) +
+      gallery(p, topPictures(p), true) +
       "</section>";
     if (problem || stats.length) {
       html += '<section class="band">' +
@@ -560,30 +591,32 @@
     }
     if (features.length) {
       html += '<section class="p-features" aria-label="Key features">';
-      var cards = [], rows = 0;
+      var cards = [];
       var flush = function () {
         if (!cards.length) return;
-        html += '<div class="p-cards">' + cards.map(function (o) { return "<div>" + heading(o) + "</div>"; }).join("") + "</div>";
+        // one on its own is a row like the others, its points where the picture would be
+        html += cards.length === 1 ? '<div class="p-feature"><div>' + heading(cards[0]) + "</div><div>" + details(cards[0]) + "</div></div>"
+          : '<div class="p-cards">' + cards.map(function (o) { return "<div>" + heading(o) + details(o) + "</div>"; }).join("") + "</div>";
         cards = [];
       };
       features.forEach(function (o) {
-        var shot = o.x.screen && img(p, o.x.screen);
-        if (!shot) { cards.push(o); return; }
+        if (!o.pics.length) { cards.push(o); return; }
         flush();
-        html += '<div class="p-feature' + (rows++ % 2 ? " flip" : "") + '"><div>' + heading(o) + "</div>" +
-          '<div class="shot frame' + (o.x.screen.frame === "phone" ? " phone" : "") + '">' + shot + "</div></div>";
+        html += '<div class="p-feature"><div>' + heading(o) + details(o) + '</div><div class="shot">' + gallery(p, o.pics) + "</div></div>";
       });
       flush();
       html += "</section>";
     }
-    html += showcaseSection(p) + notesSection(p) + examplesSection(p);
+    html += showcaseSection(p) + notesSection(p) + nerdySection(p) + examplesSection(p);
     if (all.length > 1) {
-      html += '<nav class="pn" aria-label="More projects">' +
-        '<a class="prev" href="#' + prev.slug + '"><small>← Previous</small><b>' + esc(prev.name) + "</b></a>" +
-        '<a class="next" href="#' + next.slug + '"><small>Next →</small><b>' + esc(next.name) + "</b></a></nav>";
+      // at the edges of the window, wherever you've scrolled to
+      var side = function (q, cls, word, path) {
+        return '<a class="' + cls + '" href="#' + q.slug + '" aria-label="' + word + " project: " + esc(q.name) + '" title="' + esc(q.name) + '">' + svg(path) + "<span>" + esc(q.name) + "</span></a>";
+      };
+      html += '<nav class="pn" aria-label="More projects">' + side(prev, "prev", "Previous", '<path d="M15 5l-7 7 7 7"/>') + side(next, "next", "Next", '<path d="M9 5l7 7-7 7"/>') + "</nav>";
     }
     main.innerHTML = html + "</div>";
-    reelNow = { at: 0, held: false };
+    document.body.classList.add("on-project");
     reelStart();
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
@@ -636,11 +669,11 @@
   function ed(repo, path) {
     if (!editing) return "";
     var leaf = path.split(".").filter(function (s) { return !/^\d+$/.test(s); }).pop();
-    var note = /^(notes|showcase)\./.test(path) && { title: 45, text: 420, details: 90 }[leaf];
+    var note = repo === "@pages" && (/\.specs\./.test(path) ? 45 : { title: 45, text: 420, details: 140 }[leaf]);
     var max = note || (/^blurbs\./.test(path) ? 320 : LIMITS[path] || LIMITS[leaf] || 200);
     return ' data-edit="' + esc(repo + "|" + path) + '" data-max="' + max + '"';
   }
-  var source = function (key) { return key === "@site" ? site : byRepo[key] && byRepo[key].d; };
+  var source = function (key) { return key === "@site" ? site : key === "@pages" ? pages : byRepo[key] && byRepo[key].d; };
   var getPath = function (o, path) { return path.split(".").reduce(function (v, k) { return v == null ? v : v[k]; }, o); };
   function setPath(o, path, value) {
     var keys = path.split(".");
@@ -763,7 +796,7 @@
   function commit(key, changes) {
     var local = byRepo[key] && byRepo[key].here;
     var repo = key.charAt(0) === "@" || local ? SITE : key;
-    var files = key === "@site" ? ["site.json"] : local ? ["local/" + key + "/overview.json"] : ["overview/overview.json", "public/overview/overview.json"];
+    var files = key === "@site" ? ["site.json"] : key === "@pages" ? ["pages.json"] : local ? ["local/" + key + "/overview.json"] : ["overview/overview.json", "public/overview/overview.json"];
     var get = function (i) {
       return gh("repos/" + OWNER + "/" + repo + "/contents/" + files[i]).then(function (f) { return { path: files[i], f: f }; }, function (e) {
         if (e.status === 404 && i + 1 < files.length) return get(i + 1);
