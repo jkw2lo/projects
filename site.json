@@ -10,7 +10,7 @@
 
   "featured": ["learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "groundwork_habits_tasks"],
 
-  "showFirst": ["learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "groundwork_habits_tasks", "value-maxxing", "background-studio", "coffee-shop-os", "trip_planner", "recipe_book", "awl-gusset", "off-script"],
+  "showFirst": ["value-maxxing", "background-studio", "coffee-shop-os", "trip_planner", "recipe_book", "awl-gusset", "off-script"],
 
   "blurbs": {
     "learn_japanese_nihongo_quest": "Kana first, then the words, kanji and grammar you need for signs, menus and simple talk, up to JLPT N5. Sushi counters, station signs, menus and shop talk get inked in as you learn, and each pattern is built only from words you already know.",
