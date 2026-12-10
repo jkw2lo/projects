@@ -15,7 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=22">
+  <link rel="stylesheet" href="css/site.css?v=23">
+  <link rel="alternate" type="text/plain" title="Plain-text version" href="llms.txt">
+  <script>document.documentElement.className = "js";</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +31,160 @@
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1"></main>
+  <main id="main" tabindex="-1">
+<!-- plain: made by tools/plain-text.mjs, don't edit by hand -->
+<div class="wrap plain">
+<h1>Precise, personalized, purpose-built projects.</h1>
+<p>I design and build web apps for me: learning languages, planning trips and weeks, cooking, writing and making things by hand. Each one started with a problem or touchpoint in my life, is intuitively designed with low-lift onboarding, and gets tested in my day-to-day.</p>
+<p>Designed and built by Jennifer Lo, applied AI and analytics leader. <a href="resume.pdf">Resume (PDF)</a> · <a href="https://linkedin.com/in/jenniferkwlo">LinkedIn</a> · <a href="https://github.com/jkw2lo">GitHub</a> · <a href="llms.txt">Everything here as plain text</a></p>
+<h2>Projects that use AI</h2>
+<ul><li><b>Writers Blocks:</b> Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.</li>
+<li><b>Value Maxxing:</b> Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.</li>
+<li><b>Background Studio:</b> A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.</li>
+<li><b>Shop OS:</b> Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.</li>
+<li><b>Magpie:</b> Optional: with the user's own Anthropic API key, Claude reads each saved page and fills in the title, price, a short summary and the specs that matter for that kind of thing.</li></ul>
+<h2>Featured projects</h2>
+<article><h3>Nihongo Quest</h3>
+<p><b>Learn to read 100+ characters in 30 days.</b> Kana first, then the words, kanji and grammar you need for signs, menus and simple talk, up to JLPT N5.</p>
+<p>Why it exists: To trade doomscrolling for learning a little Japanese, one day at a time.</p>
+<ul><li>Balance of practical and gamified elements. It moves in small steps: a handful of new characters a day, street scenes and games to make them stick, and a review day every so often to catch what slipped.</li><li>Grammar you can see, for visual learners. Sentences come apart into pieces you put back together yourself, and the harder patterns stay locked until you've learned every word they use.</li></ul>
+<p>How it's built: Plain HTML, CSS and JavaScript with no framework and no build step, so pushing to GitHub is the whole deploy.</p>
+<p><a href="https://jkw2lo.github.io/learn_japanese_nihongo_quest/">Open the app</a> · <a href="https://github.com/jkw2lo/learn_japanese_nihongo_quest">Source</a></p></article>
+<article><h3>Photobook Studio</h3>
+<p><b>A full-service editor for your photos.</b> Make scrapbooks, photobooks, magazine-style pages and posters, from an automatic first draft to a print-ready PDF.</p>
+<p>Why it exists: To turn a folder of photos into a photobook without the busywork.</p>
+<ul><li>A full-service editor. Scrapbook a trip, curate a magazine-style spread, lay out a photobook or design a poster, all in one place. Start from a template or an automatic draft, then move, crop, layer and style anything on the page.</li><li>Photo editing built in. Fix the light, change the mood or cut a photo out without leaving the page. Every edit prints the way it looks on screen.</li><li>A first draft for you. Import a folder and it lays out the whole book, a chapter per day, so you start by editing instead of from a blank page.</li><li>Ready to print or share. Covers, spine and bleed are sized from the printer and the page count, and every page is checked before you order.</li></ul>
+<p>How it's built: The same TypeScript app runs two ways: as a Mac app with a local server, and entirely inside the browser with nothing uploaded.</p>
+<p><a href="https://jkw2lo.github.io/photobook_studio/">Open the app</a> · <a href="https://github.com/jkw2lo/photobook_studio">Source</a></p></article>
+<article><h3>Writers Blocks</h3>
+<p><b>Shape and direction to long-form writing.</b> A reimagined workspace for books and essays: map the structure, give every piece a direction, and rearrange freely.</p>
+<p>Why it exists: A blank page for long-form writing is daunting, thoughts turned into building blocks aren't.</p>
+<ul><li>Map the whole book. Parts, chapters and sections as a tree you restructure by dragging.</li><li>Every piece has a purpose. Each block says what happens and why it's here, so you write toward something.</li><li>Brainstorm and keep it. Ideas go on a canvas like sticky notes, grouped, linked and tied to a block.</li><li>Your file, your editor. Projects live in a file on your computer, and the app works offline.</li></ul>
+<p>How it uses AI: Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.</p>
+<p>How it's built: A writing app where your book is one file on your own computer, so there's no account and nothing to export your way out of.</p>
+<p><a href="https://jkw2lo.github.io/writers-blocks/">Open the app</a> · <a href="https://github.com/jkw2lo/writers-blocks">Source</a></p></article>
+<article><h3>Groundwork</h3>
+<p><b>Work on habits, focus timer &amp; workouts.</b> Tap a ring when you do a habit, work through today's tasks with a focus timer, and log your workouts.</p>
+<p>Why it exists: To build better habits and hold myself accountable, to-dos included.</p>
+<ul><li>Your year at a glance. Month and Year views show every check-in, your best runs and your progress.</li><li>Tasks on a focus timer. Give each task a time, then start focus and take them one by one.</li><li>Workouts, one tap per set. In workout mode, each exercise becomes a circle you tap as your sets go in.</li><li>Streaks survive a trip. Mark days away and your streak carries straight over them.</li><li>Yours on every device. Sign in with Google or GitHub and changes arrive live everywhere.</li></ul>
+<p>How it's built: The whole app is one HTML file with no framework: habits, focus timer, workouts, charts and all.</p>
+<p><a href="https://jkw2lo.github.io/groundwork_habits_tasks/">Open the app</a> · <a href="https://github.com/jkw2lo/groundwork_habits_tasks">Source</a></p></article>
+<h2>More projects</h2>
+<article><h3>Value Maxxing</h3>
+<p><b>What to buy, and what to pay.</b> Type a product category and get a buying strategy: the picks worth buying, the price to wait for, and when.</p>
+<p>Why it exists: Understand what you’re buying, and what to look for to get the most out of every dollar.</p>
+<ul><li>Top 3 picks. Best value, best of class and a budget pick, each with a target price.</li><li>A fair price per unit. ¢ per pod, $ per ml of paint, $ per carat: packs compare fairly.</li><li>Brands compared. Every brand's positioning, pros, cons, price range and a verdict.</li><li>Works with any AI. Copy-paste prompts and a viewer turn any AI chat into a report.</li></ul>
+<p>How it uses AI: Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.</p>
+<p>How it's built: One self-contained HTML file that runs as a Claude artifact: it does the research, checks the answer and draws the report.</p>
+<p><a href="https://jkw2lo.github.io/value-maxxing/">Open the app</a> · <a href="https://github.com/jkw2lo/value-maxxing">Source</a></p></article>
+<article><h3>Background Studio</h3>
+<p><b>AI background removal, all on your Mac.</b> AI cuts out hundreds of pictures in one go and learns how you sort them, without any of them leaving your Mac.</p>
+<p>Why it exists: Scanned keepsakes pile up: uncut, unsorted and saved twice.</p>
+<ul><li>AI cut-outs, in bulk. AI finds what's in each picture and cuts it out, a whole folder at a time.</li><li>Sorting that learns. AI suggests a category for each picture, and learns from every one you tag.</li><li>Compare and merge. A diagram shows which folders hold each picture, and which are copies.</li><li>Private by design. Open-source AI models run on your Mac; your images never leave it.</li></ul>
+<p>How it uses AI: A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.</p>
+<p>How it's built: Open-source AI models running entirely on a Mac, behind a local web page: a choice of four for cutting out, and CLIP for sorting and search.</p>
+<p><a href="https://jkw2lo.github.io/background_studio/">Open the app</a> · <a href="https://github.com/jkw2lo/background_studio">Source</a></p></article>
+<article><h3>Pyon Mart</h3>
+<p><b>A 3D konbini to practice Japanese.</b> Walk around a 3D Japanese convenience store, pick up anything, and read the Japanese on all of it.</p>
+<p>Why it exists: Textbook Japanese never looks like a real shop shelf.</p>
+<ul><li>Hover to read. Point at any Japanese text in the shop to see its reading and meaning.</li><li>Day and night. A time-of-day slider moves the sun and moon across the sky.</li><li>Pick it up. Click any product to turn it over in your hands.</li><li>Check out. Bring your basket to the register for the usual questions.</li></ul>
+<p>How it's built: A 3D shop with no 3D files: the building, the products and every label are generated in code.</p>
+<p><a href="https://jkw2lo.github.io/pyon_mart/">Open the app</a> · <a href="https://github.com/jkw2lo/pyon_mart">Source</a></p></article>
+<article><h3>Shop OS</h3>
+<p><b>The back of house for coffee shops.</b> Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.</p>
+<p>Why it exists: To help a friend run her one-person coffee shop with as little friction as possible.</p>
+<ul><li>Recipes with costing. Sizes, sub-recipes and allergens, with cost and margin per size.</li><li>Stock that orders itself. It works out what's on hand, then drafts the orders for anything running low.</li><li>Today, on any screen. Only what needs doing: late checklists, low stock and orders due.</li><li>Menus and boards. Seasonal menus go live by date, and the TV menu board follows.</li></ul>
+<p>How it uses AI: Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.</p>
+<p>How it's built: A full-stack app with a real database, plus an offline edition that runs the same screens on one tablet with no server at all.</p>
+<p><a href="https://jkw2lo.github.io/shop-os-offline/">Open the app</a> · <a href="https://github.com/jkw2lo/coffee-shop-os">Source</a></p></article>
+<article><h3>Trip Board</h3>
+<p><b>Plan trips day by day.</b> A trip planner to replace the spreadsheet: drag days, places and hotels around, and pin what's certain.</p>
+<p>Why it exists: No more trips planned in spreadsheets, easily rearrange days.</p>
+<ul><li>Days, cities, beds. Mark where you are each day, and the hotels line up night by night.</li><li>Swipe what to see. A deck per city of the things a first visit would regret missing.</li><li>Am I seeing enough? Coverage maps lay every planned day over the last, city by city.</li><li>Goes where you go. Link a file once and your trips follow you through Dropbox or iCloud.</li></ul>
+<p>How it's built: One HTML file that holds a whole trip, city guides included, so a plan can be sent as a single file.</p>
+<p><a href="https://jkw2lo.github.io/trip_planner/">Open the app</a> · <a href="https://github.com/jkw2lo/trip_planner">Source</a></p></article>
+<article><h3>Recipe Book</h3>
+<p><b>Recipes without the fluff and searching.</b> Recipes from any site, without the ads and life stories, and with accurate time estimates and unified measurements.</p>
+<p>Why it exists: Recipe sites bury the recipe, then get the time wrong.</p>
+<ul><li>Honest timing. Every recipe splits its time into hands-on, waiting and cooking.</li><li>Ingredients at each step. Efficient view gives one short line per step, with its amounts right beside it.</li><li>Fits your kitchen. Change the servings or pan size and every amount recalculates.</li><li>Step timers. Tap a step's time to start a countdown.</li></ul>
+<p>How it's built: One HTML file that works offline by double-clicking it, recipes and all.</p>
+<p><a href="https://jkw2lo.github.io/recipe_book/">Open the app</a> · <a href="https://github.com/jkw2lo/recipe_book">Source</a></p></article>
+<article><h3>Awl &amp; Gusset</h3>
+<p><b>Leather bag CAD patterns.</b> Set a bag's dimensions and get the cut pieces, the stitch-hole plan, the hardware and the build order.</p>
+<p>Why it exists: Hand-sewn patterns are extra tricky - every cut, thickness and stitch has to be pre-planned.</p>
+<ul><li>A stitch plan to prick. Every seam fits a whole number of holes, and both sides get the same count.</li><li>See the bag first. A lit 3D model, six views and the inside laid open, as you change it.</li><li>Every cut worked out. A cut list that shows the sum behind every size.</li><li>Your own design. Add pockets, tabs, handles and stamps to any of six faces.</li></ul>
+<p>How it's built: A geometry engine in plain JavaScript, working in millimetres from the first measurement to the printed sheet.</p>
+<p><a href="https://jkw2lo.github.io/awl-gusset/">Open the app</a> · <a href="https://github.com/jkw2lo/awl-gusset">Source</a></p></article>
+<article><h3>Off Script</h3>
+<p><b>No more &quot;there's nothing to watch&quot;.</b> One big button picks a random title from all of Netflix US, and learns what you don't want, not what's trending.</p>
+<p>Why it exists: Recommendation feeds keep showing you more of the same.</p>
+<ul><li>Say why not. Each not-interested reason quietly lowers the odds of similar titles.</li><li>Keep track. Mark a pick as watching, watched, maybe later or not interested.</li><li>Pick by mood or place. Choose categories around the button: Asia, Dark, Laughs, Era and more.</li><li>Always current. The catalog refreshes itself on the 1st of every month.</li></ul>
+<p>How it's built: A small page and a big catalog. Every pick happens in the browser, with no AI and no popularity data.</p>
+<p><a href="https://jkw2lo.github.io/off-script/">Open the app</a> · <a href="https://github.com/jkw2lo/off-script">Source</a></p></article>
+<article><h3>UI Field Guide</h3>
+<p><b>Every UI element, named.</b> A searchable library of named UI elements with live previews, and a drag-and-drop mockup builder.</p>
+<p>Why it exists: It's hard to ask for a UI element when you don't know its name.</p>
+<ul><li>Every element, named. Live previews, the other names people use, and a short code for each.</li><li>Know what to ask for. Each element's page says exactly what to call it in a request.</li><li>Mock it up. Drag elements onto desktop, tablet or phone frames, and they snap into place.</li><li>Start from a real page. A bookmark reads any page's layout into an editable screen.</li></ul>
+<p>How it's built: The library, the previews and the mockup builder are one HTML file.</p>
+<p><a href="https://jkw2lo.github.io/ui_field_guide/">Open the app</a> · <a href="https://github.com/jkw2lo/ui_field_guide">Source</a></p></article>
+<article><h3>Year Register</h3>
+<p><b>Your year at a glance.</b> A year of plans on one page: each week a row, each month a band, and every clash in plain sight.</p>
+<p>Why it exists: Month-by-month calendars hide the weeks where plans collide.</p>
+<ul><li>Collisions you can see. Overlapping plans stack into lanes, so the crowded weeks grow taller.</li><li>A year on one page. Each month folds to a density strip, so twelve read against each other.</li><li>A backlog for later. Plans without a date wait in the rail until you drag one onto a day.</li><li>Print and pin it up. An A4 portrait sheet that prints exactly what's on screen.</li></ul>
+<p>How it's built: One HTML file that packs overlapping plans into lanes, so a clash shows up as a taller row.</p>
+<p><a href="https://jkw2lo.github.io/yearly_calendar/">Open the app</a> · <a href="https://github.com/jkw2lo/yearly_calendar">Source</a></p></article>
+<article><h3>Loose Leaf Notes</h3>
+<p><b>A tea journal.</b> Keep a shelf of the teas you own, brew each against a guide written for it, and taste every infusion.</p>
+<p>Why it exists: Every tea and every brew is different, don't leave it to chance.</p>
+<ul><li>A guide for every tea. Each guide lists only the methods traditionally used for that tea.</li><li>Brew it, then taste it. Log a session: set up, steep with a timer, then score each infusion.</li><li>What your best cups share. Insights chart what your highest-rated sessions have in common.</li><li>Finished, not forgotten. A finished tea moves to the library with a final score and a note.</li></ul>
+<p>How it's built: Plain HTML, CSS and JavaScript, with the teaware and charts drawn as SVG.</p>
+<p><a href="https://jkw2lo.github.io/loose_leaf_notes/">Open the app</a> · <a href="https://github.com/jkw2lo/loose_leaf_notes">Source</a></p></article>
+<article><h3>Notebook Portfolio</h3>
+<p><b>A digital junk journal.</b> Build a journal on facing pages: photos, tape, tickets and stickers, placed exactly where you want them.</p>
+<p>Why it exists: Templates decide your layout. A real notebook doesn't.</p>
+<ul><li>Put anything anywhere. Nothing snaps into slots. Every piece drags, resizes, rotates, layers and locks.</li><li>A real open book. Pages face each other across a gutter, with a stitched, spiral or taped spine.</li><li>Photos as material. Crop by dragging inside the frame, then cut, border, treat and draw on it.</li><li>Read, print or send it. Turn pages in 3-D, print at true size, or export one file that reads on its own.</li></ul>
+<p>How it's built: One static page with nothing to fetch. Editing, reading, printing and exporting all use the same renderer, so they always match.</p>
+<p><a href="https://jkw2lo.github.io/notebook_portfolio/">Open the app</a> · <a href="https://github.com/jkw2lo/notebook_portfolio">Source</a></p></article>
+<article><h3>Room to Breathe</h3>
+<p><b>A floor-plan puzzle.</b> Fit every piece of furniture into a flat, keep it walkable, and arrange it with good feng shui.</p>
+<p>Why it exists: Fitting a flat is a puzzle: will it all fit, and still feel good?</p>
+<ul><li>Scored like a designer. Every layout is scored out of 100, against a hand-made designer's layout.</li><li>Real floor plans. Hand-drawn flats on a 25 cm grid, each with its own brief.</li><li>Moving Day. The movers bring one piece at a time, on a timer.</li><li>Sandbox. Design freely with the whole furniture library.</li></ul>
+<p>How it's built: Everything is drawn on a canvas in plain JavaScript, down to the furniture.</p>
+<p><a href="https://jkw2lo.github.io/room-to-breathe/">Open the app</a> · <a href="https://github.com/jkw2lo/room-to-breathe">Source</a></p></article>
+<article><h3>Hanzi Quest</h3>
+<p><b>Read Chinese characters.</b> A practice notebook for reading Chinese, taught in an order where each character makes the next easier.</p>
+<p>Why it exists: Learning to read Chinese can feel like memorizing pictures.</p>
+<ul><li>Characters in families. Most characters are two parts: one hints at the meaning, one at the sound.</li><li>Read a real menu. One character a day from a restaurant menu, inked in as you learn it.</li><li>See what's sticking. A calendar of every day studied, and each skill's progress on its own.</li><li>Practice that's fair. No drill ever shows a character you haven't met yet.</li></ul>
+<p>How it's built: Plain HTML, CSS and JavaScript with no build step. Its engine went on to power Nihongo Quest and Cantonese Quest too.</p>
+<p><a href="https://jkw2lo.github.io/learn_chinese_hanzi_quest/">Open the app</a> · <a href="https://github.com/jkw2lo/learn_chinese_hanzi_quest">Source</a></p></article>
+<article><h3>Cantonese Quest</h3>
+<p><b>Speak &amp; read Cantonese.</b> A practice notebook for speaking and reading Cantonese, in the order that gets you through a day in Hong Kong.</p>
+<p>Why it exists: Most Chinese lessons won't help you order a coffee in Hong Kong.</p>
+<ul><li>Six tones, drawn. Each tone is a line at its pitch, so you can see why 買 and 賣 differ.</li><li>A cha chaan teng menu. A real Hong Kong diner menu, written in the shorthand it really uses.</li><li>Taught for a day out. Ten stages in the order a day needs them: hello, eating, places, time.</li><li>Built for practice. Spaced review, timed Sprints, a mistake notebook and handwriting.</li></ul>
+<p>How it's built: Built on Hanzi Quest's engine, with its own curriculum, tone system and fonts.</p>
+<p><a href="https://jkw2lo.github.io/learn_cantonese_quest/">Open the app</a> · <a href="https://github.com/jkw2lo/learn_cantonese_quest">Source</a></p></article>
+<article><h3>Cha Chaan Teng Rush</h3>
+<p><b>Run a Hong Kong diner.</b> Run the kitchen of a Hong Kong cha chaan teng through a 12-minute rush, then build the shop up between days.</p>
+<p>Why it exists: Hong Kong menus make more sense once you've cooked them.</p>
+<ul><li>Dim Sum Rush. A Sunday-morning 酒樓, where finished baskets ride a trolley that holds eight.</li><li>Counter Rush. One counter: drinks, buns, toast and noodles, served against the clock.</li><li>Build the shop. Spend the takings on furniture, a bigger room and faster appliances.</li><li>Learn the words. Learning mode puts Cantonese and Jyutping on every ticket.</li></ul>
+<p>How it's built: One game engine runs both restaurants, and each one is a theme on top. Every pixel is drawn in code.</p>
+<p><a href="https://jkw2lo.github.io/cha-chaan-teng-rush/">Open the app</a> · <a href="https://github.com/jkw2lo/cha-chaan-teng-rush">Source</a></p></article>
+<article><h3>Magnet Board</h3>
+<p><b>Weekly planner.</b> Drag activity magnets onto a seven-day grid and see where your week's time actually goes.</p>
+<p>Why it exists: A to-do list can't tell you where your week actually went.</p>
+<ul><li>See where the time goes. A running tally totals the week by category as you place blocks.</li><li>A week in seconds. Drag a magnet onto a day, or click it to add to several days at once.</li><li>Sleep fills itself. A default sleep window fills every night and flows around early starts.</li><li>Hard to break. Lock a block or a whole day so nothing overwrites it.</li></ul>
+<p>How it's built: Plain HTML, CSS and JavaScript on a grid that's accurate to the minute.</p>
+<p><a href="https://jkw2lo.github.io/planner/">Open the app</a> · <a href="https://github.com/jkw2lo/planner">Source</a></p></article>
+<article><h3>Magpie</h3>
+<p><b>Every open tab, on one mood board.</b> A Chrome extension that files any page in two clicks and tags the products you've already looked at.</p>
+<p>Why it exists: Forty tabs stay open just in case, and every re-sort looks new.</p>
+<ul><li>Two-click saving. A button in the corner of every page fans out your collections.</li><li>What you've already seen. On a store's grid, products you've scrolled past get a tag on their photo.</li><li>A board to decide on. Rate, tag, rank and compare your saves side by side.</li><li>Details filled in. With an API key, Claude reads each page for the specs that matter.</li></ul>
+<p>How it uses AI: Optional: with the user's own Anthropic API key, Claude reads each saved page and fills in the title, price, a short summary and the specs that matter for that kind of thing.</p>
+<p>How it's built: A Chrome extension in plain JavaScript. Everything stays in your own Chrome profile.</p>
+<p>A Chrome extension, not in the Web Store yet</p></article>
+</div>
+<!-- /plain -->
+  </main>
   <footer class="foot">
     <div class="wrap foot-in">
       <span id="footName">Jen</span>
@@ -37,6 +192,6 @@
       <span>Most projects here run in your browser, with nothing to install.</span>
     </div>
   </footer>
-  <script src="js/site.js?v=21"></script>
+  <script src="js/site.js?v=21" onerror="document.documentElement.className = ''"></script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+name: Plain text
+on:
+  push:
+    branches: [main]
+    paths: [site.json, pages.json, resume.json, "local/**", tools/plain-text.mjs]
+  schedule:
+    - cron: "41 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/plain-text.mjs
+      - name: Commit if it changed
+        run: |
+          git add index.html llms.txt
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the plain-text version"
+          git pull --rebase
+          git push
