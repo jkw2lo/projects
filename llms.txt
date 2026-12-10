@@ -149,51 +149,6 @@ How it's built: A writing app where your book is one file on your own computer, 
 - Offline: Yes
 - Code: About 10,000 lines
 
-### Groundwork
-
-Work on habits, focus timer & workouts. Tap a ring when you do a habit, work through today's tasks with a focus timer, and log your workouts.
-
-- Why it exists: To build better habits and hold myself accountable, to-dos included.
-- Area: Planning
-- App: https://jkw2lo.github.io/groundwork_habits_tasks/
-- Source: https://github.com/jkw2lo/groundwork_habits_tasks
-- On the portfolio: https://jkw2lo.github.io/projects/#groundwork
-- In numbers: 3 views of every habit: today, month, year; 1 place for habits, to-dos and workouts; 47 exercises to pick from, by muscle group
-
-Features:
-
-- **Your year at a glance:** Month and Year views show every check-in, your best runs and your progress.
-  - Check-ins, days you showed up and your longest run
-  - Each habit's year as a grid, month by month
-  - This month so far vs. the same days last month
-- **Tasks on a focus timer:** Give each task a time, then start focus and take them one by one.
-  - Do later, +5 min, pause or done, without leaving focus
-  - A seedling, tower or gumball scene grows as you work
-  - Unfinished tasks wait under Outstanding
-- **Workouts, one tap per set:** In workout mode, each exercise becomes a circle you tap as your sets go in.
-  - Deal me a workout picks from today's plan and what's overdue
-  - Tells you when to add weight, or step back if sets fall short
-  - Weekly sets per muscle group, records and a monthly review
-- **Streaks survive a trip:** Mark days away and your streak carries straight over them.
-  - Or log days you did it but forgot to tap
-  - Away days count neither for nor against you
-- **Yours on every device:** Sign in with Google or GitHub and changes arrive live everywhere.
-  - A phone and a desktop can each show a different layout
-  - Back up everything to one file, and import it anywhere
-
-How it's built: The whole app is one HTML file with no framework: habits, focus timer, workouts, charts and all.
-
-- Sign in with Google or GitHub and changes arrive live on every device through Firestore
-- Each device can keep its own layout of the same data
-- A backup is one file, and restoring keeps a copy of what it replaced
-- Runs on: Phone and desktop
-- Built with: One HTML file, no framework
-- Saves to: The browser, or your account
-- Syncs with: Firebase sign-in and Firestore
-- Code: About 8,600 lines
-
-## More projects
-
 ### Value Maxxing
 
 What to buy, and what to pay. Type a product category and get a buying strategy: the picks worth buying, the price to wait for, and when.
@@ -237,6 +192,51 @@ How it's built: One self-contained HTML file that runs as a Claude artifact: it 
 - Saves to: Your Claude account
 - Exports: HTML, Word and PDF
 - Code: About 4,900 lines
+
+## More projects
+
+### Groundwork
+
+Work on habits, focus timer & workouts. Tap a ring when you do a habit, work through today's tasks with a focus timer, and log your workouts.
+
+- Why it exists: To build better habits and hold myself accountable, to-dos included.
+- Area: Planning
+- App: https://jkw2lo.github.io/groundwork_habits_tasks/
+- Source: https://github.com/jkw2lo/groundwork_habits_tasks
+- On the portfolio: https://jkw2lo.github.io/projects/#groundwork
+- In numbers: 3 views of every habit: today, month, year; 1 place for habits, to-dos and workouts; 47 exercises to pick from, by muscle group
+
+Features:
+
+- **Your year at a glance:** Month and Year views show every check-in, your best runs and your progress.
+  - Check-ins, days you showed up and your longest run
+  - Each habit's year as a grid, month by month
+  - This month so far vs. the same days last month
+- **Tasks on a focus timer:** Give each task a time, then start focus and take them one by one.
+  - Do later, +5 min, pause or done, without leaving focus
+  - A seedling, tower or gumball scene grows as you work
+  - Unfinished tasks wait under Outstanding
+- **Workouts, one tap per set:** In workout mode, each exercise becomes a circle you tap as your sets go in.
+  - Deal me a workout picks from today's plan and what's overdue
+  - Tells you when to add weight, or step back if sets fall short
+  - Weekly sets per muscle group, records and a monthly review
+- **Streaks survive a trip:** Mark days away and your streak carries straight over them.
+  - Or log days you did it but forgot to tap
+  - Away days count neither for nor against you
+- **Yours on every device:** Sign in with Google or GitHub and changes arrive live everywhere.
+  - A phone and a desktop can each show a different layout
+  - Back up everything to one file, and import it anywhere
+
+How it's built: The whole app is one HTML file with no framework: habits, focus timer, workouts, charts and all.
+
+- Sign in with Google or GitHub and changes arrive live on every device through Firestore
+- Each device can keep its own layout of the same data
+- A backup is one file, and restoring keeps a copy of what it replaced
+- Runs on: Phone and desktop
+- Built with: One HTML file, no framework
+- Saves to: The browser, or your account
+- Syncs with: Firebase sign-in and Firestore
+- Code: About 8,600 lines
 
 ### Background Studio
 
