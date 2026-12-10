@@ -8,10 +8,10 @@ A static site that reads each project's `overview/overview.json` (the same file 
 
 Everything is in `site.json`:
 
-- `headline`, `intro`: the top of the home page. A word between asterisks in the headline (`I *actually* do`) is set in the site's colour.
+- `headline`, `intro`: the top of the home page. Words between asterisks in the headline (`*touchpoints in my life*`) are set in the site's colour.
 - `closing`: the big line at the bottom of the home page.
 - `featured`: repos in the slide show above the grid, in order (up to 4; also the resume's Selected projects). It moves on every 6 seconds, pauses under the pointer, and stops for the visit once someone picks a name or clicks the picture. In edit mode the home page has a panel to add, remove and reorder them.
-- `blurbs`: the paragraph under each featured project, by repo. Without one, it's the project's pitch and the text of its first two features.
+- `blurbs`: the paragraph beside each featured project, by repo. Without one, it's the project's pitch and the text of its first two features.
 - `showFirst`: the projects that come first among all projects, in order: in the grid, in each filter and in Previous / Next. The rest follow in the order of `projects`. Visitors only see the order; in edit mode the home page has a panel to change it.
 - `projects`: every repo on the site, in grid order, each with a `group` (one of `groups`, which become the filter buttons). Remove a line to hide a project. An entry can add `"links": [{ "label": "…", "url": "…" }]` (up to 3): extra buttons beside Source on its page, for something the app made (Photobook Studio links `outputs/japanese-teas-poster.pdf`). Files like that live in `outputs/`. With an `image` (and a `note` and `alt`), the button opens a page here instead, showing the picture with a button to the file (`#photobook-studio/japanese-teas-poster`).
 - `email`: the address **Get in touch** shows, in the nav, the nudge and the bottom of the home page, with a button to copy it. It's shown as text, so nothing opens a mail app.

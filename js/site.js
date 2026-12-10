@@ -243,8 +243,9 @@
 
   // ---------- home ----------
   var lastSlug = "";
-  // a word between *asterisks* in the headline is set in the site's colour
-  var accented = function (t) { return esc(t).replace(/\*([^*]+)\*/g, "<em>$1</em>"); };
+  // words between *asterisks* in the headline are set in the site's colour
+  // (a hyphenated word stays on one line)
+  var accented = function (t) { return esc(t).replace(/[\w]+(-\w+)+/g, '<span class="nb">$&</span>').replace(/\*([^*]+)\*/g, "<em>$1</em>"); };
   function secHead(n, id, title, aside) {
     return '<div class="sec-head"><span class="num" aria-hidden="true">0' + n + '</span><h2 id="' + id + '">' + title + "</h2>" +
       (aside ? '<span class="count">' + aside + "</span>" : "") + "</div>";
@@ -260,7 +261,7 @@
     if (was >= 0) homeReel.at = was;
     main.innerHTML =
       '<section class="hero wrap">' +
-        "<h1" + ed("@site", "headline") + ">" + accented(site.headline || "") + "</h1>" +
+        "<h1" + ed("@site", "headline") + ">" + (editing ? esc : accented)(site.headline || "") + "</h1>" +
         (site.intro || editing ? "<p" + ed("@site", "intro") + ">" + esc(site.intro || "") + "</p>" : "") +
       "</section>" +
       (featured.length || editing ? '<section class="wrap sec first" aria-labelledby="featuredTitle">' +
@@ -338,13 +339,13 @@
     var key = e.target.matches && e.target.matches("[data-fp-add]") && e.target.dataset.fpAdd;
     if (key && e.target.value) setPicked(key, picked(key).concat(e.target.value));
   });
-  // The featured projects, as a slide show: their names, a stage for the current one's picture, and
-  // what it is below. It moves on by itself (pausing under the pointer or keyboard focus) until
+  // The featured projects, as a slide show: their names, then what the current one is beside its
+  // picture (below it on small windows). It moves on by itself (pausing under the pointer or keyboard focus) until
   // someone picks a name or clicks the picture; then it stays put for the rest of the visit.
   var REEL_MS = 6000; // matches .reel's --ms
   // where the home page's show is, and whether it's been stopped, kept while you visit other pages
   var homeReel = { at: 0, held: false }, reelWatch = null;
-  // the paragraph under the picture: site.json's "blurbs", else the pitch and its first two features
+  // the paragraph beside the picture: site.json's "blurbs", else the pitch and its first two features
   function blurb(p) {
     return str(site.blurbs && site.blurbs[p.repo], 400) ||
       [str(p.d.pitch, 200)].concat(list(p.d.features, 2).map(function (f) { return str(f && f.text, 120); })).filter(Boolean).join(" ");
@@ -546,9 +547,6 @@
     var d = p.d, order = ranked(), i = order.indexOf(p);
     var prev = order[(i - 1 + order.length) % order.length], next = order[(i + 1) % order.length];
     document.title = p.name + " · " + brand();
-    var f = d.facts || {};
-    var facts = ["worksOn", "data", "builtWith"].map(function (k) { return [str(f[k], 40), ed(p.repo, "facts." + k)]; })
-      .concat([[built(p) || (str(f.started) ? "Started " + str(f.started, 20) : ""), ""]]).filter(function (x) { return x[0]; });
     var problem = str(d.problem, 100) || (d.problem && str(d.problem.headline, 100)) || "";
     var problemPath = typeof d.problem === "string" ? "problem" : "problem.headline";
     var stats = list(d.stats, 3).map(function (s, i) { return { s: s, i: i }; }).filter(function (x) { return x.s && str(x.s.value); });
@@ -577,7 +575,6 @@
         (p.url ? '<div class="p-actions"><a class="btn accent" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener">Open the app ' + OUT + "</a>" +
           '<a class="btn" href="https://github.com/jkw2lo/' + esc(p.repo) + '">Source</a>' + extraLinks(p) + "</div>"
           : '<p class="p-local">' + esc(p.local) + "</p>" + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
-        (facts.length ? '<ul class="p-facts">' + facts.map(function (x) { return "<li" + x[1] + ">" + esc(x[0]) + "</li>"; }).join("") + "</ul>" : "") +
       "</div>" +
       gallery(p, topPictures(p), true) +
       "</section>";
@@ -629,11 +626,6 @@
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var monthOf = function (s) { return MON[+s.slice(5, 7) - 1]; };
-  // the "started" fact on a project page
-  function built(p) {
-    var t = timeline && timeline.projects[p.repo];
-    return t && t.first ? "Started " + monthOf(t.first) + " " + t.first.slice(0, 4) : "";
-  }
   function timelineSection(n) {
     var rows = all.map(function (p) { return { p: p, t: timeline && timeline.projects[p.repo] }; })
       .filter(function (r) { return r.t && r.t.first; })
@@ -665,7 +657,7 @@
   // ?edit-preview on a local copy shows edit mode without signing in (Save won't work)
   if (!LIVE && /[?&]edit-preview/.test(location.search)) editing = true;
   var LIMITS = { headline: 90, intro: 600, closing: 60, email: 60, tagline: 40, pitch: 120, problem: 100, "problem.headline": 100,
-    value: 8, label: 45, title: 25, text: 80, details: 70, worksOn: 30, data: 30, builtWith: 30 };
+    value: 8, label: 45, title: 25, text: 80, details: 70 };
   function ed(repo, path) {
     if (!editing) return "";
     var leaf = path.split(".").filter(function (s) { return !/^\d+$/.test(s); }).pop();
