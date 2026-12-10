@@ -13,11 +13,8 @@ Everything is in `site.json`:
 - `featured`: repos in the slide show above the grid, in order (up to 4; also the resume's Selected projects). It moves on every 6 seconds, pauses under the pointer, and stops for the visit once someone picks a name or clicks the picture. In edit mode the home page has a panel to add, remove and reorder them.
 - `blurbs`: the paragraph under each featured project, by repo. Without one, it's the project's pitch and the text of its first two features.
 - `showFirst`: the projects that come first among all projects, in order: in the grid, in each filter and in Previous / Next. The rest follow in the order of `projects`. Visitors only see the order; in edit mode the home page has a panel to change it.
-- `showcase`: a wall of what a project can make, by repo, on its page: `{ "title", "groups": [{ "title", "text", "cols", "items": [{ "image", "label" }] }] }`. Photobook Studio's templates and stickers, made with the app's own code from its sample trip.
-- `notes`: how a project was designed, by repo, shown on its page after the features: `{ "title", "items": [{ "title", "text", "details", "image", "alt" }] }`. Nihongo Quest has one.
 - `projects`: every repo on the site, in grid order, each with a `group` (one of `groups`, which become the filter buttons). Remove a line to hide a project. An entry can add `"links": [{ "label": "…", "url": "…" }]` (up to 3): extra buttons beside Source on its page, for something the app made (Photobook Studio links `outputs/japanese-teas-poster.pdf`). Files like that live in `outputs/`. With an `image` (and a `note` and `alt`), the button opens a page here instead, showing the picture with a button to the file (`#photobook-studio/japanese-teas-poster`).
 - `email`: the address **Get in touch** shows, in the nav, the nudge and the bottom of the home page, with a button to copy it. It's shown as text, so nothing opens a mail app.
-- `phones`: a set of up to 4 phone screens for a featured project, by repo, shown side by side in the slide show in place of its picture, and first on its own page (`{ "alt", "images", "screens" }`; phones show the first 3, and `screens` are the pictures after it on that page). The images live in `stage/<project>/`, with the `shots.json` that made them.
 
 A project whose app lives somewhere other than its own Pages site gets `"app": "<its address>"` instead: the Open button goes there, and its overview and screenshots live here under `local/<repo>/` (Shop OS opens the offline edition; Value Maxxing opens its read-only demo). Its timeline still comes from the repo's own commits.
 
@@ -25,7 +22,18 @@ An entry can also add `"examples"`: a grid of things the app made, for visitors 
 
 A project that doesn't have a Pages site (a Chrome extension, a Mac app, a private repo) gets `"local": "<how it runs>"` in its entry. Its overview, screenshots and `shots.json` then live in this repo under `local/<repo>/`, along with `days.json` (its commit days, for the timeline, taken from the project's own git history). Its page shows the `local` text where the Open button would be.
 
-A project page opens with its pictures: the overview's `screens`, with its `phones` first if it has them. With more than one, they're a slide show like the home page's.
+### Project pages
+
+`pages.json` holds what this site adds to a project's page, by repo. Everything is optional, and all its text can be changed in edit mode:
+
+- `phones`: up to 4 phone screens, shown side by side first on the page and in the home page's slide show (`{ "alt", "images" }`; phones show the first 3). Without it, the overview's own `screens` come first.
+- `slides`: more pictures for the slide show at the top (`[{ "src", "alt" }]`).
+- `features`: replaces the overview's features with longer ones: `[{ "title", "text", "details", "media" }]`, where each of `media` is a picture or a set of phone screens.
+- `showcase`: a wall of what it can make: `{ "title", "groups": [{ "title", "text", "cols", "items": [{ "image", "label" }] }] }`. Photobook Studio's templates and stickers, made with the app's own code from its sample trip.
+- `notes`: how it was designed: `{ "title", "items": [{ "title", "text", "details", "image", "alt" }] }`. Nihongo Quest, Shop OS and Value Maxxing have them.
+- `nerdy`: the nerdy details, a few lines beside a spec sheet: `{ "text", "details", "specs": [["Built with", "…"]] }`. Every project has one.
+
+Their pictures live in `stage/<project>/`, with the `shots.json` that made them where there is one.
 
 A project page lives at `#<slug>`, where the slug is the project's name in lowercase with dashes (`#writers-blocks`).
 

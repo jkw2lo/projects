@@ -5,11 +5,11 @@
   "pitch": "Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.",
   "accent": "#8a5a36",
   "status": "In progress",
-  "problem": "A café runs on sticky notes, group chats and five different apps.",
+  "problem": "To help a friend run her one-person coffee shop with as little friction as possible.",
   "stats": [
     { "value": "5", "label": "roles, from owner to barista" },
     { "value": "2", "label": "languages: English and Simplified Chinese" },
-    { "value": "0", "label": "servers needed for the offline edition" }
+    { "value": "9", "label": "features to switch on as the shop needs them" }
   ],
   "features": [
     {
@@ -21,6 +21,16 @@
         "About 20 starter café recipes to begin with"
       ],
       "screen": { "src": "recipe.webp", "alt": "A latte recipe with ingredients per size, cost per serving and margin" }
+    },
+    {
+      "title": "Stock that orders itself",
+      "text": "It works out what's on hand, then drafts the orders for anything running low.",
+      "details": [
+        "Counts, deliveries, waste and sales all feed the estimate",
+        "Orders follow each vendor's days, cutoffs and minimums",
+        "Compares what was used with what should have been"
+      ],
+      "screen": { "src": "orders.jpg", "alt": "Orders: each vendor's cutoff today, how many items are below par, and past deliveries" }
     },
     {
       "title": "Today, on any screen",
@@ -36,24 +46,16 @@
       "text": "Seasonal menus go live by date, and the TV menu board follows.",
       "details": [
         "Board names for customers, recipe names for staff",
-        "Sold out in one tap from the bar"
+        "Sold out in one tap from the bar",
+        "Logo, cups and signs come from one brand kit"
       ],
       "screen": { "src": "menu-board.webp", "alt": "The menu board designer showing a chalkboard-style TV menu" }
-    },
-    {
-      "title": "A brand from one kit",
-      "text": "Cups, stickers, signs and posts that update with a colour or price.",
-      "details": [
-        "Logo set and a printable brand guide",
-        "Allergen labels filled in from recipes"
-      ],
-      "screen": { "src": "brand-studio.webp", "alt": "The brand studio with cups, bags, menu boards, stickers, labels, signs and social posts" }
     }
   ],
   "screens": [
     { "src": "today.webp", "alt": "The Today screen: a greeting from the shop mascot, the time clock, and a list of everything that needs attention" },
-    { "src": "bar-mode.webp", "alt": "Bar mode on a tablet: big recipe tiles on a dark background" },
-    { "src": "plan.webp", "alt": "Plan overview with net sales, food cost percentage, waste and a sales chart" }
+    { "src": "step-through.webp", "alt": "Step through on a tablet: one big step with a running ten-minute timer" },
+    { "src": "bar-mode.webp", "alt": "Bar mode on a tablet: big recipe tiles on a dark background" }
   ],
   "facts": {
     "worksOn": "iPad, phone and desktop",
