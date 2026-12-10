@@ -988,6 +988,90 @@
     }
   },
   "photobook_studio": {
+    "slides": [
+      {
+        "src": "stage/photobook-studio/editor-stickers.jpg",
+        "alt": "A pink pinboard poster in the editor, with the sticker packs open beside it"
+      },
+      {
+        "src": "stage/photobook-studio/editor-room.jpg",
+        "alt": "See it in a room: the poster framed on a wall above a sofa, at its real size"
+      },
+      {
+        "src": "stage/photobook-studio/editor-text.jpg",
+        "alt": "The editor's text styles beside a finished poster"
+      }
+    ],
+    "features": [
+      {
+        "title": "A full-service editor",
+        "text": "Scrapbook a trip, curate a magazine-style spread, lay out a photobook or design a poster, all in one place. Start from a template or an automatic draft, then move, crop, layer and style anything on the page.",
+        "details": [
+          "16 templates: 7 for books and 9 for posters",
+          "Shapes, banners, icons, calendars and maps to decorate with",
+          "Layers, groups, snapping guides and 50 past versions to go back to"
+        ],
+        "media": [
+          {
+            "src": "stage/photobook-studio/editor-poster.jpg",
+            "alt": "A Japanese tea poster in the editor: label cutouts over a photo of a mountain and cherry blossom, with the collage tools beside it"
+          },
+          {
+            "src": "stage/photobook-studio/editor-shapes.jpg",
+            "alt": "A travel scrapbook spread in the editor, with shapes, banners, lines and icons to add"
+          }
+        ]
+      },
+      {
+        "title": "Photo editing built in",
+        "text": "Fix the light, change the mood or cut a photo out without leaving the page. Every edit prints the way it looks on screen.",
+        "details": [
+          "One-click enhance, or sliders for light and colour",
+          "Cut photos into shapes, words or map outlines",
+          "Colour looks for the whole project, from film to vintage"
+        ],
+        "media": [
+          {
+            "src": "stage/photobook-studio/editor-cutout.jpg",
+            "alt": "Two photos on a spread cut into an oval and an arch, with the other cut-out shapes beside them"
+          },
+          {
+            "src": "stage/photobook-studio/editor-adjust.jpg",
+            "alt": "Adjusting a photo: sliders for brightness, contrast, saturation, warmth and fade"
+          }
+        ]
+      },
+      {
+        "title": "A first draft for you",
+        "text": "Import a folder and it lays out the whole book, a chapter per day, so you start by editing instead of from a blank page.",
+        "details": [
+          "Picks the best of each burst and skips duplicates",
+          "Keeps your favourites and runs panoramas across a spread",
+          "Not quite right? Try another variation"
+        ],
+        "media": [
+          {
+            "src": "../photobook_studio/overview/book.png",
+            "alt": "The whole book at a glance: cover, title page, contents, a chapter opener, then photo spreads"
+          }
+        ]
+      },
+      {
+        "title": "Ready to print or share",
+        "text": "Covers, spine and bleed are sized from the printer and the page count, and every page is checked before you order.",
+        "details": [
+          "Presets for Lulu and Blurb, or your own numbers",
+          "Warns about low-resolution photos and text near the edge",
+          "Or share it as a flipbook that opens in any browser"
+        ],
+        "media": [
+          {
+            "src": "../photobook_studio/overview/cover.png",
+            "alt": "The cover laid flat: the back, a 6.3 mm spine, and a front with a harbour photo and the title Amalfi, May 2026"
+          }
+        ]
+      }
+    ],
     "showcase": {
       "title": "Styles, templates and stickers",
       "groups": [
@@ -1149,20 +1233,6 @@
         }
       ]
     },
-    "slides": [
-      {
-        "src": "stage/photobook-studio/editor-stickers.jpg",
-        "alt": "A pink pinboard poster in the editor, with the sticker packs open beside it"
-      },
-      {
-        "src": "stage/photobook-studio/editor-room.jpg",
-        "alt": "See it in a room: the poster framed on a wall above a sofa, at its real size"
-      },
-      {
-        "src": "stage/photobook-studio/editor-text.jpg",
-        "alt": "The editor's text styles beside a finished poster"
-      }
-    ],
     "nerdy": {
       "text": "The same TypeScript app runs two ways: as a Mac app with a local server, and entirely inside the browser with nothing uploaded.",
       "details": [
