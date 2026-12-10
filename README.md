@@ -12,7 +12,7 @@ Everything is in `site.json`:
 - `closing`: the big line at the bottom of every page, above the email address and the resume.
 - `featured`: repos in the slide show above the grid, in order (up to 4; also the resume's Selected projects). It moves on every 6 seconds, pauses under the pointer, and stops for the visit once someone picks a name or clicks the picture. In edit mode the home page has a panel to add, remove and reorder them.
 - `blurbs`: the paragraph beside each featured project, by repo. Without one, it's the project's pitch and the text of its first two features.
-- `showFirst`: the projects that come first among all projects, in order: in the grid and in each filter. The rest follow in the order of `projects`. Previous / Next goes through `featured` first, then the same order. Visitors only see the order; in edit mode the home page has a panel to change it.
+- `showFirst`: the projects that come first among all projects, in order: in the grid and in each filter. The rest follow in the order of `projects`. The grid (More projects) leaves out the featured ones and shows the first 9, with a button for the rest. Previous / Next goes through `featured` first, then the same order. Visitors only see the order; in edit mode the home page has a panel to change it.
 - `projects`: every repo on the site, in grid order, each with a `group` (one of `groups`, which become the filter buttons). Remove a line to hide a project. An entry can add `"links": [{ "label": "…", "url": "…" }]` (up to 3): extra buttons beside Source on its page, for something the app made (Photobook Studio links `outputs/japanese-teas-poster.pdf`). Files like that live in `outputs/`. With an `image` (and a `note` and `alt`), the button opens a page here instead, showing the picture with a button to the file (`#photobook-studio/japanese-teas-poster`).
 - `email`: the address **Get in touch** shows, in the nav, the nudge and the bottom of every page, with a button to copy it. It's shown as text, so nothing opens a mail app.
 
@@ -39,7 +39,7 @@ A project page lives at `#<slug>`, where the slug is the project's name in lower
 
 ## Timeline
 
-The home page ends with a timeline: one row per month, listing the projects started that month. Only a project's first day of work counts, since later commits are often screenshots or small fixes and would make the work look bigger than it was. `tools/timeline.mjs` makes `timeline.json` from each repo's commit history, leaving out commits whose message mentions the overview. The Timeline workflow runs it every morning and commits the result when it changes; run it by hand from the Actions tab, or locally with `node tools/timeline.mjs`.
+The home page can end with a timeline (`"timeline": true` in `site.json`, or the switch in edit mode; it's off for now): one row per month, listing the projects started that month. Only a project's first day of work counts, since later commits are often screenshots or small fixes and would make the work look bigger than it was. `tools/timeline.mjs` makes `timeline.json` from each repo's commit history, leaving out commits whose message mentions the overview. The Timeline workflow runs it every morning and commits the result when it changes; run it by hand from the Actions tab, or locally with `node tools/timeline.mjs`.
 
 ## The nudge
 

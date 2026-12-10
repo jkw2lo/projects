@@ -12,6 +12,8 @@
 
   "showFirst": ["value-maxxing", "background_studio", "pyon_mart", "coffee-shop-os", "trip_planner", "recipe_book", "awl-gusset", "off-script", "ui_field_guide", "yearly_calendar", "loose_leaf_notes", "learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "groundwork_habits_tasks"],
 
+  "timeline": false,
+
   "blurbs": {
     "learn_japanese_nihongo_quest": "Kana first, then the words, kanji and grammar you need for signs, menus and simple talk, up to JLPT N5. Sushi counters, station signs, menus and shop talk get inked in as you learn, and each pattern is built only from words you already know.",
     "photobook_studio": "Curate a magazine-style spread, or make a photobook or poster. Let it draft the whole thing from a folder of photos, then use the full set of tools to customize: templates, themes, lettering, cut-outs, photo editing, maps and more. Export and share with ease!",
