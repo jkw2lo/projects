@@ -76,7 +76,7 @@ A full-service editor for your photos. Make scrapbooks, photobooks, magazine-sty
 - App: https://jkw2lo.github.io/photobook_studio/
 - Source: https://github.com/jkw2lo/photobook_studio
 - On the portfolio: https://jkw2lo.github.io/projects/#photobook-studio
-- In numbers: 500 photos sorted into a first draft at once; 11 print problems caught before you order; 4 ways out: book, poster, image or flipbook
+- In numbers: 500 photos sorted into a first draft at once; 11 print problems caught before you order; 150+ fonts, shapes, layouts and looks to mix
 
 Features:
 

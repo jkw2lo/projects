@@ -47,8 +47,8 @@
     }
   ],
   "screens": [
-    { "src": "report.png", "alt": "A robot vacuum report: the verdict, then top 3 picks with their prices" },
-    { "src": "desktop.png", "alt": "The demo's home: twelve finished sample reports to open" }
+    { "src": "report.png", "alt": "An office chair report: the verdict, then top 3 picks with their prices" },
+    { "src": "desktop.png", "alt": "The demo's home: fifteen finished sample reports to open" }
   ],
   "facts": {
     "worksOn": "Any browser",
