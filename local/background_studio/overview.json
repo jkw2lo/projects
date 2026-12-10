@@ -1,19 +1,19 @@
 {
   "version": 3,
   "name": "Background Studio",
-  "tagline": "Cut out, sort and compare pictures",
-  "pitch": "Removes backgrounds from scans in bulk, sorts pictures into your own categories, and finds copies across folders.",
+  "tagline": "AI background removal, all on your Mac",
+  "pitch": "AI cuts out hundreds of pictures in one go and learns how you sort them, without any of them leaving your Mac.",
   "accent": "#4f46e5",
-  "status": "In progress",
+  "status": "Live",
   "problem": "Scanned keepsakes pile up: uncut, unsorted and saved twice.",
   "stats": [
     {
-      "value": "0",
-      "label": "network connections once it's set up"
+      "value": "4",
+      "label": "AI models to choose from for cut-outs"
     },
     {
-      "value": "36",
-      "label": "categories, each on its own key"
+      "value": "0",
+      "label": "pictures uploaded: the AI runs offline"
     },
     {
       "value": "~15 s",
@@ -22,12 +22,12 @@
   ],
   "features": [
     {
-      "title": "Cut-outs from scans",
-      "text": "Auto-detect picks a method per scan; then fine-tune it before and after.",
+      "title": "AI cut-outs, in bulk",
+      "text": "AI finds what's in each picture and cuts it out, a whole folder at a time.",
       "details": [
         "Fills a ticket's outline so nothing printed is lost",
-        "Keeps a stamp's ink and drops the paper",
-        "Edges, straightening, cropping and brushes"
+        "Checks its own work, and tries another way if it fell short",
+        "Then fine-tune any edge by hand, with a live before and after"
       ],
       "screen": {
         "src": "editor.png",
@@ -35,10 +35,11 @@
       }
     },
     {
-      "title": "Sort and tag",
-      "text": "File pictures into your own categories, one key press each.",
+      "title": "Sorting that learns",
+      "text": "AI suggests a category for each picture, and learns from every one you tag.",
       "details": [
-        "Suggests a category and learns from every tag",
+        "Files the ones it's sure of, for you to check after",
+        "Search by describing a picture, like temple or something pink",
         "Then copy into folders, Finder tags or a spreadsheet"
       ],
       "screen": {
@@ -61,7 +62,7 @@
     },
     {
       "title": "Private by design",
-      "text": "Open-source models run on your Mac; your images never leave it.",
+      "text": "Open-source AI models run on your Mac; your images never leave it.",
       "details": [
         "Originals are only read, never changed",
         "Reruns skip what's already done",
@@ -71,15 +72,19 @@
   ],
   "screens": [
     {
+      "src": "photo.jpg",
+      "alt": "The editor on a photo of a coffee cup: the photo on the left of a slider, and the cup cut out on a checkerboard on the right"
+    },
+    {
       "src": "desktop.png",
       "alt": "Background Studio's results: eight scans cut out on a checkerboard, from stamps and stickers to two tickets, with the postcard kept as is",
       "caption": "Eight scans of trip keepsakes, done in ten seconds"
     }
   ],
   "facts": {
-    "worksOn": "Mac, offline",
+    "worksOn": "Mac, or a browser demo",
     "data": "On your Mac, never uploaded",
-    "builtWith": "Python, Flask and rembg",
+    "builtWith": "Python, rembg and ONNX",
     "started": "Oct 2026"
   }
 }

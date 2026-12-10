@@ -8,15 +8,15 @@ A static site that reads each project's `overview/overview.json` (the same file 
 
 Everything is in `site.json`:
 
-- `headline`, `intro`: the top of the home page. Words between asterisks in the headline (`*touchpoints in my life*`) are set in the site's colour.
-- `closing`: the big line at the bottom of the home page.
+- `headline`, `intro`: the top of the home page. Words between asterisks in the headline (`*purpose-built*`) are set in the site's colour.
+- `closing`: the big line at the bottom of every page, above the email address and the resume.
 - `featured`: repos in the slide show above the grid, in order (up to 4; also the resume's Selected projects). It moves on every 6 seconds, pauses under the pointer, and stops for the visit once someone picks a name or clicks the picture. In edit mode the home page has a panel to add, remove and reorder them.
 - `blurbs`: the paragraph beside each featured project, by repo. Without one, it's the project's pitch and the text of its first two features.
-- `showFirst`: the projects that come first among all projects, in order: in the grid, in each filter and in Previous / Next. The rest follow in the order of `projects`. Visitors only see the order; in edit mode the home page has a panel to change it.
+- `showFirst`: the projects that come first among all projects, in order: in the grid and in each filter. The rest follow in the order of `projects`. Previous / Next goes through `featured` first, then the same order. Visitors only see the order; in edit mode the home page has a panel to change it.
 - `projects`: every repo on the site, in grid order, each with a `group` (one of `groups`, which become the filter buttons). Remove a line to hide a project. An entry can add `"links": [{ "label": "…", "url": "…" }]` (up to 3): extra buttons beside Source on its page, for something the app made (Photobook Studio links `outputs/japanese-teas-poster.pdf`). Files like that live in `outputs/`. With an `image` (and a `note` and `alt`), the button opens a page here instead, showing the picture with a button to the file (`#photobook-studio/japanese-teas-poster`).
-- `email`: the address **Get in touch** shows, in the nav, the nudge and the bottom of the home page, with a button to copy it. It's shown as text, so nothing opens a mail app.
+- `email`: the address **Get in touch** shows, in the nav, the nudge and the bottom of every page, with a button to copy it. It's shown as text, so nothing opens a mail app.
 
-A project whose app lives somewhere other than its own Pages site gets `"app": "<its address>"` instead: the Open button goes there, and its overview and screenshots live here under `local/<repo>/` (Shop OS opens the offline edition; Value Maxxing opens its read-only demo). Its timeline still comes from the repo's own commits.
+A project whose app lives somewhere other than its own Pages site gets `"app": "<its address>"` instead: the Open button goes there, and its overview and screenshots live here under `local/<repo>/` (Shop OS opens the offline edition; Value Maxxing and Background Studio open their demos, with `"open": "Try the demo"` for the button). Its timeline still comes from the repo's own commits.
 
 An entry can also add `"examples"`: a grid of things the app made, for visitors to open, shown on its page after the features. `{ "title", "note", "more": { "label", "url" }, "items": [{ "label", "note", "url" }] }`, up to 9 items. Value Maxxing uses it for its sample reports, each opening straight to that report in the demo (`…/value-maxxing/#<report-slug>`).
 
@@ -40,8 +40,6 @@ A project page lives at `#<slug>`, where the slug is the project's name in lower
 ## Timeline
 
 The home page ends with a timeline: one row per month, listing the projects started that month. Only a project's first day of work counts, since later commits are often screenshots or small fixes and would make the work look bigger than it was. `tools/timeline.mjs` makes `timeline.json` from each repo's commit history, leaving out commits whose message mentions the overview. The Timeline workflow runs it every morning and commits the result when it changes; run it by hand from the Actions tab, or locally with `node tools/timeline.mjs`.
-
-A project page's "Started Sep 2026" comes from the same file.
 
 ## The nudge
 
