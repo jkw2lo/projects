@@ -56,6 +56,34 @@
         1440,
         760
       ]
+    },
+    {
+      "file": "photo.jpg",
+      "url": "https://jkw2lo.github.io/background_studio/",
+      "settle": 2500,
+      "steps": [
+        "eval:[...document.querySelectorAll('button')].find((b) => /Choose sample/.test(b.textContent)).click()",
+        "wait:1200",
+        "click:.lite-chooser button[value=add]",
+        "wait:1200",
+        "click:#next1",
+        "wait:800",
+        "click:#startBtn",
+        "wait:14000",
+        "eval:[...document.querySelectorAll('*')].filter((e) => /^This is the lite demo/.test(e.textContent.trim()) && e.offsetHeight < 80).forEach((e) => { e.style.display = 'none'; })",
+        "eval:[...document.querySelectorAll('.card')].find((c) => /coffee/i.test(c.textContent)).querySelector('.thumb').click()",
+        "wait:4000",
+        "eval:[...document.querySelectorAll('dialog *, [role=dialog] *, body *')].filter((e) => /^LITE\\s*The AI outline/i.test(e.textContent.trim()) && e.offsetHeight < 120).forEach((e) => { e.style.display = 'none'; })",
+        "wait:300"
+      ],
+      "scale": 1.5,
+      "region": [
+        61,
+        27,
+        1319,
+        825
+      ],
+      "quality": 86
     }
   ]
 }

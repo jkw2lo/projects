@@ -173,7 +173,7 @@
       "details": [
         "If the file changes on another device, it asks rather than overwriting",
         "A service worker keeps it working offline, fonts included",
-        "Typing sounds are synthesised on the fly, with no audio files"
+        "Typing sounds are synthesized on the fly, with no audio files"
       ],
       "specs": [
         [
@@ -214,10 +214,10 @@
       "items": [
         {
           "title": "A menu one thumb can reach",
-          "text": "Eleven sections won't fit across a phone, and a menu in the top corner is the hardest place to reach one-handed. So I put one round button at the bottom right. It opens a wheel of five categories, and whichever is in the middle shows its sub-menu: spin to a category circle, tap a square selection.",
+          "text": "Eleven sections won't fit across a phone, and a menu in the top corner is the hardest place to reach one-handed. So I put one round button at the bottom right. It opens a wheel of five categories, and whichever is in the middle shows its sub-menu as squares: spin to a category, then tap a square.",
           "details": [
-            "The menu wheel loops, so no group is ever far away",
-            "Every feature is at most 2 taps away - no additional scrolling or navigation."
+            "The menu wheel loops, so no category is ever far away",
+            "Every feature is at most two taps away, with no extra scrolling"
           ],
           "image": "stage/nihongo-quest/menu.png",
           "alt": "The menu open at the foot of the screen: a wheel with Practise, Play and Out, and seven squares of games above it"
@@ -227,14 +227,14 @@
           "text": "Marking strokes strictly kept failing good handwriting: か came back wrong over one short tick. Now the pad lines your drawing up with the character first, so a little small or off-centre is fine. One thing off earns a △, the mark Japanese teachers give for nearly, and replays only that stroke.",
           "details": [
             "Direction still counts: it's what tells ソ from ン",
-            "For mobile, the box fills the phone's width. For desktop, option to use space + touchpad for easy motioning."
+            "On a phone the box fills the width; on a computer, draw with a mouse, trackpad or pen"
           ],
           "image": "stage/nihongo-quest/writing.png",
           "alt": "か written in the practice box with its last stroke in gold, and the verdict: Nearly, stroke 3 goes the wrong way round"
         },
         {
           "title": "A notebook of what you got wrong",
-          "text": "Going over what you already know is validating, but what actually helps is focusing on what you got wrong. So every wrong answer - from lessons, practice and sprints - gets tracked. A dedicated mistakes notebook then builds a session out of the ones you missed the most.",
+          "text": "Going over what you already know is validating, but what actually helps is focusing on what you got wrong. So every wrong answer, from lessons, practice and sprints, gets tracked. A dedicated mistakes notebook then builds a session out of the ones you missed the most.",
           "details": [
             "Each comes back its own way: kana heard, words typed",
             "Routine positive feedback sprinkled throughout to encourage and reward"
@@ -247,7 +247,7 @@
           "text": "Knowing a kana and reading it at speed are different things, and speed comes from repetition. So I borrowed the timed math sheet from school: a set number of questions in one to five minutes, short enough for a train ride, and it works offline.",
           "details": [
             "Six kinds: read, listen, type, write, vocab and romanized words",
-            "Fully customizable for what you need - number of reps, minutes, and how you want feedback on wrong answers"
+            "Fully customizable: the number of reps, the minutes, and how you get feedback on wrong answers"
           ],
           "image": "stage/nihongo-quest/sprint.png",
           "alt": "A sprint part-way through: the kana も, four answers to tap, a strip of marks and 1:57 on the clock"
@@ -273,8 +273,8 @@
         "title": "Balance of practical and gamified elements",
         "text": "It moves in small steps: a handful of new characters a day, street scenes and games to make them stick, and a review day every so often to catch what slipped.",
         "details": [
-          "New lessons pause every fourth day, or after a break, to go back over previously learnt characters to reinforce memory",
-          "15 places to visit unlock as you learn enough characters to read them and learn relevant terminology - such as a train station",
+          "New lessons pause every fourth day, or after a break, to go back over characters you've learned and reinforce them",
+          "15 places to visit, such as a train station, unlock as you learn enough characters to read their words",
           "Every game pays coins for a capsule machine full of Japanese toys"
         ],
         "media": [
@@ -297,7 +297,7 @@
         ]
       },
       {
-        "title": "Grammar you can see for the visual learners",
+        "title": "Grammar you can see, for visual learners",
         "text": "Sentences come apart into pieces you put back together yourself, and the harder patterns stay locked until you've learned every word they use.",
         "details": [
           "40 patterns open a few at a time, each with a short lesson",
@@ -547,7 +547,7 @@
       "text": "Built on Hanzi Quest's engine, with its own curriculum, tone system and fonts.",
       "details": [
         "370 spoken clips load after the page does, so it opens fast",
-        "Scripts check every romanisation and character breakdown",
+        "Scripts check every romanization and character breakdown",
         "A smoke test runs before every push"
       ],
       "specs": [
@@ -706,7 +706,7 @@
         ],
         [
           "Assets",
-          "None: drawn and synthesised"
+          "None: drawn and synthesized"
         ],
         [
           "Code",
@@ -720,7 +720,7 @@
       "text": "A 3D shop with no 3D files: the building, the products and every label are generated in code.",
       "details": [
         "Labels remember where each word was drawn, which is how hovering can translate them",
-        "The sounds are synthesised too"
+        "The sounds are synthesized too"
       ],
       "specs": [
         [
@@ -1027,7 +1027,7 @@
         "text": "Fix the light, change the mood or cut a photo out without leaving the page. Every edit prints the way it looks on screen.",
         "details": [
           "One-click enhance, or sliders for light and colour",
-          "Cut photos into shapes, words or map outlines",
+          "Cut photos into shapes, words or map outlines, or bring in AI cut-outs from Background Studio",
           "Colour looks for the whole project, from film to vintage"
         ],
         "media": [
@@ -1264,21 +1264,25 @@
       ]
     }
   },
-  "background-studio": {
+  "background_studio": {
     "nerdy": {
-      "text": "Open-source image models running entirely on a Mac, behind a local web page.",
+      "text": "Open-source AI models running entirely on a Mac, behind a local web page: a choice of four for cutting out, and CLIP for sorting and search.",
       "details": [
-        "Finished images are remembered by fingerprint, so a batch never does the same work twice",
-        "A small image model learns your categories from the pictures you tag"
+        "It checks the AI's work: when the model only finds part of an item, another method steps in",
+        "CLIP compares each picture with the ones you've tagged, so suggestions improve after a handful"
       ],
       "specs": [
         [
           "Runs on",
-          "Mac"
+          "A Mac, or a demo in any browser"
+        ],
+        [
+          "AI models",
+          "BiRefNet, IS-Net, U²-Net and CLIP"
         ],
         [
           "Built with",
-          "Python, Flask and rembg"
+          "Python, Flask, ONNX and rembg"
         ],
         [
           "Saves to",
@@ -1290,7 +1294,7 @@
         ],
         [
           "Code",
-          "About 17,000 lines"
+          "About 12,000 lines"
         ]
       ]
     }

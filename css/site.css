@@ -140,6 +140,8 @@ main:focus { outline: none; }
   #reel .reel-names { grid-column: 1 / -1; }
   #reel .reel-stage { grid-area: 2 / 2; margin: 0; aspect-ratio: auto; height: clamp(300px, 100svh - 452px, 500px); }
   #reel .reel-text { grid-area: 2 / 1; margin: 0; align-items: center; }
+  /* with room to spare, the phones sit in the middle instead of at the top */
+  #reel .reel-slide.phones { align-items: safe center; padding: 2% 3.4%; }
   #reel .reel-slide.phones img { border-radius: 18px; }
 }
 @media (min-width: 860px) and (max-width: 1099px) { #reel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px 32px; } }
@@ -167,6 +169,8 @@ main:focus { outline: none; }
 .talk { margin-top: 112px; padding-top: 72px; border-top: 2px solid var(--ink); }
 .talk h2 { font: 500 clamp(2.4rem, 5.3vw, 4.8rem)/1 var(--serif); letter-spacing: -0.035em; text-wrap: pretty; }
 .talk .p-actions { margin-top: 36px; }
+.talk.narrow { max-width: 960px; } /* under the resume, as wide as it is */
+.talk.narrow h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
 .talk .btn { padding: 15px 24px; font-size: 1rem; }
 @media (max-width: 599px) { .talk { margin-top: 72px; padding-top: 48px; } }
 
@@ -194,7 +198,7 @@ main:focus { outline: none; }
 .p-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; padding: 36px 0 56px; }
 @media (max-width: 859px) { .p-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 24px 0 40px; } }
 .p-hero h1 { font: 500 clamp(2.4rem, 1.8rem + 2.6vw, 3.8rem)/1.04 var(--serif); letter-spacing: -0.02em; }
-.p-hero .tagline { margin-top: 10px; color: color-mix(in srgb, var(--accent) 80%, var(--ink)); font-weight: 600; font-size: 1.15rem; }
+.p-hero .tagline { margin-top: 10px; color: color-mix(in srgb, var(--accent) 68%, var(--ink)); font-weight: 600; font-size: 1.15rem; }
 .p-hero .pitch { margin-top: 16px; color: var(--ink-2); font-size: 1.08rem; max-width: 44ch; }
 .p-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .p-local { display: inline-block; margin-top: 28px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font-size: 0.9rem; font-weight: 500; }

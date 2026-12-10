@@ -116,7 +116,7 @@
     if (s.github) document.getElementById("footGithub").href = s.github;
     return Promise.all((s.projects || []).map(function (entry) {
       var repo = String(entry.repo || "");
-      if (!/^[A-Za-z0-9._-]+$/.test(repo)) return null;
+      if (!/^[A-Za-z0-9._-]+$/.test(repo) || entry.hidden) return null; // "hidden": left out everywhere here
       // a project that only runs on a computer (no Pages site) keeps its overview here, in local/<repo>/;
       // so does one whose app lives somewhere else ("app": its address, for the Open button)
       var local = str(entry.local, 80), app = safeUrl(str(entry.app, 300), location.href);
@@ -129,7 +129,7 @@
           var accent = /^#[0-9a-f]{6}$/i.test(d.accent || "") ? d.accent : "#141414";
           var name = str(d.name, 60) || repo;
           return {
-            repo: repo, d: d, base: base, name: name, slug: slugify(name), group: entry.group || "", local: local, here: here,
+            repo: repo, d: d, base: base, open: str(entry.open, 24) || "Open the app", name: name, slug: slugify(name), group: entry.group || "", local: local, here: here,
             // extra buttons on the project page, e.g. a finished file the app made
             // (with an "image", it's shown on a page of its own here rather than opened)
             links: list(entry.links, 3).map(function (l) {
@@ -292,7 +292,7 @@
     count(tagged("pf"));
   }
   // the two lists picked by hand, with any unsaved change from edit mode: the featured projects, and the
-  // ones that come first among all projects (in the grid, in each filter, and in Previous / Next)
+  // ones that come first among all projects (in the grid, in each filter, and after the featured ones in Previous / Next)
   var PICKS = {
     featured: { max: 4, note: "Shown large, in this order, and on your resume. Up to 4.", off: "Stop featuring" },
     showFirst: { max: 99, note: "These come first below, in this order, and in each filter. Only you see this list.", off: "Don’t show first" }
@@ -302,6 +302,11 @@
   function ranked() {
     var first = picked("showFirst");
     return first.map(function (r) { return byRepo[r]; }).filter(Boolean).concat(all.filter(function (p) { return first.indexOf(p.repo) < 0; }));
+  }
+  // Previous / Next: the featured ones first, then everything else in that order
+  function tour() {
+    var top = featuredRepos().map(function (r) { return byRepo[r]; }).filter(Boolean);
+    return top.concat(ranked().filter(function (p) { return top.indexOf(p) < 0; }));
   }
   // edit mode: pick and order one of those lists; it waits in `pending` like any other change
   function picker(key) {
@@ -441,11 +446,19 @@
       if (reelWatch) reelWatch.observe(box); else reelRun(box);
     });
   }
-  function closing() {
-    return '<section class="wrap talk" aria-labelledby="talkTitle">' +
+  // the sign-off at the end of every page: the email address to copy, and the resume
+  // (on the resume itself, its PDF)
+  function closing(onResume) {
+    return '<section class="wrap talk no-print' + (onResume ? " narrow" : "") + '" aria-labelledby="talkTitle">' +
       '<h2 id="talkTitle"' + ed("@site", "closing") + ">" + esc(site.closing || "Got an idea, a role, or a question?") + "</h2>" +
-      '<div class="p-actions">' + emailChip(ed("@site", "email")) + (resume ? '<a class="btn" href="./#resume">See my resume</a>' : "") + "</div></section>";
+      '<div class="p-actions">' + emailChip(ed("@site", "email")) +
+      (onResume ? pdfLink("btn") : resume ? '<a class="btn" href="./#resume">See my resume</a>' : "") + "</div></section>";
   }
+  function pdfLink(cls) {
+    return '<a class="' + cls + '" data-pdf href="resume.pdf" download="' + esc(slugify(str(resume && resume.name, 60) || "resume")) + '-resume.pdf">' +
+      svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>') + "Download PDF</a>";
+  }
+  main.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-pdf]")) count(tagged("rd")); });
   function renderGrid() {
     var shown = ranked().filter(function (p) { return filter === "all" || p.group === filter; });
     document.getElementById("grid").innerHTML = shown.map(function (p) {
@@ -499,7 +512,7 @@
     var n = page(p).nerdy, at = p.repo + ".nerdy.";
     if (!n || !str(n.text)) return "";
     return '<section class="p-features" aria-label="The nerdy details"><div class="p-feature"><div><h3>The nerdy details</h3>' +
-      "<p" + ed("@pages", at + "text") + ">" + esc(str(n.text, 300)) + "</p>" +
+      "<p" + ed("@pages", at + "text") + ">" + esc(str(n.text, 420)) + "</p>" +
       (list(n.details, 4).length ? '<ul class="feature-points">' + list(n.details, 4).map(function (t, i) {
         return "<li" + ed("@pages", at + "details." + i) + ">" + esc(str(t, 160)) + "</li>";
       }).join("") + "</ul>" : "") + "</div>" +
@@ -538,13 +551,13 @@
     main.innerHTML = '<div class="wrap output"><a class="back" href="#' + p.slug + '">' + BACK + esc(p.name) + "</a>" +
       '<header class="o-head"><div><h1>' + esc(l.label) + "</h1>" + (l.note ? "<p>" + esc(l.note) + "</p>" : "") + "</div>" +
         '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">Open the ' + (/\.pdf$/i.test(l.url) ? "PDF" : "file") + " " + OUT + "</a></header>" +
-      '<img class="o-img" src="' + esc(l.image) + '" alt="' + esc(l.alt || l.label) + '"></div>';
+      '<img class="o-img" src="' + esc(l.image) + '" alt="' + esc(l.alt || l.label) + '"></div>' + closing();
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
   }
   function renderProject(p) {
     lastSlug = p.slug;
-    var d = p.d, order = ranked(), i = order.indexOf(p);
+    var d = p.d, order = tour(), i = order.indexOf(p);
     var prev = order[(i - 1 + order.length) % order.length], next = order[(i + 1) % order.length];
     document.title = p.name + " · " + brand();
     var problem = str(d.problem, 100) || (d.problem && str(d.problem.headline, 100)) || "";
@@ -563,8 +576,8 @@
       }).join("") + "</ul>" : "";
     };
     var heading = function (o) {
-      return "<h3" + ed(from, o.at + ".title") + ">" + esc(str(o.x.title, 40)) + "</h3>" +
-        (str(o.x.text) ? "<p" + ed(from, o.at + ".text") + ">" + esc(str(o.x.text, long ? 300 : 100)) + "</p>" : "");
+      return "<h3" + ed(from, o.at + ".title") + ">" + esc(str(o.x.title, long ? 60 : 40)) + "</h3>" +
+        (str(o.x.text) ? "<p" + ed(from, o.at + ".text") + ">" + esc(str(o.x.text, long ? 420 : 100)) + "</p>" : "");
     };
     var html = '<div class="wrap"' + vars(p) + ">" +
       '<a class="back" href="./#work">' + BACK + "All projects</a>" +
@@ -572,7 +585,7 @@
         "<h1>" + esc(p.name) + "</h1>" +
         (str(d.tagline) ? '<p class="tagline"' + ed(p.repo, "tagline") + ">" + esc(str(d.tagline, 60)) + "</p>" : "") +
         (str(d.pitch) ? '<p class="pitch"' + ed(p.repo, "pitch") + ">" + esc(str(d.pitch, 200)) + "</p>" : "") +
-        (p.url ? '<div class="p-actions"><a class="btn accent" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener">Open the app ' + OUT + "</a>" +
+        (p.url ? '<div class="p-actions"><a class="btn accent" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener">' + esc(p.open) + " " + OUT + "</a>" +
           '<a class="btn" href="https://github.com/jkw2lo/' + esc(p.repo) + '">Source</a>' + extraLinks(p) + "</div>"
           : '<p class="p-local">' + esc(p.local) + "</p>" + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
       "</div>" +
@@ -612,7 +625,7 @@
       };
       html += '<nav class="pn" aria-label="More projects">' + side(prev, "prev", "Previous", '<path d="M15 5l-7 7 7 7"/>') + side(next, "next", "Next", '<path d="M9 5l7 7-7 7"/>') + "</nav>";
     }
-    main.innerHTML = html + "</div>";
+    main.innerHTML = html + "</div>" + closing();
     document.body.classList.add("on-project");
     reelStart();
     window.scrollTo(0, 0);
@@ -908,8 +921,7 @@
         '<p class="r-contact">' + [str(r.location, 60) ? "<span>" + esc(str(r.location, 60)) + "</span>" : ""]
           .concat(links.map(function (l) { return '<a href="' + esc(l.url) + '">' + esc(l.label) + "</a>"; })).filter(Boolean).join('<span class="dot">·</span>') + "</p>" +
       "</div>" +
-      '<div class="r-actions no-print"><a class="btn solid" id="resumeDownload" href="resume.pdf" download="' + esc(slugify(str(r.name, 60) || "resume")) + '-resume.pdf">' +
-        svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>') + "Download PDF</a></div></header>" +
+      '<div class="r-actions no-print">' + pdfLink("btn solid") + "</div></header>" +
       (str(r.summary) ? '<p class="r-summary">' + esc(str(r.summary, 700)) + "</p>" : "") +
       '<div class="r-cols"><div class="r-main">';
     var jobs = list(r.experience, 12);
@@ -943,8 +955,7 @@
           (str(e.note) ? '<p class="r-note">' + esc(str(e.note, 200)) + "</p>" : "") + "</div>";
       }).join("") + "</section>";
     }
-    main.innerHTML = html + "</aside></div></article>";
-    document.getElementById("resumeDownload").addEventListener("click", function () { count(tagged("rd")); });
+    main.innerHTML = html + "</aside></div></article>" + closing(true);
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
     if (!editing) count(tagged("rv"));

@@ -3,19 +3,19 @@
   "title": "Projects",
   "brand": "Jen's Side Projects",
   "headline": "Precise, personalized, *purpose-built* projects.",
-  "intro": "I design and build web apps for me: learning languages, planning trips and weeks, cooking, writing and making things by hand. Each one started with a problem or touchpoint in my life, intuitively designed, low-lift user onboarding and tested in my day-to-day use.",
+  "intro": "I design and build web apps for me: learning languages, planning trips and weeks, cooking, writing and making things by hand. Each one started with a problem or touchpoint in my life, is intuitively designed with low-lift onboarding, and gets tested in my day-to-day.",
   "github": "https://github.com/jkw2lo",
   "email": "jennifer.kw.lo.ny@gmail.com",
   "closing": "Got an idea, a role, or a question?",
 
   "featured": ["learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "groundwork_habits_tasks"],
 
-  "showFirst": ["value-maxxing", "background-studio", "pyon_mart", "coffee-shop-os", "trip_planner", "recipe_book", "awl-gusset", "off-script", "ui_field_guide", "yearly_calendar", "loose_leaf_notes", "learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "groundwork_habits_tasks"],
+  "showFirst": ["value-maxxing", "background_studio", "pyon_mart", "coffee-shop-os", "trip_planner", "recipe_book", "awl-gusset", "off-script", "ui_field_guide", "yearly_calendar", "loose_leaf_notes", "learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "groundwork_habits_tasks"],
 
   "blurbs": {
     "learn_japanese_nihongo_quest": "Kana first, then the words, kanji and grammar you need for signs, menus and simple talk, up to JLPT N5. Sushi counters, station signs, menus and shop talk get inked in as you learn, and each pattern is built only from words you already know.",
-    "photobook_studio": "Curate a magazine-style spread, or make a photobook or poster. Use AI to draft the whole thing from a folder of photos, and then use the full set of tools to customize: templates, themes, lettering, cut-outs, photo editing, maps and more. Export and share with ease!",
-    "writers-blocks": "Word-processor reimagined into a workspace for long-form writing like books and essays. Map the structure, give every piece a direction, and rearrange freely as you draft. Customize your writing environment, celebrate word-count milestones, use AI to help edit and revise, and even add typewriter sound-effects!",
+    "photobook_studio": "Curate a magazine-style spread, or make a photobook or poster. Let it draft the whole thing from a folder of photos, then use the full set of tools to customize: templates, themes, lettering, cut-outs, photo editing, maps and more. Export and share with ease!",
+    "writers-blocks": "A word processor reimagined as a workspace for long-form writing like books and essays. Map the structure, give every piece a direction, and rearrange freely as you draft. Customize your writing environment, celebrate word-count milestones, use AI to help edit and revise, and even add typewriter sound effects!",
     "groundwork_habits_tasks": "Tap a ring when you do a habit, work through today's tasks with a focus timer, and log your workouts. Month and Year views show every check-in, your best runs and how you've progressed."
   },
 
@@ -30,7 +30,7 @@
   "projects": [
     { "repo": "coffee-shop-os", "group": "planning", "app": "https://jkw2lo.github.io/shop-os-offline/",
       "links": [{ "label": "Full version in Codespaces", "url": "https://codespaces.new/jkw2lo/coffee-shop-os?quickstart=1" }] },
-    { "repo": "value-maxxing", "group": "home", "app": "https://jkw2lo.github.io/value-maxxing/",
+    { "repo": "value-maxxing", "group": "home", "app": "https://jkw2lo.github.io/value-maxxing/", "open": "Try the demo",
       "links": [{ "label": "See a real report", "url": "https://jkw2lo.github.io/value-maxxing/#robot-vacuums" }],
       "examples": {
         "title": "Reports it has made",
@@ -61,13 +61,11 @@
     { "repo": "yearly_calendar", "group": "planning" },
     { "repo": "planner", "group": "planning" },
     { "repo": "loose_leaf_notes", "group": "home" },
-    { "repo": "skincare_shelf", "group": "home" },
-    { "repo": "ring-shortlist", "group": "home" },
     { "repo": "off-script", "group": "home" },
     { "repo": "magpie", "group": "home", "local": "A Chrome extension, not in the Web Store yet" },
     { "repo": "photobook_studio", "group": "making", "links": [{ "label": "Japanese Teas poster", "url": "outputs/japanese-teas-poster.pdf", "image": "outputs/japanese-teas-poster.jpg",
       "note": "Designed by me in Photobook Studio, using tea labels from Tokyo, Nagoya and Okinawa. This is the finished, print-ready file.",
       "alt": "A poster titled Japanese Teas: black and white tea labels printed across a photo of cherry blossoms, a mountain and a town" }] },
-    { "repo": "background-studio", "group": "making", "local": "A Mac app, not published yet" }
+    { "repo": "background_studio", "group": "making", "app": "https://jkw2lo.github.io/background_studio/", "open": "Try the demo" }
   ]
 }
