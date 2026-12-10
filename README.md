@@ -29,8 +29,8 @@ A project that doesn't have a Pages site (a Chrome extension, a Mac app, a priva
 - `phones`: up to 4 phone screens, shown side by side first on the page and in the home page's slide show (`{ "alt", "images" }`; phones show the first 3). Without it, the overview's own `screens` come first.
 - `slides`: more pictures for the slide show at the top (`[{ "src", "alt" }]`).
 - `features`: replaces the overview's features with longer ones: `[{ "title", "text", "details", "media" }]`, where each of `media` is a picture or a set of phone screens.
-- `showcase`: a wall of what it can make: `{ "title", "groups": [{ "title", "text", "cols", "items": [{ "image", "label" }] }] }`. Photobook Studio's templates and stickers, made with the app's own code from its sample trip.
-- `notes`: how it was designed: `{ "title", "items": [{ "title", "text", "details", "image", "alt" }] }`. Nihongo Quest, Shop OS and Value Maxxing have them.
+- `showcase`: a wall of what it can make: `{ "title", "groups": [{ "title", "text", "cols", "items": [{ "image", "label" }] }] }`. Each group is one row of `cols` that scrolls sideways. Photobook Studio's templates and stickers, made with the app's own code from its sample trip.
+- `notes`: how it was designed: `{ "title", "items": [{ "title", "text", "details", "image", "alt", "wide" }] }`. The picture is a phone screen beside the text, or with `"wide": true` a 16:10 one above it. The featured projects have their design challenges here. `steps` is a second section like it, for how something works (Value Maxxing).
 - `nerdy`: the nerdy details, a few lines beside a spec sheet: `{ "text", "details", "specs": [["Built with", "…"]] }`. Every project has one.
 - `ai`: a sentence or two on how the project uses AI, for the plain-text version of the site. Only on the ones that do.
 

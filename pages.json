@@ -89,27 +89,6 @@
   },
   "value-maxxing": {
     "ai": "Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.",
-    "notes": {
-      "title": "How it researches",
-      "items": [
-        {
-          "title": "1. Map the whole market",
-          "text": "Before it searches for anything, it lists the 15 to 25 brands a shopper would expect to see: top sellers, store brands, premium names, niche ones and enthusiast favourites. That way, whatever ranks first in a search never decides what gets compared."
-        },
-        {
-          "title": "2. Ask the independents",
-          "text": "Testing labs and review sites come first, then forums and owners who live with the product. Any brand they rate that the map missed gets added to the list."
-        },
-        {
-          "title": "3. Price every product",
-          "text": "Then it goes product by product across stores for today's prices. A price only counts as current if it actually saw it. Anything else is marked as an estimate."
-        },
-        {
-          "title": "4. Check for gaps",
-          "text": "Last, it holds the research up against the first map and goes back for any brand that got left out, so the report covers the market rather than just the easy results."
-        }
-      ]
-    },
     "slides": [
       {
         "src": "local/value-maxxing/full.jpg",
@@ -153,6 +132,75 @@
           "About 4,900 lines"
         ]
       ]
+    },
+    "steps": {
+      "title": "How it researches",
+      "items": [
+        {
+          "title": "1. Map the whole market",
+          "text": "Before it searches for anything, it lists the 15 to 25 brands a shopper would expect to see: top sellers, store brands, premium names, niche ones and enthusiast favourites. That way, whatever ranks first in a search never decides what gets compared."
+        },
+        {
+          "title": "2. Ask the independents",
+          "text": "Testing labs and review sites come first, then forums and owners who live with the product. Any brand they rate that the map missed gets added to the list."
+        },
+        {
+          "title": "3. Price every product",
+          "text": "Then it goes product by product across stores for today's prices. A price only counts as current if it actually saw it. Anything else is marked as an estimate."
+        },
+        {
+          "title": "4. Check for gaps",
+          "text": "Last, it holds the research up against the first map and goes back for any brand that got left out, so the report covers the market rather than just the easy results."
+        }
+      ]
+    },
+    "notes": {
+      "title": "Design challenges",
+      "items": [
+        {
+          "title": "Search results are full of ads",
+          "text": "The top results for any product are often the company's own pages, or \"best of\" lists that earn a commission. Follow those and the best marketing wins. So independent testers and owners come first, and the report shows where they disagree.",
+          "details": [
+            "Marketing claims that don't predict quality are called out",
+            "Every brand a shopper would expect has to be covered, or left out for a stated reason"
+          ],
+          "image": "stage/value-maxxing/bias.jpg",
+          "alt": "What experts and owners say about robot vacuums: the expert view, the owner view, and where they disagree",
+          "wide": true
+        },
+        {
+          "title": "Stores that block bots",
+          "text": "Amazon, Target and Costco often turn automated readers away, so a live price can't always be checked. A confident wrong price is worse than none, so one only counts as current if it was really seen. The rest are marked as estimates.",
+          "details": [
+            "If a store blocks it, it moves on to search results instead",
+            "Every report lists its caveats and sources"
+          ],
+          "image": "stage/value-maxxing/prices.jpg",
+          "alt": "The end of a report: caveats naming the prices that weren't seen on a store page, then fifteen sources",
+          "wide": true
+        },
+        {
+          "title": "Detailed, but still readable",
+          "text": "The full research can take 20 minutes to read, which nobody wants before buying detergent. So a report opens as a two-minute read with three picks and what to pay, and the rest is one click away, in the order you'd ask the questions.",
+          "details": [
+            "Jargon gets swapped out: the \"knee\" of a price curve became the \"sweet spot\"",
+            "You say how much you know, and it explains more or less"
+          ],
+          "image": "stage/value-maxxing/detail.jpg",
+          "alt": "A report's top: a switch between Quick read, 2 minutes, and Full report, 21 minutes, above the verdict",
+          "wide": true
+        },
+        {
+          "title": "Not every answer is Costco",
+          "text": "Rank by price alone and Costco's giant packs win again and again, which is no help if you aren't a member or have nowhere to put 152 detergent pods. So the price is weighed against quality, the three picks have to be different, and memberships are called out.",
+          "details": [
+            "For laundry pods, Costco's were half the price, but Tide won best value for better test results and no membership"
+          ],
+          "image": "stage/value-maxxing/costco.jpg",
+          "alt": "Top 3 picks for laundry pods: Tide as best value, Tide as best of class, and Costco's Kirkland as the budget pick, with its membership noted",
+          "wide": true
+        }
+      ]
     }
   },
   "writers-blocks": {
@@ -169,6 +217,10 @@
       {
         "src": "stage/writers-blocks/revise.jpg",
         "alt": "Reading the whole manuscript through to revise it"
+      },
+      {
+        "src": "stage/writers-blocks/nocturne.jpg",
+        "alt": "The same scene in the Nocturne skin: candlelit and dark"
       }
     ],
     "nerdy": {
@@ -199,6 +251,165 @@
           "Code",
           "About 10,000 lines"
         ]
+      ]
+    },
+    "features": [
+      {
+        "title": "Map the whole book",
+        "text": "Parts, chapters and sections as a tree you restructure by dragging.",
+        "details": [
+          "Sideways or top-down, with status and word count on every card",
+          "Fold branches, zoom, and fit the book to the screen",
+          "Split, merge and move blocks, and undo any change"
+        ],
+        "media": [
+          {
+            "src": "stage/writers-blocks/map.jpg",
+            "alt": "The Map view of a sample novel, The Salt Year: parts branching into chapters and sections, each card with a word count"
+          },
+          {
+            "src": "stage/writers-blocks/block-menu.jpg",
+            "alt": "Right-clicking a block in the outline: rename it, turn it into a chapter, move it or set its status"
+          }
+        ]
+      },
+      {
+        "title": "Every piece has a purpose",
+        "text": "Each block says what happens and why it's here, so you write toward something.",
+        "details": [
+          "Read down the Outline to check the story holds together",
+          "Status from idea to done, word targets and margin notes",
+          "Write view shows the blocks just before and after"
+        ],
+        "media": [
+          {
+            "src": "../writers-blocks/overview/outline.png",
+            "alt": "The Outline view: a table of blocks with What happens, Why it's here, status and word count"
+          },
+          {
+            "src": "stage/writers-blocks/panel.jpg",
+            "alt": "The side panel for a block: its word target, tags, notes, ideas and brainstorming tools"
+          }
+        ]
+      },
+      {
+        "title": "Make it yours",
+        "text": "Five skins set the mood, from warm paper to candlelight, and each one can have its own fonts, text size and line spacing.",
+        "details": [
+          "About 30 fonts, including ones made for easier reading",
+          "Typewriter sounds, with a bell at the end of a line",
+          "Confetti when you hit a word target (you can turn it off)"
+        ],
+        "media": [
+          {
+            "src": "stage/writers-blocks/look-menu.jpg",
+            "alt": "The look menu: five skins called Studio, Minimal, Typewriter, Nocturne and Meadow, with light and dark modes"
+          },
+          {
+            "src": "stage/writers-blocks/typewriter.jpg",
+            "alt": "The Typewriter skin: typed letters on grainy paper, with a red ribbon accent"
+          },
+          {
+            "src": "stage/writers-blocks/meadow.jpg",
+            "alt": "The Meadow skin: soft greens and rose"
+          },
+          {
+            "src": "stage/writers-blocks/fonts.jpg",
+            "alt": "Choosing fonts for writing and headings, with a sample that changes as you pick"
+          }
+        ]
+      },
+      {
+        "title": "Brainstorm and keep it",
+        "text": "Ideas go on a canvas like sticky notes, grouped, linked and tied to a block.",
+        "details": [
+          "Deal a prompt, freewrite on a timer, or collide two ideas",
+          "Drag an idea onto the outline and it becomes a block"
+        ],
+        "media": [
+          {
+            "src": "../writers-blocks/overview/canvas.png",
+            "alt": "The Notebook canvas: sticky notes grouped under The ledger and Salt as metaphor, linked with dotted lines"
+          }
+        ]
+      },
+      {
+        "title": "Edit as you go",
+        "text": "The tools you'd leave the page for are on the toolbar: tidy punctuation, fix names everywhere, and find the words you keep repeating.",
+        "details": [
+          "Word styles keep a name spelled the same way throughout",
+          "Echoes spots repeated words and phrases, without AI",
+          "An optional AI editor asks and suggests; it doesn't draft for you"
+        ],
+        "media": [
+          {
+            "src": "stage/writers-blocks/format.jpg",
+            "alt": "The Format menu: change case, word styles, tidy punctuation, paragraphs and smart quotes"
+          },
+          {
+            "src": "stage/writers-blocks/echoes.jpg",
+            "alt": "Echoes, listing a word used twice within a few lines"
+          }
+        ]
+      },
+      {
+        "title": "Your file, your way out",
+        "text": "Projects live in a file on your computer, and the app works offline.",
+        "details": [
+          "Autosaves to that file in Chrome, Edge, Arc and Brave",
+          "Export to PDF, Word, Markdown or a single web page"
+        ],
+        "media": [
+          {
+            "src": "stage/writers-blocks/export.jpg",
+            "alt": "The export window: a manuscript, working draft, outline or progress snapshot, with a live preview"
+          }
+        ]
+      }
+    ],
+    "notes": {
+      "title": "Design challenges",
+      "items": [
+        {
+          "title": "All in one, but not all at once",
+          "text": "Planning, brainstorming, drafting, edits and notes in one app could easily become a wall of buttons. So it follows the five stages of writing a book, and each stage shows only its own views and tools. The Desk suggests what to do next, and you choose.",
+          "details": [
+            "Gather, Plan, Draft, Revise, Share"
+          ],
+          "image": "stage/writers-blocks/stages.jpg",
+          "alt": "The top of the app: the five stages in a row with Draft selected, and the book's outline below",
+          "wide": true
+        },
+        {
+          "title": "Better than one long document",
+          "text": "In a word processor, a book is one endless scroll, and moving a chapter means cutting, pasting and hoping. Here it's a set of blocks you can drag. Above each page is what happens, why it's here, and the blocks on either side, so you always know what you're writing toward.",
+          "details": [
+            "One block or a whole part moves the same way, and undoes"
+          ],
+          "image": "stage/writers-blocks/direction.jpg",
+          "alt": "The top of a page: what happens, why it's here, and the blocks before and after it",
+          "wide": true
+        },
+        {
+          "title": "Quiet when it's time to write",
+          "text": "Tools help until you're mid-sentence. Focus mode clears everything but the page, another button fades every paragraph except yours, and both side panels fold away.",
+          "details": [
+            "Each one is a single button or shortcut"
+          ],
+          "image": "stage/writers-blocks/focus.jpg",
+          "alt": "Focus mode: only the page, with every paragraph faded except the one being written",
+          "wide": true
+        },
+        {
+          "title": "Feedback without losing your voice",
+          "text": "AI that writes for you stops sounding like you. So the assistant is off until you turn it on, and it works like an editor: it asks questions, checks the flow and suggests, and nothing changes unless you say so.",
+          "details": [
+            "Repeated words are found on your own computer, with no AI"
+          ],
+          "image": "stage/writers-blocks/ai.jpg",
+          "alt": "The assistant's settings: off by default, and described as a developmental editor that doesn't write for you",
+          "wide": true
+        }
       ]
     }
   },
@@ -998,12 +1209,16 @@
         "alt": "A pink pinboard poster in the editor, with the sticker packs open beside it"
       },
       {
-        "src": "stage/photobook-studio/editor-room.jpg",
-        "alt": "See it in a room: the poster framed on a wall above a sofa, at its real size"
+        "src": "stage/photobook-studio/menu-looks.jpg",
+        "alt": "The lettering looks menu: the poster's title restyled as 70s groovy, with more looks to click"
       },
       {
-        "src": "stage/photobook-studio/editor-text.jpg",
-        "alt": "The editor's text styles beside a finished poster"
+        "src": "stage/photobook-studio/menu-background.jpg",
+        "alt": "The Background menu: a colour, a photo or one of nineteen patterns behind a poster"
+      },
+      {
+        "src": "stage/photobook-studio/editor-room.jpg",
+        "alt": "See it in a room: the poster framed on a wall above a sofa, at its real size"
       }
     ],
     "features": [
@@ -1021,8 +1236,16 @@
             "alt": "A Japanese tea poster in the editor: label cutouts over a photo of a mountain and cherry blossom, with the collage tools beside it"
           },
           {
+            "src": "stage/photobook-studio/menu-templates.jpg",
+            "alt": "The Templates menu, with finished poster designs to start from"
+          },
+          {
             "src": "stage/photobook-studio/editor-shapes.jpg",
             "alt": "A travel scrapbook spread in the editor, with shapes, banners, lines and icons to add"
+          },
+          {
+            "src": "stage/photobook-studio/menu-fonts.jpg",
+            "alt": "The Text menu: twelve quick styles for the poster's title"
           }
         ]
       },
@@ -1036,12 +1259,16 @@
         ],
         "media": [
           {
-            "src": "stage/photobook-studio/editor-cutout.jpg",
-            "alt": "Two photos on a spread cut into an oval and an arch, with the other cut-out shapes beside them"
+            "src": "stage/photobook-studio/menu-cutout.jpg",
+            "alt": "The Cut-out menu: a photo cut into an arch, with other shapes, words and maps to cut it into"
           },
           {
-            "src": "stage/photobook-studio/editor-adjust.jpg",
-            "alt": "Adjusting a photo: sliders for brightness, contrast, saturation, warmth and fade"
+            "src": "stage/photobook-studio/menu-colour.jpg",
+            "alt": "The Colour menu: ten looks from warm to sepia, with sliders for brightness, contrast and saturation"
+          },
+          {
+            "src": "stage/photobook-studio/menu-crop.jpg",
+            "alt": "The Crop menu, and the menu from right-clicking a photo: crop, swap, bring to front, duplicate, lock"
           }
         ]
       },
@@ -1055,8 +1282,12 @@
         ],
         "media": [
           {
-            "src": "../photobook_studio/overview/book.png",
-            "alt": "The whole book at a glance: cover, title page, contents, a chapter opener, then photo spreads"
+            "src": "stage/photobook-studio/menu-draft.jpg",
+            "alt": "The Draft menu: the number of pages, Regenerate, Another variation and five styles"
+          },
+          {
+            "src": "stage/photobook-studio/whole-book.jpg",
+            "alt": "The whole drafted book at a glance, with book templates to switch to"
           }
         ]
       },
@@ -1070,8 +1301,12 @@
         ],
         "media": [
           {
-            "src": "../photobook_studio/overview/cover.png",
-            "alt": "The cover laid flat: the back, a 6.3 mm spine, and a front with a harbour photo and the title Amalfi, May 2026"
+            "src": "stage/photobook-studio/menu-export.jpg",
+            "alt": "The export window: three quality levels, the exact page and cover sizes, and a web flipbook"
+          },
+          {
+            "src": "stage/photobook-studio/flip.jpg",
+            "alt": "Flipping through the finished book on screen, page by page"
           }
         ]
       }
@@ -1265,6 +1500,53 @@
           "Code",
           "About 25,000 lines"
         ]
+      ]
+    },
+    "notes": {
+      "title": "Design challenges",
+      "items": [
+        {
+          "title": "Choosing from 500 photos",
+          "text": "A trip folder is full of near-identical shots, and picking through them is where most photobooks get abandoned. So every photo is scored for sharpness and exposure, look-alikes are matched by comparing the pictures themselves, and the draft keeps the best of each burst.",
+          "details": [
+            "Favourites always make it in, whatever they score",
+            "The same sticker in two colours isn't mistaken for a copy"
+          ],
+          "image": "stage/photobook-studio/challenge-library.jpg",
+          "alt": "The photo library, with badges marking which photos are in the book and how many look alike",
+          "wide": true
+        },
+        {
+          "title": "Trying layouts without losing work",
+          "text": "Shuffling a layout is fun until it moves the one photo you'd placed perfectly. So you can pin a photo, keep its crop or lock a whole spread, and every new arrangement fills in around them.",
+          "details": [
+            "Every shuffle is one undo step",
+            "The last 50 saves are kept to go back to"
+          ],
+          "image": "stage/photobook-studio/challenge-pin.jpg",
+          "alt": "Right-clicking a photo on a poster: Pin in place, Keep crop when arranging and Keep rotation when arranging",
+          "wide": true
+        },
+        {
+          "title": "Printing what you see",
+          "text": "A screen hides print problems: text in the binding, a subject lost in the fold, photos too small to print. So the editor draws the trim and binding lines as you work, checks for problems before you order, and reopens every PDF to make sure it came out right.",
+          "details": [
+            "One early export printed inverted logos white, so now a test checks the printed colours"
+          ],
+          "image": "stage/photobook-studio/challenge-print.jpg",
+          "alt": "The Print menu: the printer, binding and size, with the bleed worked out for them",
+          "wide": true
+        },
+        {
+          "title": "A lot of tools, not a lot of clutter",
+          "text": "Every feature I added made the side panel longer, until finding anything meant scrolling. I've now rebuilt it three times. It ended up as five colour-coded sections, named for what you're working on, and tools you can't use yet are greyed out.",
+          "details": [
+            "Selecting a photo or some text unlocks its own tools"
+          ],
+          "image": "stage/photobook-studio/challenge-panel.jpg",
+          "alt": "The side panel's five sections, Layout, Photo, Text, Elements and Print, with Elements open on its shapes",
+          "wide": true
+        }
       ]
     }
   },

@@ -97,6 +97,19 @@ Features:
   - Warns about low-resolution photos and text near the edge
   - Or share it as a flipbook that opens in any browser
 
+Design challenges:
+
+- **Choosing from 500 photos:** A trip folder is full of near-identical shots, and picking through them is where most photobooks get abandoned. So every photo is scored for sharpness and exposure, look-alikes are matched by comparing the pictures themselves, and the draft keeps the best of each burst.
+  - Favourites always make it in, whatever they score
+  - The same sticker in two colours isn't mistaken for a copy
+- **Trying layouts without losing work:** Shuffling a layout is fun until it moves the one photo you'd placed perfectly. So you can pin a photo, keep its crop or lock a whole spread, and every new arrangement fills in around them.
+  - Every shuffle is one undo step
+  - The last 50 saves are kept to go back to
+- **Printing what you see:** A screen hides print problems: text in the binding, a subject lost in the fold, photos too small to print. So the editor draws the trim and binding lines as you work, checks for problems before you order, and reopens every PDF to make sure it came out right.
+  - One early export printed inverted logos white, so now a test checks the printed colours
+- **A lot of tools, not a lot of clutter:** Every feature I added made the side panel longer, until finding anything meant scrolling. I've now rebuilt it three times. It ended up as five colour-coded sections, named for what you're working on, and tools you can't use yet are greyed out.
+  - Selecting a photo or some text unlocks its own tools
+
 How it's built: The same TypeScript app runs two ways: as a Mac app with a local server, and entirely inside the browser with nothing uploaded.
 
 - Photos are scored for sharpness and exposure, and near-duplicates are found by comparing image fingerprints
@@ -130,13 +143,31 @@ Features:
   - Read down the Outline to check the story holds together
   - Status from idea to done, word targets and margin notes
   - Write view shows the blocks just before and after
+- **Make it yours:** Five skins set the mood, from warm paper to candlelight, and each one can have its own fonts, text size and line spacing.
+  - About 30 fonts, including ones made for easier reading
+  - Typewriter sounds, with a bell at the end of a line
+  - Confetti when you hit a word target (you can turn it off)
 - **Brainstorm and keep it:** Ideas go on a canvas like sticky notes, grouped, linked and tied to a block.
   - Deal a prompt, freewrite on a timer, or collide two ideas
   - Drag an idea onto the outline and it becomes a block
-- **Your file, your editor:** Projects live in a file on your computer, and the app works offline.
-  - Optional AI editor asks and suggests; it doesn't draft for you
+- **Edit as you go:** The tools you'd leave the page for are on the toolbar: tidy punctuation, fix names everywhere, and find the words you keep repeating.
+  - Word styles keep a name spelled the same way throughout
+  - Echoes spots repeated words and phrases, without AI
+  - An optional AI editor asks and suggests; it doesn't draft for you
+- **Your file, your way out:** Projects live in a file on your computer, and the app works offline.
   - Autosaves to that file in Chrome, Edge, Arc and Brave
   - Export to PDF, Word, Markdown or a single web page
+
+Design challenges:
+
+- **All in one, but not all at once:** Planning, brainstorming, drafting, edits and notes in one app could easily become a wall of buttons. So it follows the five stages of writing a book, and each stage shows only its own views and tools. The Desk suggests what to do next, and you choose.
+  - Gather, Plan, Draft, Revise, Share
+- **Better than one long document:** In a word processor, a book is one endless scroll, and moving a chapter means cutting, pasting and hoping. Here it's a set of blocks you can drag. Above each page is what happens, why it's here, and the blocks on either side, so you always know what you're writing toward.
+  - One block or a whole part moves the same way, and undoes
+- **Quiet when it's time to write:** Tools help until you're mid-sentence. Focus mode clears everything but the page, another button fades every paragraph except yours, and both side panels fold away.
+  - Each one is a single button or shortcut
+- **Feedback without losing your voice:** AI that writes for you stops sounding like you. So the assistant is off until you turn it on, and it works like an editor: it asks questions, checks the flow and suggests, and nothing changes unless you say so.
+  - Repeated words are found on your own computer, with no AI
 
 How it's built: A writing app where your book is one file on your own computer, so there's no account and nothing to export your way out of.
 
@@ -174,6 +205,20 @@ Features:
   - Sale timing and ready-made shopping lists
 - **Works with any AI:** Copy-paste prompts and a viewer turn any AI chat into a report.
   - Export as an HTML file, Word or PDF
+
+Design challenges:
+
+- **Search results are full of ads:** The top results for any product are often the company's own pages, or "best of" lists that earn a commission. Follow those and the best marketing wins. So independent testers and owners come first, and the report shows where they disagree.
+  - Marketing claims that don't predict quality are called out
+  - Every brand a shopper would expect has to be covered, or left out for a stated reason
+- **Stores that block bots:** Amazon, Target and Costco often turn automated readers away, so a live price can't always be checked. A confident wrong price is worse than none, so one only counts as current if it was really seen. The rest are marked as estimates.
+  - If a store blocks it, it moves on to search results instead
+  - Every report lists its caveats and sources
+- **Detailed, but still readable:** The full research can take 20 minutes to read, which nobody wants before buying detergent. So a report opens as a two-minute read with three picks and what to pay, and the rest is one click away, in the order you'd ask the questions.
+  - Jargon gets swapped out: the "knee" of a price curve became the "sweet spot"
+  - You say how much you know, and it explains more or less
+- **Not every answer is Costco:** Rank by price alone and Costco's giant packs win again and again, which is no help if you aren't a member or have nowhere to put 152 detergent pods. So the price is weighed against quality, the three picks have to be different, and memberships are called out.
+  - For laundry pods, Costco's were half the price, but Tide won best value for better test results and no membership
 
 How it researches:
 
