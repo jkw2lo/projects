@@ -56,7 +56,7 @@ const all = await Promise.all(site.projects.map(async (entry) => {
     stats: list(d.stats).map((s) => `${text(s.value)} ${text(s.label)}`),
     features: (list(page.features).length ? page.features : list(d.features)).slice(0, 6)
       .map((f) => ({ title: text(f.title), text: text(f.text), details: list(f.details).map(text) })),
-    notes: page.notes, nerdy: page.nerdy, ai: text(page.ai),
+    notes: [page.notes, page.steps].filter(Boolean), nerdy: page.nerdy, ai: text(page.ai),
     app: entry.app || (entry.local ? "" : `https://jkw2lo.github.io/${entry.repo}/`),
     source: entry.local ? "" : `https://github.com/jkw2lo/${entry.repo}`,
     page: HOME + "#" + slugify(name)
@@ -120,10 +120,9 @@ function mdProject(p) {
   for (const f of p.features) {
     out.push(`- **${f.title}:** ${f.text}`, ...f.details.map((t) => `  - ${t}`));
   }
-  const notes = list(p.notes && p.notes.items);
-  if (notes.length) {
-    out.push("", `${text(p.notes.title) || "How it's designed"}:`, "");
-    for (const n of notes) out.push(`- **${text(n.title)}:** ${text(n.text)}`, ...list(n.details).map((t) => `  - ${text(t)}`));
+  for (const set of p.notes) {
+    out.push("", `${text(set.title) || "How it's designed"}:`, "");
+    for (const n of list(set.items)) out.push(`- **${text(n.title)}:** ${text(n.text)}`, ...list(n.details).map((t) => `  - ${text(t)}`));
   }
   if (p.nerdy) {
     out.push("", `How it's built: ${text(p.nerdy.text)}`, "", ...list(p.nerdy.details).map((t) => `- ${text(t)}`),

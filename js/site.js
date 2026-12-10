@@ -510,20 +510,44 @@
     return '<section class="p-wall" aria-labelledby="wallTitle"><div class="section-title"><h2 id="wallTitle"' + ed("@pages", at + ".title") + ">" + esc(str(w.title, 60)) + "</h2></div>" +
       list(w.groups, 6).map(function (g, i) {
         var path = at + ".groups." + i;
-        return '<div class="wall"><h3' + ed("@pages", path + ".title") + ">" + esc(str(g.title, 60)) + "</h3><p" + ed("@pages", path + ".text") + ">" + esc(str(g.text, 200)) + "</p>" +
-          '<ul style="--cols:' + Math.min(6, Math.max(2, +g.cols || 3)) + '">' + list(g.items, 12).map(function (x) {
+        var arrow = function (way, word, path) { return '<button type="button" class="icon-btn" data-wall="' + way + '" aria-label="' + word + " " + esc(str(g.title, 60)) + '">' + svg(path) + "</button>"; };
+        return '<div class="wall"><div class="wall-head"><div><h3' + ed("@pages", path + ".title") + ">" + esc(str(g.title, 60)) + "</h3><p" + ed("@pages", path + ".text") + ">" + esc(str(g.text, 200)) + "</p></div>" +
+          '<div class="wall-nav">' + arrow(-1, "Back through", '<path d="M15 5l-7 7 7 7"/>') + arrow(1, "More", '<path d="M9 5l7 7-7 7"/>') + "</div></div>" +
+          '<ul tabindex="0" aria-label="' + esc(str(g.title, 60)) + '" style="--cols:' + Math.min(6, Math.max(2, +g.cols || 3)) + '">' + list(g.items, 12).map(function (x) {
             return '<li><figure><img src="' + esc(safeUrl(str(x.image, 300), location.href)) + '" alt="" loading="lazy"><figcaption>' + esc(str(x.label, 40)) + "</figcaption></figure></li>";
           }).join("") + "</ul></div>";
       }).join("") + "</section>";
   }
-  // how it was designed, from pages.json's "notes": { title, items: [{ title, text, details, image, alt }] }
-  function notesSection(p) {
-    var n = page(p).notes, at = p.repo + ".notes";
+  // one row that scrolls sideways: its arrows move a screenful, and rest at either end
+  function wallStart() {
+    main.querySelectorAll(".wall").forEach(function (w) {
+      var ul = w.querySelector("ul"), b = w.querySelectorAll("[data-wall]");
+      var rest = function () {
+        var end = ul.scrollWidth - ul.clientWidth;
+        w.querySelector(".wall-nav").hidden = end < 2;
+        b[0].disabled = ul.scrollLeft < 2;
+        b[1].disabled = ul.scrollLeft > end - 2;
+      };
+      b.forEach(function (x) {
+        x.addEventListener("click", function () {
+          ul.scrollBy({ left: +x.dataset.wall * ul.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        });
+      });
+      ul.addEventListener("scroll", rest, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(rest).observe(ul);
+      rest();
+    });
+  }
+  // how it was designed, from pages.json's "notes" (and any "steps", for how it works):
+  // { title, items: [{ title, text, details, image, alt, wide }] }. A picture is a phone screen
+  // beside the text, or a "wide" one above it.
+  function notesSection(p, key) {
+    var n = page(p)[key], at = p.repo + "." + key;
     if (!n || !list(n.items, 6).length) return "";
-    return '<section class="p-notes" aria-labelledby="notesTitle"><div class="section-title"><h2 id="notesTitle"' + ed("@pages", at + ".title") + ">" + esc(str(n.title, 60) || "How it’s designed") + "</h2></div>" +
+    return '<section class="p-notes" aria-labelledby="' + key + 'Title"><div class="section-title"><h2 id="' + key + 'Title"' + ed("@pages", at + ".title") + ">" + esc(str(n.title, 60) || "How it’s designed") + "</h2></div>" +
       '<div class="note-grid">' + list(n.items, 6).map(function (x, i) {
         var path = at + ".items." + i, src = safeUrl(str(x.image, 300), location.href);
-        return '<article class="note"><div><h3' + ed("@pages", path + ".title") + ">" + esc(str(x.title, 60)) + "</h3>" +
+        return '<article class="note' + (src && x.wide ? " wide" : "") + '"><div><h3' + ed("@pages", path + ".title") + ">" + esc(str(x.title, 60)) + "</h3>" +
           "<p" + ed("@pages", path + ".text") + ">" + esc(str(x.text, 500)) + "</p>" +
           (list(x.details, 3).length ? '<ul class="feature-points">' + list(x.details, 3).map(function (t, j) {
             return "<li" + ed("@pages", path + ".details." + j) + ">" + esc(str(t, 120)) + "</li>";
@@ -641,7 +665,7 @@
       flush();
       html += "</section>";
     }
-    html += showcaseSection(p) + notesSection(p) + nerdySection(p) + examplesSection(p);
+    html += showcaseSection(p) + notesSection(p, "notes") + notesSection(p, "steps") + nerdySection(p) + examplesSection(p);
     if (all.length > 1) {
       // at the edges of the window, wherever you've scrolled to
       var side = function (q, cls, word, path) {
@@ -652,6 +676,7 @@
     main.innerHTML = html + "</div>" + closing();
     document.body.classList.add("on-project");
     reelStart();
+    wallStart();
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
     count("pp-" + p.slug);
