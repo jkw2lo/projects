@@ -11,8 +11,9 @@
                         mode, a form for adding to it)
      ./#stats           views, for the signed-in owner only
 
-   The home page also has a timeline of the month each project started, from timeline.json
-   (made from commit history by tools/timeline.mjs, which a workflow runs daily).
+   The home page can also have a timeline of the month each project started, from timeline.json
+   (made from commit history by tools/timeline.mjs, which a workflow runs daily). It's turned
+   on and off with site.json's "timeline", which edit mode has a switch for.
 
    Edit mode signs in to GitHub and makes the text editable in place; Save commits the
    changes to site.json or that project's overview.json; the resume is a form instead. In a browser that
@@ -43,7 +44,7 @@
   var HOME = "https://jkw2lo.github.io/projects/"; // absolute, so links still work in resume.pdf
 
   var main = document.getElementById("main");
-  var site = null, pages = {}, timeline = null, resume = null, all = [], bySlug = {}, byRepo = {}, groups = {}, filter = "all";
+  var site = null, pages = {}, timeline = null, resume = null, all = [], bySlug = {}, byRepo = {}, groups = {}, filter = "all", moreOpen = false;
 
   // ---------- helpers ----------
   function esc(s) {
@@ -254,7 +255,8 @@
     document.title = brand();
     var featured = featuredRepos().map(function (r) { return byRepo[r]; }).filter(Boolean);
     var used = {}, n = 0;
-    all.forEach(function (p) { used[p.group] = (used[p.group] || 0) + 1; });
+    var more = moreProjects();
+    more.forEach(function (p) { used[p.group] = (used[p.group] || 0) + 1; });
     var gs = (site.groups || []).filter(function (g) { return used[g.id]; });
     // back from a featured project: show that one
     var was = featured.map(function (p) { return p.slug; }).indexOf(lastSlug);
@@ -268,15 +270,24 @@
         secHead(++n, "featuredTitle", "Featured") + (editing ? picker("featured") : "") +
         (featured.length ? reel(featured) : "") + "</section>" : "") +
       '<section class="wrap sec" id="work" aria-labelledby="workTitle">' +
-        secHead(++n, "workTitle", "All projects", all.length + " projects") + (editing ? picker("showFirst") : "") +
+        secHead(++n, "workTitle", "More projects", more.length + " projects") + (editing ? picker("showFirst") : "") +
         (gs.length > 1 ? '<ul class="filters" aria-label="Filter by area">' +
-          [["all", "All", all.length]].concat(gs.map(function (g) { return [g.id, g.label, used[g.id]]; })).map(function (f) {
+          [["all", "All", more.length]].concat(gs.map(function (g) { return [g.id, g.label, used[g.id]]; })).map(function (f) {
             return '<li><button type="button" data-filter="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + esc(f[1]) + '<span class="n">' + f[2] + "</span></button></li>";
           }).join("") + "</ul>" : "") +
         '<ul class="grid" id="grid"></ul>' +
+        '<p class="more" id="more" hidden><button type="button" class="btn">Show all ' + more.length + " projects</button></p>" +
       "</section>" + timelineSection(++n) + closing();
     reelStart();
+    // back from a project further down the list: open it up again
+    if (more.map(function (p) { return p.slug; }).indexOf(lastSlug) >= FIRST) moreOpen = true;
     renderGrid();
+    document.getElementById("more").addEventListener("click", function () {
+      moreOpen = true;
+      renderGrid();
+      var next = document.querySelectorAll("#grid .card")[FIRST];
+      if (next) next.focus({ preventScroll: true });
+    });
     main.querySelector(".filters") && main.querySelector(".filters").addEventListener("click", function (e) {
       var b = e.target.closest("[data-filter]");
       if (!b) return;
@@ -295,7 +306,7 @@
   // ones that come first among all projects (in the grid, in each filter, and after the featured ones in Previous / Next)
   var PICKS = {
     featured: { max: 4, note: "Shown large, in this order, and on your resume. Up to 4.", off: "Stop featuring" },
-    showFirst: { max: 99, note: "These come first below, in this order, and in each filter. Only you see this list.", off: "Don’t show first" }
+    showFirst: { max: 99, note: "These come first below, in this order, and in each filter. Visitors see the first 9 until they press Show all; featured ones are left out, as they’re already above. Only you see this list.", off: "Don’t show first" }
   };
   function picked(key) { return list(pending["@site|" + key] || site[key], PICKS[key].max); }
   var featuredRepos = function () { return picked("featured"); };
@@ -303,10 +314,15 @@
     var first = picked("showFirst");
     return first.map(function (r) { return byRepo[r]; }).filter(Boolean).concat(all.filter(function (p) { return first.indexOf(p.repo) < 0; }));
   }
+  // the grid: everything but the featured ones, which are already above it; the first few until "Show all"
+  var FIRST = 9;
+  function moreProjects() {
+    var top = featuredRepos();
+    return ranked().filter(function (p) { return top.indexOf(p.repo) < 0; });
+  }
   // Previous / Next: the featured ones first, then everything else in that order
   function tour() {
-    var top = featuredRepos().map(function (r) { return byRepo[r]; }).filter(Boolean);
-    return top.concat(ranked().filter(function (p) { return top.indexOf(p) < 0; }));
+    return featuredRepos().map(function (r) { return byRepo[r]; }).filter(Boolean).concat(moreProjects());
   }
   // edit mode: pick and order one of those lists; it waits in `pending` like any other change
   function picker(key) {
@@ -322,9 +338,10 @@
       (on.length < max && rest.length ? '<label class="fp-add"><span>Add a project</span><select data-fp-add="' + key + '"><option value="">Choose…</option>' +
         rest.map(function (p) { return '<option value="' + esc(p.repo) + '">' + esc(p.name) + "</option>"; }).join("") + "</select></label>" : "") + "</div>";
   }
-  function setPicked(key, next) {
-    var same = JSON.stringify(next) === JSON.stringify(list(site[key], PICKS[key].max));
-    if (same) delete pending["@site|" + key]; else pending["@site|" + key] = next;
+  function setPicked(key, next) { setSite(key, next, list(site[key], PICKS[key].max)); }
+  // a choice about the site, made in edit mode
+  function setSite(key, next, now) {
+    if (JSON.stringify(next) === JSON.stringify(now)) delete pending["@site|" + key]; else pending["@site|" + key] = next;
     var y = window.scrollY;
     note = "";
     route();
@@ -343,6 +360,10 @@
   main.addEventListener("change", function (e) {
     var key = e.target.matches && e.target.matches("[data-fp-add]") && e.target.dataset.fpAdd;
     if (key && e.target.value) setPicked(key, picked(key).concat(e.target.value));
+    if (e.target.matches && e.target.matches("[data-timeline]")) {
+      setSite("timeline", e.target.checked, site.timeline !== false);
+      main.querySelector("[data-timeline]").focus({ preventScroll: true });
+    }
   });
   // The featured projects, as a slide show: their names, then what the current one is beside its
   // picture (below it on small windows). It moves on by itself (pausing under the pointer or keyboard focus) until
@@ -460,7 +481,10 @@
   }
   main.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-pdf]")) count(tagged("rd")); });
   function renderGrid() {
-    var shown = ranked().filter(function (p) { return filter === "all" || p.group === filter; });
+    var shown = moreProjects().filter(function (p) { return filter === "all" || p.group === filter; });
+    var cut = filter === "all" && !moreOpen && !editing && shown.length > FIRST;
+    document.getElementById("more").hidden = !cut;
+    if (cut) shown = shown.slice(0, FIRST);
     document.getElementById("grid").innerHTML = shown.map(function (p) {
       var shot = list(p.d.screens, 1)[0];
       return '<li><a class="card" href="#' + p.slug + '" data-slug="' + p.slug + '">' +
@@ -580,7 +604,7 @@
         (str(o.x.text) ? "<p" + ed(from, o.at + ".text") + ">" + esc(str(o.x.text, long ? 420 : 100)) + "</p>" : "");
     };
     var html = '<div class="wrap"' + vars(p) + ">" +
-      '<a class="back" href="./#work">' + BACK + "All projects</a>" +
+      '<a class="back" href="./#work">' + BACK + "Projects</a>" +
       '<section class="p-hero"><div>' +
         "<h1>" + esc(p.name) + "</h1>" +
         (str(d.tagline) ? '<p class="tagline"' + ed(p.repo, "tagline") + ">" + esc(str(d.tagline, 60)) + "</p>" : "") +
@@ -639,7 +663,12 @@
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var monthOf = function (s) { return MON[+s.slice(5, 7) - 1]; };
+  function timelineOn() { return pending["@site|timeline"] != null ? pending["@site|timeline"] : site.timeline !== false; }
   function timelineSection(n) {
+    var on = timelineOn();
+    if (!on && !editing) return "";
+    var flip = editing ? '<label class="fp fp-check"><input type="checkbox" data-timeline' + (on ? " checked" : "") + "> Show the timeline on the home page</label>" : "";
+    if (!on) return '<section class="wrap sec timeline" aria-labelledby="timelineTitle">' + secHead(n, "timelineTitle", "Timeline") + flip + "</section>";
     var rows = all.map(function (p) { return { p: p, t: timeline && timeline.projects[p.repo] }; })
       .filter(function (r) { return r.t && r.t.first; })
       .sort(function (a, b) { return a.t.first < b.t.first ? -1 : a.t.first > b.t.first ? 1 : 0; });
@@ -651,7 +680,7 @@
       last.rows.push(r);
     });
     return '<section class="wrap sec timeline" id="timeline" aria-labelledby="timelineTitle">' +
-      secHead(n, "timelineTitle", "Timeline") +
+      secHead(n, "timelineTitle", "Timeline") + flip +
       '<p class="section-sub">The month each project started.</p>' +
       '<ol class="tl-months">' + months.map(function (g) {
         return '<li class="tl-month"><h3>' + MONTH[+g.m.slice(5, 7) - 1] + " <span>" + g.m.slice(0, 4) + "</span></h3>" +
@@ -818,13 +847,15 @@
           out = out.replace(lit, function () { return JSON.stringify(changes[path]); });
         } else if (out !== null && listAt && (out.match(listAt) || []).length === 1) {
           out = out.replace(listAt, function (m, key) { return key + JSON.stringify(changes[path]).replace(/","/g, '", "'); });
+        } else if (out !== null && typeof old === "boolean" && out.split('"' + path + '": ' + old).length === 2) {
+          out = out.replace('"' + path + '": ' + old, '"' + path + '": ' + changes[path]);
         } else out = null;
       });
       if (out === null || JSON.stringify(JSON.parse(out)) !== JSON.stringify(obj)) out = JSON.stringify(obj, null, 2) + "\n";
       var n = Object.keys(changes).length;
       return gh("repos/" + OWNER + "/" + repo + "/contents/" + got.path, {
         method: "PUT",
-        body: JSON.stringify({ message: (n === 1 && changes.featured ? "Change the featured projects" : n === 1 && changes.showFirst ? "Change which projects come first" : "Edit " + (n === 1 ? "the " + Object.keys(changes)[0] : n + " bits of text")) + " from the portfolio", content: encode(out), sha: got.f.sha })
+        body: JSON.stringify({ message: (n === 1 && changes.featured ? "Change the featured projects" : n === 1 && changes.showFirst ? "Change which projects come first" : n === 1 && changes.timeline != null ? (changes.timeline ? "Show" : "Hide") + " the timeline" : "Edit " + (n === 1 ? "the " + Object.keys(changes)[0] : n + " bits of text")) + " from the portfolio", content: encode(out), sha: got.f.sha })
       });
     });
   }
@@ -934,7 +965,7 @@
       }).join("") + "</section>";
     }
     html += '<section class="r-sec no-print-break"><h2>Selected projects</h2><p class="r-note">Everything here was designed and built by me. ' +
-      '<a href="' + HOME + '#work">See all ' + all.length + " projects</a>.</p><ul class=\"r-projects\">" +
+      '<a href="' + HOME + '">See all ' + all.length + " projects</a>.</p><ul class=\"r-projects\">" +
       featuredRepos().map(function (repo) { return byRepo[repo]; }).filter(Boolean).map(function (p) {
         return '<li><a href="' + HOME + "#" + p.slug + '"' + vars(p) + "><b>" + esc(p.name) + "</b><span>" + esc(str(p.d.tagline, 60)) + "</span></a></li>";
       }).join("") + "</ul></section>";

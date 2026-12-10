@@ -191,6 +191,10 @@ main:focus { outline: none; }
 .card-body h3 { font: 500 1.4rem/1.2 var(--serif); }
 .card-body p { color: var(--ink-2); font-size: 0.92rem; }
 
+.more { margin-top: 28px; text-align: center; }
+.more .btn { padding: 14px 22px; }
+.more[hidden] { display: none; }
+
 /* ---------- project page ---------- */
 .back { display: inline-flex; align-items: center; gap: 6px; margin: 32px 0 0; color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
 .back:hover { color: var(--ink); }
@@ -388,6 +392,8 @@ body.editing { padding-bottom: 88px; }
 
 /* picking the featured projects, in edit mode */
 .fp { margin: 0 0 20px; padding: 18px 20px; border: 1.5px dotted var(--muted); border-radius: 16px; }
+.fp-check { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.fp-check input { width: 18px; height: 18px; accent-color: var(--cta); }
 .fp-note { color: var(--muted); font-size: 0.9rem; }
 .fp-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
 .fp-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 6px 6px 14px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; }
