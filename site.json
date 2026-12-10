@@ -68,7 +68,7 @@
     { "repo": "magpie", "group": "home", "local": "A Chrome extension, not in the Web Store yet" },
     { "repo": "photobook_studio", "group": "making", "links": [{ "label": "Japanese Teas poster", "url": "outputs/japanese-teas-poster.pdf", "image": "outputs/japanese-teas-poster.jpg",
       "note": "Designed by me in Photobook Studio, using tea labels from Tokyo, Nagoya and Okinawa. This is the finished, print-ready file.",
-      "alt": "A poster titled Japanese Teas: black and white tea labels printed across a photo of cherry blossoms, a mountain and a town" }] },
+      "alt": "A poster titled Japanese Teas: black tea labels printed across a photo of cherry blossoms, a mountain and a town" }] },
     { "repo": "background_studio", "group": "making", "app": "https://jkw2lo.github.io/background_studio/", "open": "Try the demo" }
   ]
 }
