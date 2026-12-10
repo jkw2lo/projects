@@ -214,10 +214,10 @@
       "items": [
         {
           "title": "A menu one thumb can reach",
-          "text": "Eleven sections won't fit across a phone, and a menu in the top corner is the hardest place to reach one-handed. So I put one round button at the bottom right. It opens a wheel of five groups, and whichever is in the middle shows its sections as squares: spin to a group, tap a square.",
+          "text": "Eleven sections won't fit across a phone, and a menu in the top corner is the hardest place to reach one-handed. So I put one round button at the bottom right. It opens a wheel of five categories, and whichever is in the middle shows its sub-menu: spin to a category circle, tap a square selection.",
           "details": [
-            "The wheel loops, so no group is ever far away",
-            "The bottom third is for doing, the top is for reading"
+            "The menu wheel loops, so no group is ever far away",
+            "Every feature is at most 2 taps away - no additional scrolling or navigation."
           ],
           "image": "stage/nihongo-quest/menu.png",
           "alt": "The menu open at the foot of the screen: a wheel with Practise, Play and Out, and seven squares of games above it"
@@ -227,17 +227,17 @@
           "text": "Marking strokes strictly kept failing good handwriting: か came back wrong over one short tick. Now the pad lines your drawing up with the character first, so a little small or off-centre is fine. One thing off earns a △, the mark Japanese teachers give for nearly, and replays only that stroke.",
           "details": [
             "Direction still counts: it's what tells ソ from ン",
-            "The box fills the phone's width, with its tools underneath"
+            "For mobile, the box fills the phone's width. For desktop, option to use space + touchpad for easy motioning."
           ],
           "image": "stage/nihongo-quest/writing.png",
           "alt": "か written in the practice box with its last stroke in gold, and the verdict: Nearly, stroke 3 goes the wrong way round"
         },
         {
-          "title": "A notebook of what you miss",
-          "text": "Going back over everything spends most of your time on what you already know. So every miss, from lessons, practice and sprints, lands in one notebook with a count beside it. Practise these then builds a session out of the twelve you miss most.",
+          "title": "A notebook of what you got wrong",
+          "text": "Going over what you already know is validating, but what actually helps is focusing on what you got wrong. So every wrong answer - from lessons, practice and sprints - gets tracked. A dedicated mistakes notebook then builds a session out of the ones you missed the most.",
           "details": [
             "Each comes back its own way: kana heard, words typed",
-            "A △ is practice, so it never counts as a mistake"
+            "Routine positive feedback sprinkled throughout to encourage and reward"
           ],
           "image": "stage/nihongo-quest/mistakes.png",
           "alt": "The mistakes notebook: kana and words, each with how many times it was missed, and a Practise these link"
@@ -246,8 +246,8 @@
           "title": "Minute math, for kana",
           "text": "Knowing a kana and reading it at speed are different things, and speed comes from repetition. So I borrowed the timed math sheet from school: a set number of questions in one to five minutes, short enough for a train ride, and it works offline.",
           "details": [
-            "Six kinds: read, listen, type, write, and two for words",
-            "A miss goes to the notebook and never sets reviews back"
+            "Six kinds: read, listen, type, write, vocab and romanized words",
+            "Fully customizable for what you need - number of reps, minutes, and how you want feedback on wrong answers"
           ],
           "image": "stage/nihongo-quest/sprint.png",
           "alt": "A sprint part-way through: the kana も, four answers to tap, a strip of marks and 1:57 on the clock"
@@ -270,11 +270,11 @@
     ],
     "features": [
       {
-        "title": "Practical and gamified",
+        "title": "Balance of practical and gamified elements",
         "text": "It moves in small steps: a handful of new characters a day, street scenes and games to make them stick, and a review day every so often to catch what slipped.",
         "details": [
-          "New lessons pause every fourth day, or after a break, to go back over the last few",
-          "15 places to visit open up as you learn to read them, from a sushi counter to a train station",
+          "New lessons pause every fourth day, or after a break, to go back over previously learnt characters to reinforce memory",
+          "15 places to visit unlock as you learn enough characters to read them and learn relevant terminology - such as a train station",
           "Every game pays coins for a capsule machine full of Japanese toys"
         ],
         "media": [
@@ -297,7 +297,7 @@
         ]
       },
       {
-        "title": "Grammar you can see",
+        "title": "Grammar you can see for the visual learners",
         "text": "Sentences come apart into pieces you put back together yourself, and the harder patterns stay locked until you've learned every word they use.",
         "details": [
           "40 patterns open a few at a time, each with a short lesson",
