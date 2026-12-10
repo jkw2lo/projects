@@ -1,5 +1,6 @@
 {
   "coffee-shop-os": {
+    "ai": "Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.",
     "slides": [
       {
         "src": "local/coffee-shop-os/procedures.jpg",
@@ -87,6 +88,7 @@
     }
   },
   "value-maxxing": {
+    "ai": "Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.",
     "notes": {
       "title": "How it researches",
       "items": [
@@ -154,6 +156,7 @@
     }
   },
   "writers-blocks": {
+    "ai": "Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.",
     "slides": [
       {
         "src": "stage/writers-blocks/draft.jpg",
@@ -957,6 +960,7 @@
     }
   },
   "magpie": {
+    "ai": "Optional: with the user's own Anthropic API key, Claude reads each saved page and fills in the title, price, a short summary and the specs that matter for that kind of thing.",
     "nerdy": {
       "text": "A Chrome extension in plain JavaScript. Everything stays in your own Chrome profile.",
       "details": [
@@ -1265,6 +1269,7 @@
     }
   },
   "background_studio": {
+    "ai": "A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.",
     "nerdy": {
       "text": "Open-source AI models running entirely on a Mac, behind a local web page: a choice of four for cutting out, and CLIP for sorting and search.",
       "details": [

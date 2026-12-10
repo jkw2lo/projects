@@ -1,0 +1,945 @@
+# Jen's Side Projects
+
+> Precise, personalized, purpose-built projects. I design and build web apps for me: learning languages, planning trips and weeks, cooking, writing and making things by hand. Each one started with a problem or touchpoint in my life, is intuitively designed with low-lift onboarding, and gets tested in my day-to-day.
+
+Designed and built by Jennifer Lo, applied AI and analytics leader. There are 22 projects here, and 5 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
+
+- Resume (PDF): https://jkw2lo.github.io/projects/resume.pdf
+- LinkedIn: https://linkedin.com/in/jenniferkwlo
+- GitHub: https://github.com/jkw2lo
+
+## Projects that use AI
+
+- **Writers Blocks:** Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.
+- **Value Maxxing:** Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.
+- **Background Studio:** A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.
+- **Shop OS:** Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.
+- **Magpie:** Optional: with the user's own Anthropic API key, Claude reads each saved page and fills in the title, price, a short summary and the specs that matter for that kind of thing.
+
+## Featured projects
+
+### Nihongo Quest
+
+Learn to read 100+ characters in 30 days. Kana first, then the words, kanji and grammar you need for signs, menus and simple talk, up to JLPT N5.
+
+- Why it exists: To trade doomscrolling for learning a little Japanese, one day at a time.
+- Area: Learning
+- App: https://jkw2lo.github.io/learn_japanese_nihongo_quest/
+- Source: https://github.com/jkw2lo/learn_japanese_nihongo_quest
+- On the portfolio: https://jkw2lo.github.io/projects/#nihongo-quest
+- In numbers: 1,127 everyday words, from food to train signs; 15 real-life practice locations & relevant words; 16 progress metrics, from streaks to skills
+
+Features:
+
+- **Balance of practical and gamified elements:** It moves in small steps: a handful of new characters a day, street scenes and games to make them stick, and a review day every so often to catch what slipped.
+  - New lessons pause every fourth day, or after a break, to go back over characters you've learned and reinforce them
+  - 15 places to visit, such as a train station, unlock as you learn enough characters to read their words
+  - Every game pays coins for a capsule machine full of Japanese toys
+- **Grammar you can see, for visual learners:** Sentences come apart into pieces you put back together yourself, and the harder patterns stay locked until you've learned every word they use.
+  - 40 patterns open a few at a time, each with a short lesson
+  - Sprints are yours to set up: what to drill, how many, how long and how it's marked
+  - Six kinds of sprint, from reading a character to writing it by hand
+
+Design challenges:
+
+- **A menu one thumb can reach:** Eleven sections won't fit across a phone, and a menu in the top corner is the hardest place to reach one-handed. So I put one round button at the bottom right. It opens a wheel of five categories, and whichever is in the middle shows its sub-menu as squares: spin to a category, then tap a square.
+  - The menu wheel loops, so no category is ever far away
+  - Every feature is at most two taps away, with no extra scrolling
+- **A writing pad that marks like a teacher:** Marking strokes strictly kept failing good handwriting: か came back wrong over one short tick. Now the pad lines your drawing up with the character first, so a little small or off-centre is fine. One thing off earns a △, the mark Japanese teachers give for nearly, and replays only that stroke.
+  - Direction still counts: it's what tells ソ from ン
+  - On a phone the box fills the width; on a computer, draw with a mouse, trackpad or pen
+- **A notebook of what you got wrong:** Going over what you already know is validating, but what actually helps is focusing on what you got wrong. So every wrong answer, from lessons, practice and sprints, gets tracked. A dedicated mistakes notebook then builds a session out of the ones you missed the most.
+  - Each comes back its own way: kana heard, words typed
+  - Routine positive feedback sprinkled throughout to encourage and reward
+- **Minute math, for kana:** Knowing a kana and reading it at speed are different things, and speed comes from repetition. So I borrowed the timed math sheet from school: a set number of questions in one to five minutes, short enough for a train ride, and it works offline.
+  - Six kinds: read, listen, type, write, vocab and romanized words
+  - Fully customizable: the number of reps, the minutes, and how you get feedback on wrong answers
+
+How it's built: Plain HTML, CSS and JavaScript with no framework and no build step, so pushing to GitHub is the whole deploy.
+
+- A service worker keeps the app, fonts and audio on your device, so it works with no signal
+- Signing in with Google syncs through Firestore, and merges two devices without losing anything from either
+- Handwriting is checked by comparing strokes as geometry, right in the browser, with no AI
+- Runs on: Phone and desktop, installable
+- Built with: Plain HTML, CSS and JavaScript
+- Saves to: The browser, or your Google account
+- Syncs with: Firebase sign-in and Firestore
+- Offline: Yes
+- Code: About 23,000 lines
+
+### Photobook Studio
+
+A full-service editor for your photos. Make scrapbooks, photobooks, magazine-style pages and posters, from an automatic first draft to a print-ready PDF.
+
+- Why it exists: To turn a folder of photos into a photobook without the busywork.
+- Area: Making
+- App: https://jkw2lo.github.io/photobook_studio/
+- Source: https://github.com/jkw2lo/photobook_studio
+- On the portfolio: https://jkw2lo.github.io/projects/#photobook-studio
+- In numbers: 500 photos sorted into a first draft at once; 11 print problems caught before you order; 4 ways out: book, poster, image or flipbook
+
+Features:
+
+- **A full-service editor:** Scrapbook a trip, curate a magazine-style spread, lay out a photobook or design a poster, all in one place. Start from a template or an automatic draft, then move, crop, layer and style anything on the page.
+  - 16 templates: 7 for books and 9 for posters
+  - Shapes, banners, icons, calendars and maps to decorate with
+  - Layers, groups, snapping guides and 50 past versions to go back to
+- **Photo editing built in:** Fix the light, change the mood or cut a photo out without leaving the page. Every edit prints the way it looks on screen.
+  - One-click enhance, or sliders for light and colour
+  - Cut photos into shapes, words or map outlines, or bring in AI cut-outs from Background Studio
+  - Colour looks for the whole project, from film to vintage
+- **A first draft for you:** Import a folder and it lays out the whole book, a chapter per day, so you start by editing instead of from a blank page.
+  - Picks the best of each burst and skips duplicates
+  - Keeps your favourites and runs panoramas across a spread
+  - Not quite right? Try another variation
+- **Ready to print or share:** Covers, spine and bleed are sized from the printer and the page count, and every page is checked before you order.
+  - Presets for Lulu and Blurb, or your own numbers
+  - Warns about low-resolution photos and text near the edge
+  - Or share it as a flipbook that opens in any browser
+
+How it's built: The same TypeScript app runs two ways: as a Mac app with a local server, and entirely inside the browser with nothing uploaded.
+
+- Photos are scored for sharpness and exposure, and near-duplicates are found by comparing image fingerprints
+- Every PDF is reopened and checked after export
+- The tests include a 500-photo import and a 60-page draft
+- Runs on: Any desktop browser, or a Mac
+- Built with: TypeScript, React and PDFKit
+- Saves to: Your device: IndexedDB or SQLite
+- Offline: Yes, on the Mac
+- Code: About 25,000 lines
+
+### Writers Blocks
+
+Shape and direction to long-form writing. A reimagined workspace for books and essays: map the structure, give every piece a direction, and rearrange freely.
+
+- Why it exists: A blank page for long-form writing is daunting, thoughts turned into building blocks aren't.
+- Area: Making
+- How it uses AI: Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.
+- App: https://jkw2lo.github.io/writers-blocks/
+- Source: https://github.com/jkw2lo/writers-blocks
+- On the portfolio: https://jkw2lo.github.io/projects/#writers-blocks
+- In numbers: 5 stages: gather, plan, draft, revise, share; 6 views of one book, from Map to Read; 50 brainstorming prompts of 7 kinds
+
+Features:
+
+- **Map the whole book:** Parts, chapters and sections as a tree you restructure by dragging.
+  - Sideways or top-down, with status and word count on every card
+  - Fold branches, zoom, and fit the book to the screen
+  - Split, merge and move blocks, and undo any change
+- **Every piece has a purpose:** Each block says what happens and why it's here, so you write toward something.
+  - Read down the Outline to check the story holds together
+  - Status from idea to done, word targets and margin notes
+  - Write view shows the blocks just before and after
+- **Brainstorm and keep it:** Ideas go on a canvas like sticky notes, grouped, linked and tied to a block.
+  - Deal a prompt, freewrite on a timer, or collide two ideas
+  - Drag an idea onto the outline and it becomes a block
+- **Your file, your editor:** Projects live in a file on your computer, and the app works offline.
+  - Optional AI editor asks and suggests; it doesn't draft for you
+  - Autosaves to that file in Chrome, Edge, Arc and Brave
+  - Export to PDF, Word, Markdown or a single web page
+
+How it's built: A writing app where your book is one file on your own computer, so there's no account and nothing to export your way out of.
+
+- If the file changes on another device, it asks rather than overwriting
+- A service worker keeps it working offline, fonts included
+- Typing sounds are synthesized on the fly, with no audio files
+- Runs on: Desktop browsers, installable
+- Built with: Plain HTML, CSS and JavaScript
+- Saves to: A file on your computer
+- Offline: Yes
+- Code: About 10,000 lines
+
+### Groundwork
+
+Work on habits, focus timer & workouts. Tap a ring when you do a habit, work through today's tasks with a focus timer, and log your workouts.
+
+- Why it exists: To build better habits and hold myself accountable, to-dos included.
+- Area: Planning
+- App: https://jkw2lo.github.io/groundwork_habits_tasks/
+- Source: https://github.com/jkw2lo/groundwork_habits_tasks
+- On the portfolio: https://jkw2lo.github.io/projects/#groundwork
+- In numbers: 3 views of every habit: today, month, year; 1 place for habits, to-dos and workouts; 47 exercises to pick from, by muscle group
+
+Features:
+
+- **Your year at a glance:** Month and Year views show every check-in, your best runs and your progress.
+  - Check-ins, days you showed up and your longest run
+  - Each habit's year as a grid, month by month
+  - This month so far vs. the same days last month
+- **Tasks on a focus timer:** Give each task a time, then start focus and take them one by one.
+  - Do later, +5 min, pause or done, without leaving focus
+  - A seedling, tower or gumball scene grows as you work
+  - Unfinished tasks wait under Outstanding
+- **Workouts, one tap per set:** In workout mode, each exercise becomes a circle you tap as your sets go in.
+  - Deal me a workout picks from today's plan and what's overdue
+  - Tells you when to add weight, or step back if sets fall short
+  - Weekly sets per muscle group, records and a monthly review
+- **Streaks survive a trip:** Mark days away and your streak carries straight over them.
+  - Or log days you did it but forgot to tap
+  - Away days count neither for nor against you
+- **Yours on every device:** Sign in with Google or GitHub and changes arrive live everywhere.
+  - A phone and a desktop can each show a different layout
+  - Back up everything to one file, and import it anywhere
+
+How it's built: The whole app is one HTML file with no framework: habits, focus timer, workouts, charts and all.
+
+- Sign in with Google or GitHub and changes arrive live on every device through Firestore
+- Each device can keep its own layout of the same data
+- A backup is one file, and restoring keeps a copy of what it replaced
+- Runs on: Phone and desktop
+- Built with: One HTML file, no framework
+- Saves to: The browser, or your account
+- Syncs with: Firebase sign-in and Firestore
+- Code: About 8,600 lines
+
+## More projects
+
+### Value Maxxing
+
+What to buy, and what to pay. Type a product category and get a buying strategy: the picks worth buying, the price to wait for, and when.
+
+- Why it exists: Understand what you’re buying, and what to look for to get the most out of every dollar.
+- Area: Home
+- How it uses AI: Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.
+- App: https://jkw2lo.github.io/value-maxxing/
+- Source: https://github.com/jkw2lo/value-maxxing
+- On the portfolio: https://jkw2lo.github.io/projects/#value-maxxing
+- In numbers: 12 detailed sections breaking a market down; 4 steps of research, from rivals to prices; 15–25 brands mapped before it checks a price
+
+Features:
+
+- **Top 3 picks:** Best value, best of class and a budget pick, each with a target price.
+  - A gauge shows if today's price is low or high
+  - On sale now, or which sale to wait for
+- **A fair price per unit:** ¢ per pod, $ per ml of paint, $ per carat: packs compare fairly.
+  - Where extra money stops paying off
+  - Prices by segment, split by what drives price
+- **Brands compared:** Every brand's positioning, pros, cons, price range and a verdict.
+  - Value traps and claims that don't matter
+  - Sale timing and ready-made shopping lists
+- **Works with any AI:** Copy-paste prompts and a viewer turn any AI chat into a report.
+  - Export as an HTML file, Word or PDF
+
+How it researches:
+
+- **1. Map the whole market:** Before it searches for anything, it lists the 15 to 25 brands a shopper would expect to see: top sellers, store brands, premium names, niche ones and enthusiast favourites. That way, whatever ranks first in a search never decides what gets compared.
+- **2. Ask the independents:** Testing labs and review sites come first, then forums and owners who live with the product. Any brand they rate that the map missed gets added to the list.
+- **3. Price every product:** Then it goes product by product across stores for today's prices. A price only counts as current if it actually saw it. Anything else is marked as an estimate.
+- **4. Check for gaps:** Last, it holds the research up against the first map and goes back for any brand that got left out, so the report covers the market rather than just the easy results.
+
+How it's built: One self-contained HTML file that runs as a Claude artifact: it does the research, checks the answer and draws the report.
+
+- Research and formatting are separate steps, so neither gets shortchanged
+- The report is written in three parts at once against a JSON schema, then merged and cleaned
+- Charts are drawn as inline SVG, with no chart library
+- Runs on: Any browser
+- Built with: Claude, plain JavaScript and SVG
+- Saves to: Your Claude account
+- Exports: HTML, Word and PDF
+- Code: About 4,900 lines
+
+### Background Studio
+
+AI background removal, all on your Mac. AI cuts out hundreds of pictures in one go and learns how you sort them, without any of them leaving your Mac.
+
+- Why it exists: Scanned keepsakes pile up: uncut, unsorted and saved twice.
+- Area: Making
+- How it uses AI: A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.
+- App: https://jkw2lo.github.io/background_studio/
+- Source: https://github.com/jkw2lo/background_studio
+- On the portfolio: https://jkw2lo.github.io/projects/#background-studio
+- In numbers: 4 AI models to choose from for cut-outs; 0 pictures uploaded: the AI runs offline; ~15 s to compare 400 files across folders
+
+Features:
+
+- **AI cut-outs, in bulk:** AI finds what's in each picture and cuts it out, a whole folder at a time.
+  - Fills a ticket's outline so nothing printed is lost
+  - Checks its own work, and tries another way if it fell short
+  - Then fine-tune any edge by hand, with a live before and after
+- **Sorting that learns:** AI suggests a category for each picture, and learns from every one you tag.
+  - Files the ones it's sure of, for you to check after
+  - Search by describing a picture, like temple or something pink
+  - Then copy into folders, Finder tags or a spreadsheet
+- **Compare and merge:** A diagram shows which folders hold each picture, and which are copies.
+  - Exact copies, re-saved ones and edited versions
+  - Merge into one folder, keeping the best of each
+  - Leftover copies go to the Trash, not deleted
+- **Private by design:** Open-source AI models run on your Mac; your images never leave it.
+  - Originals are only read, never changed
+  - Reruns skip what's already done
+  - Results can go straight to Photobook Studio's Shelf
+
+How it's built: Open-source AI models running entirely on a Mac, behind a local web page: a choice of four for cutting out, and CLIP for sorting and search.
+
+- It checks the AI's work: when the model only finds part of an item, another method steps in
+- CLIP compares each picture with the ones you've tagged, so suggestions improve after a handful
+- Runs on: A Mac, or a demo in any browser
+- AI models: BiRefNet, IS-Net, U²-Net and CLIP
+- Built with: Python, Flask, ONNX and rembg
+- Saves to: Your Mac, never uploaded
+- Offline: Yes, after setup
+- Code: About 12,000 lines
+
+### Pyon Mart
+
+A 3D konbini to practice Japanese. Walk around a 3D Japanese convenience store, pick up anything, and read the Japanese on all of it.
+
+- Why it exists: Textbook Japanese never looks like a real shop shelf.
+- Area: Learning
+- App: https://jkw2lo.github.io/pyon_mart/
+- Source: https://github.com/jkw2lo/pyon_mart
+- On the portfolio: https://jkw2lo.github.io/projects/#pyon-mart
+- In numbers: 153 fictional products to pick up; 297 words to find, each with its reading; 0 image or model files: all drawn in code
+
+Features:
+
+- **Hover to read:** Point at any Japanese text in the shop to see its reading and meaning.
+  - Packaging, signs, price tags, posters, even the road
+  - A word book keeps track of the ones you've found
+  - Hiragana-only mode reprints every label in kana
+- **Day and night:** A time-of-day slider moves the sun and moon across the sky.
+  - At night the sign, windows and vending machines glow
+- **Pick it up:** Click any product to turn it over in your hands.
+  - Store-brand lines share one look, like a real konbini
+- **Check out:** Bring your basket to the register for the usual questions.
+  - 温めますか？ 袋はご利用ですか？
+  - Then a printed receipt
+
+How it's built: A 3D shop with no 3D files: the building, the products and every label are generated in code.
+
+- Labels remember where each word was drawn, which is how hovering can translate them
+- The sounds are synthesized too
+- Runs on: Desktop, with a keyboard
+- Built with: three.js and Vite
+- Assets: None: all made in code
+- Code: About 5,500 lines
+
+### Shop OS
+
+The back of house for coffee shops. Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.
+
+- Why it exists: To help a friend run her one-person coffee shop with as little friction as possible.
+- Area: Planning
+- How it uses AI: Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.
+- App: https://jkw2lo.github.io/shop-os-offline/
+- Source: https://github.com/jkw2lo/coffee-shop-os
+- On the portfolio: https://jkw2lo.github.io/projects/#shop-os
+- In numbers: 5 roles, from owner to barista; 2 languages: English and Simplified Chinese; 9 features to switch on as the shop needs them
+
+Features:
+
+- **Recipes with costing:** Sizes, sub-recipes and allergens, with cost and margin per size.
+  - Syrups and cold brew nest inside drinks
+  - Version history with a note on every save
+  - About 20 starter café recipes to begin with
+- **Stock that orders itself:** It works out what's on hand, then drafts the orders for anything running low.
+  - Counts, deliveries, waste and sales all feed the estimate
+  - Orders follow each vendor's days, cutoffs and minimums
+  - Compares what was used with what should have been
+- **Today, on any screen:** Only what needs doing: late checklists, low stock and orders due.
+  - Readings with −/+ nudges and same as last
+  - Every screen in Simplified Chinese, per person
+- **Menus and boards:** Seasonal menus go live by date, and the TV menu board follows.
+  - Board names for customers, recipe names for staff
+  - Sold out in one tap from the bar
+  - Logo, cups and signs come from one brand kit
+
+Procedures that run the shop:
+
+- **Write it down once:** Every routine becomes a numbered procedure with photos, warnings and its past versions, so how things are done doesn't live in one person's head.
+  - Steps that mention a wait get a timer suggested
+- **Follow it with your hands full:** Step through shows one big step at a time, full screen. Tap anywhere to tick it off, and timers keep running and chime while you carry on.
+  - The screen stays awake until you're done
+- **Tied to the daily checklist:** Each item on a checklist can link to the procedure behind it, so nobody has to guess. A reading that's out of range needs a fix written down before anyone signs off.
+  - Readings are kept as a food safety log for inspectors
+- **Know who's trained on what:** Procedures build into training paths. Trainees mark what they've learned, someone signs off on what they've watched, and a changed procedure asks the team to confirm they've read it.
+  - A skills matrix shows the whole team at a glance
+
+How it's built: A full-stack app with a real database, plus an offline edition that runs the same screens on one tablet with no server at all.
+
+- Who can see and change what is checked on the server for every page and action
+- Recipe costs roll up through sub-recipes to any depth, with protection against loops
+- A test fails if any text on screen is missing its Chinese translation
+- Runs on: iPad, phone and desktop
+- Built with: Next.js, React and TypeScript
+- Saves to: SQLite, or the tablet itself
+- Languages: English and Simplified Chinese
+- Offline: Yes, in the offline edition
+- Code: About 43,000 lines
+
+### Trip Board
+
+Plan trips day by day. A trip planner to replace the spreadsheet: drag days, places and hotels around, and pin what's certain.
+
+- Why it exists: No more trips planned in spreadsheets, easily rearrange days.
+- Area: Planning
+- App: https://jkw2lo.github.io/trip_planner/
+- Source: https://github.com/jkw2lo/trip_planner
+- On the portfolio: https://jkw2lo.github.io/projects/#trip-board
+- In numbers: 48 cities with hand-written idea decks; 825 cards of things a first visit shouldn't miss; 10 full city guides built in
+
+Features:
+
+- **Days, cities, beds:** Mark where you are each day, and the hotels line up night by night.
+  - Every day follows along until the next change
+  - Hotels count nights, and flag a night with no bed
+  - Pencil things in, then pin them once they're certain
+- **Swipe what to see:** A deck per city of the things a first visit would regret missing.
+  - Must do, optional, later or not for me
+  - Each card says how long to allow and how much walking
+  - What you keep is grouped by area into days
+- **Am I seeing enough?:** Coverage maps lay every planned day over the last, city by city.
+  - Spot days that cover the same ground twice
+- **Goes where you go:** Link a file once and your trips follow you through Dropbox or iCloud.
+  - Any city off the list gets a deck from OpenStreetMap
+  - While you're away, Today shows what's on and tonight's bed
+
+How it's built: One HTML file that holds a whole trip, city guides included, so a plan can be sent as a single file.
+
+- Maps can be drawn from coordinates alone, so they work offline and print
+- Drop in a booking as a PDF or screenshot and it reads the details out
+- Trips export as a file anyone can import
+- Runs on: Phone and desktop
+- Built with: One HTML file, no framework
+- Saves to: The browser, or a linked file
+- Offline: Yes, with plain maps
+- Code: About 11,600 lines
+
+### Recipe Book
+
+Recipes without the fluff and searching. Recipes from any site, without the ads and life stories, and with accurate time estimates and unified measurements.
+
+- Why it exists: Recipe sites bury the recipe, then get the time wrong.
+- Area: Home
+- App: https://jkw2lo.github.io/recipe_book/
+- Source: https://github.com/jkw2lo/recipe_book
+- On the portfolio: https://jkw2lo.github.io/projects/#recipe-book
+- In numbers: 34 recipes, from 20+ sites; 2 recipe views to follow: normal and efficient; 3 times estimates: hands-on, waiting, cooking
+
+Features:
+
+- **Honest timing:** Every recipe splits its time into hands-on, waiting and cooking.
+  - A note flags when the source's total leaves time out
+  - Sort the book by real total time
+  - Waiting steps are marked, so you know when you're free
+- **Ingredients at each step:** Efficient view gives one short line per step, with its amounts right beside it.
+  - No scrolling back up to check how much flour
+  - Split into parts (sauce, breading, frying), in the order you make them
+  - Full view keeps the source's complete instructions
+- **Fits your kitchen:** Change the servings or pan size and every amount recalculates.
+  - Amounts shown as kitchen fractions, like 1/2 cup, not 0.5
+  - US or metric, one at a time
+- **Step timers:** Tap a step's time to start a countdown.
+  - Run several at once
+  - They survive a reload and chime when done
+  - Cook mode keeps the screen awake
+
+How it's built: One HTML file that works offline by double-clicking it, recipes and all.
+
+- Tests cover the timers, imports and backups
+- It keeps the screen awake while you cook
+- Runs on: Phone and desktop
+- Built with: One HTML file, no framework
+- Saves to: The browser
+- Offline: Yes
+- Code: About 4,500 lines
+
+### Awl & Gusset
+
+Leather bag CAD patterns. Set a bag's dimensions and get the cut pieces, the stitch-hole plan, the hardware and the build order.
+
+- Why it exists: Hand-sewn patterns are extra tricky - every cut, thickness and stitch has to be pre-planned.
+- Area: Making
+- App: https://jkw2lo.github.io/awl-gusset/
+- Source: https://github.com/jkw2lo/awl-gusset
+- On the portfolio: https://jkw2lo.github.io/projects/#awl-and-gusset
+- In numbers: 6 starter constructions, or draw a shape; 17 add-ons, from card slots to bag feet; 1:1 pattern sheets to print and cut from
+
+Features:
+
+- **A stitch plan to prick:** Every seam fits a whole number of holes, and both sides get the same count.
+  - So a gusset can't creep against its panel
+  - Holes numbered every ten, so you can check as you go
+  - Tiled A4 sheets with alignment crosses and a ruler
+- **See the bag first:** A lit 3D model, six views and the inside laid open, as you change it.
+  - Leather, thread length and holes to prick, all totalled
+  - A hardware list down to the swivel snaps
+- **Every cut worked out:** A cut list that shows the sum behind every size.
+  - Allowances, radii and tapers, spelled out
+  - And the order it all goes together in
+- **Your own design:** Add pockets, tabs, handles and stamps to any of six faces.
+  - Save a design as a file, or print a vector PDF
+
+How it's built: A geometry engine in plain JavaScript, working in millimetres from the first measurement to the printed sheet.
+
+- Every seam is planned once, so two pieces that meet always get the same number of holes
+- The PDF export was written from scratch
+- Runs on: Desktop browsers
+- Built with: Plain JavaScript, no libraries
+- Saves to: The browser, or a file
+- Exports: Vector PDF at full size
+- Code: About 12,000 lines
+
+### Off Script
+
+No more "there's nothing to watch". One big button picks a random title from all of Netflix US, and learns what you don't want, not what's trending.
+
+- Why it exists: Recommendation feeds keep showing you more of the same.
+- Area: Home
+- App: https://jkw2lo.github.io/off-script/
+- Source: https://github.com/jkw2lo/off-script
+- On the portfolio: https://jkw2lo.github.io/projects/#off-script
+- In numbers: 8,000+ titles: the whole Netflix US catalog; 10 reasons to categorize your interest; 0 popularity or trending influencing
+
+Features:
+
+- **Say why not:** Each not-interested reason quietly lowers the odds of similar titles.
+  - From not my genre to too long a commitment
+  - Lowered, never ruled out, and fading by half in six months
+  - One pick in five is a wildcard that ignores it all
+- **Keep track:** Mark a pick as watching, watched, maybe later or not interested.
+  - Lists for later, passed, in progress and watched
+  - Synced to your Google account when you sign in
+- **Pick by mood or place:** Choose categories around the button: Asia, Dark, Laughs, Era and more.
+  - Within a group choices widen; across groups they narrow
+  - Films, series or both, and a minimum score
+- **Always current:** The catalog refreshes itself on the 1st of every month.
+  - All picking happens in your browser
+
+How it's built: A small page and a big catalog. Every pick happens in the browser, with no AI and no popularity data.
+
+- A GitHub Action refreshes the catalog on the first of each month
+- Your dislikes fade by half every six months, and some picks ignore them on purpose
+- Runs on: Desktop browsers
+- Built with: One HTML file and a JSON catalog
+- Saves to: The browser, or your Google account
+- Syncs with: Firebase sign-in and Firestore
+- Catalog: TMDB, refreshed monthly
+
+### UI Field Guide
+
+Every UI element, named. A searchable library of named UI elements with live previews, and a drag-and-drop mockup builder.
+
+- Why it exists: It's hard to ask for a UI element when you don't know its name.
+- Area: Making
+- App: https://jkw2lo.github.io/ui_field_guide/
+- Source: https://github.com/jkw2lo/ui_field_guide
+- On the portfolio: https://jkw2lo.github.io/projects/#ui-field-guide
+- In numbers: 379 elements, each with a live preview; 14 groups, from buttons to AI and chat; 7 preview styles, from glass to brutalist
+
+Features:
+
+- **Every element, named:** Live previews, the other names people use, and a short code for each.
+  - What it is, when to use it, what it gets mixed up with
+  - Restyle every preview at once, with any accent colour
+  - Help me choose suggests elements from a few questions
+- **Know what to ask for:** Each element's page says exactly what to call it in a request.
+  - Also called: thermostat dial, climate dial
+  - Often confused with: rotary knob, gauge
+- **Mock it up:** Drag elements onto desktop, tablet or phone frames, and they snap into place.
+  - Link screens, see the flow map and click through
+  - Copy for Claude: the layout as plain text and JSON
+- **Start from a real page:** A bookmark reads any page's layout into an editable screen.
+  - Then copy just your changes back as a request
+
+How it's built: The library, the previews and the mockup builder are one HTML file.
+
+- A bookmarklet can send any live page into it to be redesigned
+- Mockups carry their own element definitions, so they open complete anywhere
+- Runs on: Desktop browsers
+- Built with: One HTML file, no framework
+- Saves to: The browser
+- Elements: 379
+
+### Year Register
+
+Your year at a glance. A year of plans on one page: each week a row, each month a band, and every clash in plain sight.
+
+- Why it exists: Month-by-month calendars hide the weeks where plans collide.
+- Area: Planning
+- App: https://jkw2lo.github.io/yearly_calendar/
+- Source: https://github.com/jkw2lo/yearly_calendar
+- On the portfolio: https://jkw2lo.github.io/projects/#year-register
+- In numbers: 52 weeks on one page, one row each; 8 categories, from travel to rest; 1 A4 sheet, with the empty months folded
+
+Features:
+
+- **Collisions you can see:** Overlapping plans stack into lanes, so the crowded weeks grow taller.
+  - The gutter flags each clash and the rail counts the weeks
+  - Lead time: a fair's prep, hatched into the weeks before it
+  - Deadlines are marks, not bars, so they never take a lane
+- **A year on one page:** Each month folds to a density strip, so twelve read against each other.
+  - Drag a plan to move it, or its edges to resize
+  - Undo and redo every edit
+- **A backlog for later:** Plans without a date wait in the rail until you drag one onto a day.
+  - Back up to a file, or export a CSV
+- **Print and pin it up:** An A4 portrait sheet that prints exactly what's on screen.
+  - Collapse the empty months and the year fits one page
+
+How it's built: One HTML file that packs overlapping plans into lanes, so a clash shows up as a taller row.
+
+- Lead time joins the packing, so two busy run-ups clash even when the events don't
+- Backups restore exactly, checked by a test
+- Runs on: Desktop browsers
+- Built with: One HTML file, no framework
+- Saves to: The browser
+- Exports: CSV and print
+- Code: About 1,900 lines
+
+### Loose Leaf Notes
+
+A tea journal. Keep a shelf of the teas you own, brew each against a guide written for it, and taste every infusion.
+
+- Why it exists: Every tea and every brew is different, don't leave it to chance.
+- Area: Home
+- App: https://jkw2lo.github.io/loose_leaf_notes/
+- Source: https://github.com/jkw2lo/loose_leaf_notes
+- On the portfolio: https://jkw2lo.github.io/projects/#loose-leaf-notes
+- In numbers: 115 tea types, each with its own guide; 16 tea families, from Japanese green to pu'er; 226 tea brands it already knows
+
+Features:
+
+- **A guide for every tea:** Each guide lists only the methods traditionally used for that tea.
+  - Sencha gets kyusu and cold brew; matcha, usucha and koicha
+  - Teaware, leaf, water, temperature and infusions
+  - Edit any guide to set your own baseline
+- **Brew it, then taste it:** Log a session: set up, steep with a timer, then score each infusion.
+  - Liquor colour, flavours and a note for every infusion
+  - Compare with the packet's own recipe
+- **What your best cups share:** Insights chart what your highest-rated sessions have in common.
+  - Rating by water temperature, leaf, infusions and steep time
+  - The palate of your favourites against the rest
+- **Finished, not forgotten:** A finished tea moves to the library with a final score and a note.
+  - Would you buy it again?
+  - Rearrange any page's layout to suit you
+
+How it's built: Plain HTML, CSS and JavaScript, with the teaware and charts drawn as SVG.
+
+- Pages can be rearranged by dragging, using a layout editor I wrote to drop into any project
+- Rearranged pages export straight into UI Field Guide
+- Runs on: Desktop browsers
+- Built with: Plain HTML, CSS and JavaScript
+- Saves to: The browser
+- Exports: CSV and JSON
+- Code: About 7,200 lines
+
+### Notebook Portfolio
+
+A digital junk journal. Build a journal on facing pages: photos, tape, tickets and stickers, placed exactly where you want them.
+
+- Why it exists: Templates decide your layout. A real notebook doesn't.
+- Area: Making
+- App: https://jkw2lo.github.io/notebook_portfolio/
+- Source: https://github.com/jkw2lo/notebook_portfolio
+- On the portfolio: https://jkw2lo.github.io/projects/#notebook-portfolio
+- In numbers: 113 stickers, from landmarks to wax seals; 10 type kits that restyle every page at once; 1 file to share: it opens and prints on its own
+
+Features:
+
+- **Put anything anywhere:** Nothing snaps into slots. Every piece drags, resizes, rotates, layers and locks.
+  - Tickets, tags, stamps, envelopes, postcards, washi tape
+  - Pull washi tape longer and you get more pattern, not a stretch
+  - A stencil layer you can save and reuse on any page
+- **A real open book:** Pages face each other across a gutter, with a stitched, spiral or taped spine.
+  - Drag a piece across the gutter and it moves to the other page
+  - Covers in cloth, leather, kraft, marbled paper or linen
+  - 8 papers, from graph and dot to aged, set page by page
+- **Photos as material:** Crop by dragging inside the frame, then cut, border, treat and draw on it.
+  - 12 cut-out shapes
+  - Black and white, bleached or night treatments
+- **Read, print or send it:** Turn pages in 3-D, print at true size, or export one file that reads on its own.
+  - + Today stamps out a dated page in your own layout
+  - Kept in your browser, photos included
+
+How it's built: One static page with nothing to fetch. Editing, reading, printing and exporting all use the same renderer, so they always match.
+
+- Photos live in the browser's database, so a notebook can hold plenty
+- A finished notebook exports as one file that opens anywhere
+- Runs on: Desktop browsers
+- Built with: One HTML file, no framework
+- Saves to: The browser, photos included
+- Exports: A standalone page or print
+- Code: About 4,200 lines of JavaScript
+
+### Room to Breathe
+
+A floor-plan puzzle. Fit every piece of furniture into a flat, keep it walkable, and arrange it with good feng shui.
+
+- Why it exists: Fitting a flat is a puzzle: will it all fit, and still feel good?
+- Area: Games
+- App: https://jkw2lo.github.io/room-to-breathe/
+- Source: https://github.com/jkw2lo/room-to-breathe
+- On the portfolio: https://jkw2lo.github.io/projects/#room-to-breathe
+- In numbers: 16 floor plans, from a houseboat to a lighthouse; 70 pieces of furniture in the full library; 75 cm walking path kept clear to every door
+
+Features:
+
+- **Scored like a designer:** Every layout is scored out of 100, against a hand-made designer's layout.
+  - Fit: every piece placed
+  - Flow: room to reach doors, bed sides, sofas and appliances
+  - Harmony: feng shui and design sense, piece by piece
+- **Real floor plans:** Hand-drawn flats on a 25 cm grid, each with its own brief.
+  - Place pieces at any 15° angle
+  - Swap a piece for another style
+  - Notes say what's costing you points
+- **Moving Day:** The movers bring one piece at a time, on a timer.
+  - Too slow, and they dump it by the front door
+- **Sandbox:** Design freely with the whole furniture library.
+  - Packs for music, art, gaming, pets, fitness and reading
+  - Three save slots for every plan
+
+How it's built: Everything is drawn on a canvas in plain JavaScript, down to the furniture.
+
+- Scoring checks for a real 75 cm walking path to every door, bed and sofa
+- Furniture turns in 15° steps, and every plan has three saves
+- Runs on: Desktop browsers
+- Built with: Plain JavaScript and canvas
+- Saves to: The browser
+- Furniture: 70 pieces
+- Code: About 3,400 lines
+
+### Hanzi Quest
+
+Read Chinese characters. A practice notebook for reading Chinese, taught in an order where each character makes the next easier.
+
+- Why it exists: Learning to read Chinese can feel like memorizing pictures.
+- Area: Learning
+- App: https://jkw2lo.github.io/learn_chinese_hanzi_quest/
+- Source: https://github.com/jkw2lo/learn_chinese_hanzi_quest
+- On the portfolio: https://jkw2lo.github.io/projects/#hanzi-quest
+- In numbers: 763 characters in 12 stages, plus a kitchen pack; 4 skills kept apart: read, say, recall, write; 30 radicals taught, each with its characters
+
+Features:
+
+- **Characters in families:** Most characters are two parts: one hints at the meaning, one at the sound.
+  - Learn a radical once and every character carrying it gets easier
+  - Each card names its parts: 大 big + 人 person
+  - A Words you can read deck fills itself as characters pile up
+- **Read a real menu:** One character a day from a restaurant menu, inked in as you learn it.
+  - The menu grows with you: dishes, then descriptions, then specials
+  - Hover any character for its pinyin and meaning
+  - Every glyph on it is one the app teaches
+- **See what's sticking:** A calendar of every day studied, and each skill's progress on its own.
+  - You'll recognize 学 long before you can write it, and it shows
+  - What reviewing kept: still solid a month later
+  - Rest days keep a streak standing
+- **Practice that's fair:** No drill ever shows a character you haven't met yet.
+  - Timed Sprint sheets, marked only when you hand them in
+  - Handwriting allows slips and never sets reading back
+  - A placement quiz credits only what you got right
+
+How it's built: Plain HTML, CSS and JavaScript with no build step. Its engine went on to power Nihongo Quest and Cantonese Quest too.
+
+- Your handwriting is saved as strokes rather than pictures, so a full page is about 30 KB instead of 333
+- All the spoken audio ships in one 2 MB file
+- A smoke test runs before every push
+- Runs on: Desktop and phone browsers
+- Built with: Plain HTML, CSS and JavaScript
+- Saves to: The browser, or your Google account
+- Syncs with: Firebase sign-in and Firestore
+- Code: About 20,000 lines
+
+### Cantonese Quest
+
+Speak & read Cantonese. A practice notebook for speaking and reading Cantonese, in the order that gets you through a day in Hong Kong.
+
+- Why it exists: Most Chinese lessons won't help you order a coffee in Hong Kong.
+- Area: Learning
+- App: https://jkw2lo.github.io/learn_cantonese_quest/
+- Source: https://github.com/jkw2lo/learn_cantonese_quest
+- On the portfolio: https://jkw2lo.github.io/projects/#cantonese-quest
+- In numbers: 146 characters in 10 stages, hello to particles; 6 tones, drawn at their pitch instead of named; 37 characters shown with their simplified form
+
+Features:
+
+- **Six tones, drawn:** Each tone is a line at its pitch, so you can see why 買 and 賣 differ.
+  - Jyutping writes the tone as a digit: maai5 to buy, maai6 to sell
+  - Tap any character to hear its tone
+  - Tone pairs that mean opposite things, taught together
+- **A cha chaan teng menu:** A real Hong Kong diner menu, written in the shorthand it really uses.
+  - 凍 iced, 少甜 less sugar, 走 hold the
+  - Characters you know ink in; the rest stay grey
+  - Ordering phrases to say out loud, with audio
+- **Taught for a day out:** Ten stages in the order a day needs them: hello, eating, places, time.
+  - Traditional characters, as written in Hong Kong
+  - The particles everyday Cantonese runs on: 佢, 哋, 咗, 喺
+- **Built for practice:** Spaced review, timed Sprints, a mistake notebook and handwriting.
+  - Hearing, recognizing, recalling and writing tracked apart
+  - Sync across devices, or keep it in the browser
+
+How it's built: Built on Hanzi Quest's engine, with its own curriculum, tone system and fonts.
+
+- 370 spoken clips load after the page does, so it opens fast
+- Scripts check every romanization and character breakdown
+- A smoke test runs before every push
+- Runs on: Desktop and phone browsers
+- Built with: Plain HTML, CSS and JavaScript
+- Saves to: The browser, or your Google account
+- Syncs with: Firebase sign-in and Firestore
+- Code: About 22,000 lines
+
+### Cha Chaan Teng Rush
+
+Run a Hong Kong diner. Run the kitchen of a Hong Kong cha chaan teng through a 12-minute rush, then build the shop up between days.
+
+- Why it exists: Hong Kong menus make more sense once you've cooked them.
+- Area: Games
+- App: https://jkw2lo.github.io/cha-chaan-teng-rush/
+- Source: https://github.com/jkw2lo/cha-chaan-teng-rush
+- On the portfolio: https://jkw2lo.github.io/projects/#cha-chaan-teng-rush
+- In numbers: 3 restaurants: diner, dim sum and a counter; 10 levels, with a new dish at each one after 1; 12 minutes in a working day
+
+Features:
+
+- **Dim Sum Rush:** A Sunday-morning 酒樓, where finished baskets ride a trolley that holds eight.
+  - Waiters push the trolley to the tables
+  - A full trolley sheds its oldest unwanted basket
+- **Counter Rush:** One counter: drinks, buns, toast and noodles, served against the clock.
+  - Six days, then 搏命 Do or Die, an endless shift
+  - A difficulty slider from relaxed to frantic
+- **Build the shop:** Spend the takings on furniture, a bigger room and faster appliances.
+  - From 奶油多 toast to 乾炒牛河 beef chow fun
+  - Relaxed days at level 10, to build at your own pace
+- **Learn the words:** Learning mode puts Cantonese and Jyutping on every ticket.
+  - Customers say their whole order: 唔該，兩籠蝦餃！
+  - Serve a dish six times and its picture drops off
+
+How it's built: One game engine runs both restaurants, and each one is a theme on top. Every pixel is drawn in code.
+
+- All the sound is made in the browser, with no audio files
+- Orders are called out in Cantonese if the device has a voice for it
+- Runs on: Desktop browsers
+- Built with: Plain JavaScript and canvas
+- Saves to: The browser
+- Assets: None: drawn and synthesized
+- Code: About 8,900 lines
+
+### Magnet Board
+
+Weekly planner. Drag activity magnets onto a seven-day grid and see where your week's time actually goes.
+
+- Why it exists: A to-do list can't tell you where your week actually went.
+- Area: Planning
+- App: https://jkw2lo.github.io/planner/
+- Source: https://github.com/jkw2lo/planner
+- On the portfolio: https://jkw2lo.github.io/projects/#magnet-board
+- In numbers: 13 ready-made magnets in 6 categories; 168 hours of the week, all on one board; 20 edits you can undo
+
+Features:
+
+- **See where the time goes:** A running tally totals the week by category as you place blocks.
+  - A banner flags today's time you haven't accounted for
+  - Touching blocks of the same activity merge
+  - Export a printable copy or a plain-text outline
+- **A week in seconds:** Drag a magnet onto a day, or click it to add to several days at once.
+  - Drag an edge to resize, or a corner to span days
+  - Make your own magnets in any category
+- **Sleep fills itself:** A default sleep window fills every night and flows around early starts.
+  - Collapse it so the waking hours get the room
+  - Set one night by hand, then hand it back
+- **Hard to break:** Lock a block or a whole day so nothing overwrites it.
+  - Dropping onto a locked block offers a free slot nearby
+  - Failed saves retry until they land
+
+How it's built: Plain HTML, CSS and JavaScript on a grid that's accurate to the minute.
+
+- Neighbouring blocks of the same activity merge by themselves
+- Anything locked can't be overwritten by accident
+- Runs on: Desktop browsers
+- Built with: Plain HTML, CSS and JavaScript
+- Saves to: The browser
+- Code: About 2,800 lines
+
+### Magpie
+
+Every open tab, on one mood board. A Chrome extension that files any page in two clicks and tags the products you've already looked at.
+
+- Why it exists: Forty tabs stay open just in case, and every re-sort looks new.
+- Area: Home
+- How it uses AI: Optional: with the user's own Anthropic API key, Claude reads each saved page and fills in the title, price, a short summary and the specs that matter for that kind of thing.
+- Runs as: A Chrome extension, not in the Web Store yet
+- On the portfolio: https://jkw2lo.github.io/projects/#magpie
+- In numbers: 2 clicks to file a page, and close the tab; 7 days each product is remembered, adjustable; 5 stores tested for tags, Zara to Amazon
+
+Features:
+
+- **Two-click saving:** A button in the corner of every page fans out your collections.
+  - Alt+Shift+S opens it; each bubble's number is its key
+  - Hold Shift to close the tab as it saves
+  - Right-click a photo to make it the cover
+- **What you've already seen:** On a store's grid, products you've scrolled past get a tag on their photo.
+  - So after a re-sort you can tell what's new
+  - Seen 3× for each look an hour or more apart
+  - Fade them instead, or switch it off per site
+- **A board to decide on:** Rate, tag, rank and compare your saves side by side.
+  - Shortlist, maybe or pass with one key
+  - Sticky-note tags like too short or good colour
+  - Each save says whether it comes in your size
+- **Details filled in:** With an API key, Claude reads each page for the specs that matter.
+  - Cut and carat for a ring, fabric for a dress
+  - Photos kept even after a listing comes down
+
+How it's built: A Chrome extension in plain JavaScript. Everything stays in your own Chrome profile.
+
+- Full-size photos are kept, but cards load small thumbnails so the board stays quick
+- With your own API key, Claude reads each page for the details that matter
+- Runs on: Chrome on desktop
+- Built with: Plain JavaScript and esbuild
+- Saves to: Your Chrome profile
+- Optional: Claude, with your own key
+- Code: About 4,900 lines
+
+## Resume: Jennifer Lo
+
+Applied AI and analytics leader
+
+Applied AI and analytics leader with 7+ years of experience leading global enterprise AI adoption, analytics modernization, and automation. Experienced in identifying high-value AI opportunities, governing enterprise platforms, and delivering solutions that improve operational efficiency and decision-making. A creative, adaptable and detail-oriented problem solver who enjoys learning, exploring new technologies, and communicating ideas.
+
+### Experience
+
+**AI Manager and Product Owner, Brookfield – Technology Services** (Nov 2024 – Dec 2025, New York, United States)
+
+- Established and executed enterprise-wide adoption and governance of AI tools, managing admin, user onboarding, training, billing, governance, troubleshooting and consultation
+- ChatGPT: led the enterprise rollout to 1,000+ users from Apr to Sep 2025, from rollout planning and options for executives to custom GPTs and connectors, with ongoing enablement and support for responsible AI adoption
+- ToltIQ (formerly DiligentIQ): enabled 600+ investments and private equity users to speed up due diligence from Feb 2025 through onboarding, training, prompt consultation, a prompt library, knowledge sharing and adoption work with team leads
+- Amazon Q Business: enabled 100+ users across HR, audit, finance and tax from Nov 2024, set up team environments and RAG data sources, built Q apps for maternity leave payroll, resume matching and audit report editing, and shaped features with Amazon engineers
+- Scribe: enabled 100+ users on a modernized documentation and sharing tool from Dec 2024
+- Led 100+ technical and educational demos, establishing and presenting best practices and prompt engineering to raise AI literacy and adoption across business groups and levels of staff
+- Participated in and contributed to organization-wide, local and global AI-VCO objectives and initiatives, providing and collating quarterly updates, use case and progress tracking
+- Partnered with Amazon and PwC on AI solutions for corporate functions: agentic invoice redaction for HR accounts payable, a PowerApp pre-meeting report generator using Salesforce and Preqin data, and AI-extracted questionnaire responses for compliance
+- Drove organization-wide AI value creation by collecting and prioritizing use cases, gathering requirements with leads, delivering proofs of concept, and assessing viability and alignment with business strategy
+- Snowflake x AWS hackathon: built a Streamlit app and retrieval agent on Cortex Analyst and AWS Bedrock, letting underwriters query structured and unstructured real estate investment data in natural language
+
+**RPA Developer, Brookfield – Technology Services** (Aug 2024 – Nov 2024, New York, United States)
+
+- Deployed automations with UiPath to reduce manual processes and increase accuracy in document processing and quarterly reporting
+- Updated the existing legal document ingestion automation for two new document formats
+- Automated the quarterly rollover of financial statement trackers
+- Troubleshot and resolved ad-hoc production automation failures
+- Authored runbooks and documentation for knowledge transfer and compliance
+- Refactored and maintained data remediation Python code for Relito
+
+**Data Analytics and Visualization Manager, Brookfield – Internal Audit** (Nov 2022 – Jul 2024, New York and Sydney)
+
+- Migrated legacy audit processes to Alteryx, enabling up-to-date, metric-based, scalable self-service compliance reporting
+- Redesigned Tableau dashboards for APAC T&E and accounts payable, giving C-suite reviews visibility into compliance trends and risks
+- Delivered analytics with Alteryx, Tableau and Power BI to support real estate audits and executive reporting
+
+**Data Analytics and Visualization Manager / Senior Analyst / Analyst, Brookfield – Internal Audit** (Sep 2018 – Nov 2022, Toronto, Canada)
+
+- Led and delivered enterprise audit analytics with Alteryx, Tableau, VBA and ACL: compliance monitoring, anti-bribery and corruption reviews, journal entry reconciliations, and routine and ad-hoc audit insights
+- Drove modernization of analytics functions, enabling adoption of new methodologies, automations and tools across internal audit teams
+
+### Skills
+
+- AI Platforms: ChatGPT Enterprise, Amazon Q Business, ToltIQ, Copilot Studio, PowerApps, Claude, Claude Code, Codex, n8n, Gemini
+- AI Concepts: Prompt Engineering, Retrieval Augmented Generation (RAG), Agentic AI, AI Assisted Development & Prototyping, AI Governance, Adoption & Best Practices
+- Automations: UiPath, Alteryx
+- Data Analytics & Visualization: Alteryx, Snowflake, Tableau, Power BI, Python, SQL, VBA, ACL
+- Certificates: OpenAI Applied AI Foundations, OpenAI Agents & Workflows, Claude 101, Claude Code 101
+
+### Education
+
+- University of Waterloo, Canada: Bachelor of Computing and Financial Management, Computer Science and Finance double major, Sep 2013 – Apr 2018
+- Schola Academy, Italy: Leatherwork and Bag Design, Jul 2024
+- Debloo Studio, Thailand: Bag Design and Luxury Finishes, Jan 2026

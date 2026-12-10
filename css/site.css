@@ -74,6 +74,16 @@ main:focus { outline: none; }
 .frame { overflow: hidden; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .frame img { width: 100%; height: auto; }
 .frame.phone { width: min(260px, 70%); margin: 0 auto; border-radius: 26px; border: 6px solid color-mix(in srgb, var(--ink) 88%, transparent); }
+/* the plain-text version of the page (tools/plain-text.mjs): for readers without JavaScript */
+.js .plain { display: none; }
+.plain { max-width: 760px; padding: 48px 0; }
+.plain h1 { font: 500 clamp(2rem, 1.6rem + 2vw, 3rem)/1.08 var(--serif); letter-spacing: -0.02em; }
+.plain h2 { margin-top: 56px; font: 500 1.8rem/1.15 var(--serif); }
+.plain h3 { font: 500 1.3rem/1.2 var(--serif); }
+.plain article { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.plain p { margin-top: 12px; color: var(--ink-2); }
+.plain ul { margin: 12px 0 0; padding-left: 20px; color: var(--ink-2); }
+.plain li + li { margin-top: 6px; }
 .loading { padding: 120px 0; color: var(--muted); text-align: center; }
 
 /* ---------- home: hero ---------- */

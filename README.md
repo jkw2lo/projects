@@ -32,6 +32,7 @@ A project that doesn't have a Pages site (a Chrome extension, a Mac app, a priva
 - `showcase`: a wall of what it can make: `{ "title", "groups": [{ "title", "text", "cols", "items": [{ "image", "label" }] }] }`. Photobook Studio's templates and stickers, made with the app's own code from its sample trip.
 - `notes`: how it was designed: `{ "title", "items": [{ "title", "text", "details", "image", "alt" }] }`. Nihongo Quest, Shop OS and Value Maxxing have them.
 - `nerdy`: the nerdy details, a few lines beside a spec sheet: `{ "text", "details", "specs": [["Built with", "…"]] }`. Every project has one.
+- `ai`: a sentence or two on how the project uses AI, for the plain-text version of the site. Only on the ones that do.
 
 Their pictures live in `stage/<project>/`, with the `shots.json` that made them where there is one.
 
@@ -83,6 +84,10 @@ Visits are counted in Firestore `showcase_visits` (project github-projects-5d4e4
 The resume counts `rv` (viewed) and `rd` (downloaded), with `-<tag>` for a tagged link.
 
 See the numbers at `#stats` (sign in with the launchpad account): one row per tag with its visits, resume views and downloads. **Make a link to send** at the top of that page turns a company name into the tag and gives a link to the home page and one straight to the resume, ready to copy. Opening `#stats` also marks that browser as yours, so your own visits aren't counted.
+
+## Plain text
+
+`site.js` draws the whole site, so anything that reads the page without running JavaScript (search engines, AI assistants) would see no projects. `tools/plain-text.mjs` writes a plain version for them from the same files: a short one inside `<main>` in `index.html`, which visitors never see unless JavaScript is off, and everything (with the resume) in `llms.txt`. The Plain text workflow runs it when `site.json`, `pages.json`, `resume.json` or `local/` change, and every morning to catch changes to the apps' own overviews. Don't edit either by hand. The email address is left out of both, since it's what spam bots look for.
 
 ## Share image
 
