@@ -130,7 +130,7 @@
           var accent = /^#[0-9a-f]{6}$/i.test(d.accent || "") ? d.accent : "#141414";
           var name = str(d.name, 60) || repo;
           return {
-            repo: repo, d: d, base: base, open: str(entry.open, 24) || "Open the app", name: name, slug: slugify(name), group: entry.group || "", local: local, here: here,
+            repo: repo, d: d, base: base, open: str(entry.open, 24) || "Open the app", tryIt: str(entry.open, 24) || "Try it out", name: name, slug: slugify(name), group: entry.group || "", local: local, here: here,
             // extra buttons on the project page, e.g. a finished file the app made
             // (with an "image", it's shown on a page of its own here rather than opened)
             links: list(entry.links, 3).map(function (l) {
@@ -420,7 +420,7 @@
         return '<div class="reel-panel' + on(i) + '"><div class="reel-top">' +
           "<h3" + ed(p.repo, "tagline") + ">" + esc(str(p.d.tagline, 60)) + "</h3>" +
           '<div class="reel-acts">' +
-            (p.url ? '<a class="btn cta" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener" aria-label="Try it out: ' + esc(p.name) + '">Try it out ' + OUT + "</a>" : "") +
+            (p.url ? '<a class="btn cta" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener" aria-label="' + esc(p.tryIt + ": " + p.name) + '">' + esc(p.tryIt) + " " + OUT + "</a>" : "") +
             '<a class="btn" href="#' + p.slug + '" aria-label="More details: ' + esc(p.name) + '">More details</a></div></div>' +
           "<p" + ed("@site", "blurbs." + p.repo) + ">" + esc(blurb(p)) + "</p></div>";
       }).join("") + "</div></div>";
