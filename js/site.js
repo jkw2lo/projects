@@ -1318,7 +1318,7 @@
     el.className = "nudge";
     el.setAttribute("aria-label", "Before you go");
     el.innerHTML = '<button type="button" class="nudge-x" aria-label="Close">' + svg('<path d="M6 6l12 12M18 6L6 18"/>') + "</button>" +
-      "<p><b>Thanks for stopping by!</b> I’d love to hear what you think, and I’m happy to get in touch via email! My resume’s here too if you’re interested.</p>" +
+      "<p><b>Thanks for stopping by!</b> I’d love to hear what you think, and I’m happy to get in touch via email.</p>" +
       '<div class="p-actions">' + emailChip() +
         (resume ? '<a class="btn solid" href="./#resume">See my resume</a>' : "") + "</div>";
     var close = function () {

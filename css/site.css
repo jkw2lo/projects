@@ -477,7 +477,11 @@ body.editing { padding-bottom: 88px; }
 .nudge.in { opacity: 1; transform: none; }
 .nudge p { margin: 0; padding-right: 24px; color: var(--ink-2); font-size: 0.95rem; }
 .nudge p b { display: block; margin-bottom: 4px; color: var(--ink); font: 500 1.2rem/1.25 var(--serif); }
-.nudge .p-actions { margin-top: 16px; }
+.nudge .p-actions { margin-top: 14px; justify-content: flex-end; gap: 8px; }
+/* the address on its own line, then Copy and See my resume side by side on the right, the same size */
+.nudge .email { display: contents; }
+.nudge .email-at { flex: 1 0 100%; margin-bottom: 4px; color: var(--ink); font-size: 0.95rem; font-weight: 600; }
+.nudge .email button, .nudge .p-actions > .btn { width: 132px; height: 40px; padding: 0 12px; border-radius: 999px; font: 600 0.85rem/1 var(--sans); justify-content: center; }
 .nudge-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
 .nudge-x:hover { background: var(--line-2); color: var(--ink); }
 .nudge-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
