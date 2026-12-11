@@ -211,14 +211,14 @@ Design challenges:
 - **Search results are full of ads:** The top results for any product are often the company's own pages, or "best of" lists that earn a commission. Follow those and the best marketing wins. So independent testers and owners come first, and the report shows where they disagree.
   - Marketing claims that don't predict quality are called out
   - Every brand a shopper would expect has to be covered, or left out for a stated reason
-- **Stores that block bots:** Amazon, Target and Costco often turn automated readers away, so a live price can't always be checked. A confident wrong price is worse than none, so one only counts as current if it was really seen. The rest are marked as estimates.
+- **Stores that block bots:** Amazon, Target and Costco often turn automated readers away, so a live price can't always be checked. A confident wrong price is worse than none, so one only counts as current if it was really seen. The rest are marked as estimates. A future improvement would be to scrape real user reviews for products to get tried-and-tested info.
   - If a store blocks it, it moves on to search results instead
   - Every report lists its caveats and sources
 - **Detailed, but still readable:** The full research can take 20 minutes to read, which nobody wants before buying detergent. So a report opens as a two-minute read with three picks and what to pay, and the rest is one click away, in the order you'd ask the questions.
-  - Jargon gets swapped out: the "knee" of a price curve became the "sweet spot"
+  - Understandable language, specific terminology explained
   - You say how much you know, and it explains more or less
 - **Not every answer is Costco:** Rank by price alone and Costco's giant packs win again and again, which is no help if you aren't a member or have nowhere to put 152 detergent pods. So the price is weighed against quality, the three picks have to be different, and memberships are called out.
-  - For laundry pods, Costco's were half the price, but Tide won best value for better test results and no membership
+  - Best value isn't always the best experience or most accessible
 
 How it researches:
 
