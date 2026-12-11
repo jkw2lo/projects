@@ -98,9 +98,8 @@ main:focus { outline: none; }
 .sec { margin-top: 88px; scroll-margin-top: 96px; }
 .sec.first { margin-top: 30px; }
 .sec.first .sec-head { margin-bottom: 18px; padding-bottom: 11px; }
-.sec.first .sec-head h2 { font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2rem); }
 .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; margin-bottom: 26px; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
-.sec-head h2 { font: 500 clamp(1.8rem, 1.2rem + 1.8vw, 2.8rem)/1 var(--serif); letter-spacing: -0.02em; }
+.sec-head h2 { font: 500 clamp(1.6rem, 1.3rem + 0.8vw, 2rem)/1 var(--serif); letter-spacing: -0.02em; }
 .sec-head .num { color: var(--cta); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
 .sec-head .count { margin-left: auto; color: var(--muted); font-size: 0.92rem; }
 @media (max-width: 599px) { .sec { margin-top: 64px; } .sec.first { margin-top: 36px; } }
