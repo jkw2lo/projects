@@ -81,7 +81,7 @@ A full-service editor for your photos. Make scrapbooks, photobooks, magazine-sty
 Features:
 
 - **A full-service editor:** Scrapbook a trip, curate a magazine-style spread, lay out a photobook or design a poster, all in one place. Start from a template or an automatic draft, then move, crop, layer and style anything on the page.
-  - 16 templates: 7 for books and 9 for posters
+  - 38 templates: 29 for books and 9 for posters
   - Shapes, banners, icons, calendars and maps to decorate with
   - Layers, groups, snapping guides and 50 past versions to go back to
 - **Photo editing built in:** Fix the light, change the mood or cut a photo out without leaving the page. Every edit prints the way it looks on screen.
@@ -119,7 +119,7 @@ How it's built: The same TypeScript app runs two ways: as a Mac app with a local
 - Built with: TypeScript, React and PDFKit
 - Saves to: Your device: IndexedDB or SQLite
 - Offline: Yes, on the Mac
-- Code: About 25,000 lines
+- Code: About 34,000 lines
 
 ### Writers Blocks
 

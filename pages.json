@@ -1226,7 +1226,7 @@
         "title": "A full-service editor",
         "text": "Scrapbook a trip, curate a magazine-style spread, lay out a photobook or design a poster, all in one place. Start from a template or an automatic draft, then move, crop, layer and style anything on the page.",
         "details": [
-          "16 templates: 7 for books and 9 for posters",
+          "38 templates: 29 for books and 9 for posters",
           "Shapes, banners, icons, calendars and maps to decorate with",
           "Layers, groups, snapping guides and 50 past versions to go back to"
         ],
@@ -1264,11 +1264,11 @@
           },
           {
             "src": "stage/photobook-studio/menu-colour.jpg",
-            "alt": "The Colour menu: ten looks from warm to sepia, with sliders for brightness, contrast and saturation"
+            "alt": "The Colour menu: fifteen looks, from warm to blue ink, for one photo or the whole poster"
           },
           {
             "src": "stage/photobook-studio/menu-crop.jpg",
-            "alt": "The Crop menu, and the menu from right-clicking a photo: crop, swap, bring to front, duplicate, lock"
+            "alt": "The Crop menu: fill or fit, zoom, and levelling the horizon"
           }
         ]
       },
@@ -1287,7 +1287,7 @@
           },
           {
             "src": "stage/photobook-studio/whole-book.jpg",
-            "alt": "The whole drafted book at a glance, with book templates to switch to"
+            "alt": "The whole drafted book at a glance, with its template and colour themes beside it"
           }
         ]
       },
@@ -1316,32 +1316,44 @@
       "groups": [
         {
           "title": "Book templates",
-          "text": "One click restyles the whole book: the paper, type, layouts and colour.",
+          "text": "Twenty-nine designs, from coffee-table editions to travel journals. One click restyles the whole book: the paper, type, layouts and colour.",
           "cols": 3,
           "items": [
             {
-              "image": "stage/photobook-studio/book-travel-journal.jpg",
-              "label": "Travel journal"
+              "image": "stage/photobook-studio/book-swiss.jpg",
+              "label": "Swiss"
             },
             {
-              "image": "stage/photobook-studio/book-wedding.jpg",
-              "label": "Wedding album"
+              "image": "stage/photobook-studio/book-tabloid.jpg",
+              "label": "Tabloid"
+            },
+            {
+              "image": "stage/photobook-studio/book-riviera.jpg",
+              "label": "Riviera"
+            },
+            {
+              "image": "stage/photobook-studio/book-cinema.jpg",
+              "label": "Cinema"
+            },
+            {
+              "image": "stage/photobook-studio/book-tokyo.jpg",
+              "label": "Tokyo"
+            },
+            {
+              "image": "stage/photobook-studio/book-print-studio.jpg",
+              "label": "Print studio"
+            },
+            {
+              "image": "stage/photobook-studio/book-travel-journal.jpg",
+              "label": "Travel journal"
             },
             {
               "image": "stage/photobook-studio/book-baby.jpg",
               "label": "First year"
             },
             {
-              "image": "stage/photobook-studio/book-family.jpg",
-              "label": "Family yearbook"
-            },
-            {
-              "image": "stage/photobook-studio/book-year-review.jpg",
-              "label": "Year in review"
-            },
-            {
-              "image": "stage/photobook-studio/book-field-notes.jpg",
-              "label": "Field notes"
+              "image": "stage/photobook-studio/book-evening.jpg",
+              "label": "Black tie"
             }
           ]
         },
@@ -1498,7 +1510,7 @@
         ],
         [
           "Code",
-          "About 25,000 lines"
+          "About 34,000 lines"
         ]
       ]
     },
@@ -1524,7 +1536,7 @@
             "The last 50 saves are kept to go back to"
           ],
           "image": "stage/photobook-studio/challenge-pin.jpg",
-          "alt": "Right-clicking a photo on a poster: Pin in place, Keep crop when arranging and Keep rotation when arranging",
+          "alt": "Right-clicking a photo on a poster: a ring of quick actions, and a menu that starts with Pin in place, Keep crop and Keep rotation when arranging",
           "wide": true
         },
         {
