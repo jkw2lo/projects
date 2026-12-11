@@ -170,7 +170,7 @@
         },
         {
           "title": "Stores that block bots",
-          "text": "Amazon, Target and Costco often turn automated readers away, so a live price can't always be checked. A confident wrong price is worse than none, so one only counts as current if it was really seen. The rest are marked as estimates.",
+          "text": "Amazon, Target and Costco often turn automated readers away, so a live price can't always be checked. A confident wrong price is worse than none, so one only counts as current if it was really seen. The rest are marked as estimates. A future improvement would be to scrape real user reviews for products to get tried-and-tested info.",
           "details": [
             "If a store blocks it, it moves on to search results instead",
             "Every report lists its caveats and sources"
@@ -183,7 +183,7 @@
           "title": "Detailed, but still readable",
           "text": "The full research can take 20 minutes to read, which nobody wants before buying detergent. So a report opens as a two-minute read with three picks and what to pay, and the rest is one click away, in the order you'd ask the questions.",
           "details": [
-            "Jargon gets swapped out: the \"knee\" of a price curve became the \"sweet spot\"",
+            "Understandable language, specific terminology explained",
             "You say how much you know, and it explains more or less"
           ],
           "image": "stage/value-maxxing/detail.jpg",
@@ -194,7 +194,7 @@
           "title": "Not every answer is Costco",
           "text": "Rank by price alone and Costco's giant packs win again and again, which is no help if you aren't a member or have nowhere to put 152 detergent pods. So the price is weighed against quality, the three picks have to be different, and memberships are called out.",
           "details": [
-            "For laundry pods, Costco's were half the price, but Tide won best value for better test results and no membership"
+            "Best value isn't always the best experience or most accessible"
           ],
           "image": "stage/value-maxxing/costco.jpg",
           "alt": "Top 3 picks for laundry pods: Tide as best value, Tide as best of class, and Costco's Kirkland as the budget pick, with its membership noted",
