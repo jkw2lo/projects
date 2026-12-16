@@ -80,18 +80,22 @@ A full-service editor for your photos. Make scrapbooks, photobooks, magazine-sty
 
 Features:
 
-- **A full-service editor:** Scrapbook a trip, curate a magazine-style spread, lay out a photobook or design a poster, all in one place. Start from a template or an automatic draft, then move, crop, layer and style anything on the page.
-  - 38 templates: 29 for books and 9 for posters
-  - Shapes, banners, icons, calendars and maps to decorate with
-  - Layers, groups, snapping guides and 50 past versions to go back to
-- **Photo editing built in:** Fix the light, change the mood or cut a photo out without leaving the page. Every edit prints the way it looks on screen.
-  - One-click enhance, or sliders for light and colour
-  - Cut photos into shapes, words or map outlines, or bring in AI cut-outs from Background Studio
-  - Colour looks for the whole project, from film to vintage
-- **A first draft for you:** Import a folder and it lays out the whole book, a chapter per day, so you start by editing instead of from a blank page.
-  - Picks the best of each burst and skips duplicates
-  - Keeps your favourites and runs panoramas across a spread
-  - Not quite right? Try another variation
+- **A guided start:** A new book opens in a short questionnaire: what it's for, how it should feel, a colour, how much writing, a cover and how long. Every answer is previewed with your own photos, then it lays out the whole book for you.
+  - Six Editions to choose from, with the best two for your book marked
+  - Colours and covers made for each design
+  - Skip it at any point, and change any answer later
+- **The best shot of every set:** A trip leaves a lot of near-identical photos. Similar shots are grouped with the best of each marked, so you can keep the best of every set in one click, or go through them a set at a time.
+  - Click a photo once to keep it, twice to leave it out
+  - From the keyboard: Enter keeps the best, A keeps the whole set
+  - The draft then uses only the photos you kept
+- **A full-service editor:** Scrapbook a trip, lay out a photobook, curate a magazine-style spread or design a poster, all in one place. Start from a template, then move, crop, layer and style anything on the page.
+  - 35 book templates, 9 poster templates, 60 colour themes and 48 covers
+  - A side table under the page for moving things between pages
+  - Layers, groups, rulers, guides and 50 past versions to go back to
+- **Photo editing built in:** Fix the light, level a horizon, change the mood or cut a photo out without leaving the page. Every edit prints the way it looks on screen.
+  - 15 colour looks, for one photo, a spread or the whole book
+  - Turn a photo into art: cut paper, screen print, linocut, painted and more
+  - Draw along the horizon to level a photo, or cut it into a shape or a word
 - **Ready to print or share:** Covers, spine and bleed are sized from the printer and the page count, and every page is checked before you order.
   - Presets for Lulu and Blurb, or your own numbers
   - Warns about low-resolution photos and text near the edge
@@ -119,7 +123,7 @@ How it's built: The same TypeScript app runs two ways: as a Mac app with a local
 - Built with: TypeScript, React and PDFKit
 - Saves to: Your device: IndexedDB or SQLite
 - Offline: Yes, on the Mac
-- Code: About 34,000 lines
+- Code: About 36,000 lines
 
 ### Writers Blocks
 
