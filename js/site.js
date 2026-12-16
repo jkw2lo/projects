@@ -581,7 +581,7 @@
   }
   function extraLinks(p) {
     return p.links.map(function (l) {
-      return l.image ? '<a class="btn" href="#' + outputSlug(p, l) + '">' + esc(l.label) + "</a>"
+      return l.image ? '<a class="btn" href="#' + outputSlug(p, l) + '">' + esc(l.label) + " " + ARROW + "</a>"
         : '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + OUT + "</a>";
     }).join("");
   }
