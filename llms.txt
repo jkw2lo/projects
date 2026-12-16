@@ -457,7 +457,7 @@ How it's built: One HTML file that works offline by double-clicking it, recipes 
 - Built with: One HTML file, no framework
 - Saves to: The browser
 - Offline: Yes
-- Code: About 4,500 lines
+- Code: About 5,300 lines
 
 ### Awl & Gusset
 

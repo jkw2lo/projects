@@ -599,12 +599,7 @@
         "value": "12,952",
         "label": "answers"
       }
-    ],
-    "clip": {
-      "src": "stage/nihongo-quest/clip.mp4",
-      "poster": "stage/nihongo-quest/clip.jpg",
-      "alt": "Nihongo Quest marking handwriting: シ and ツ drawn by hand, one marked wrong and redrawn right"
-    }
+    ]
   },
   "trip_planner": {
     "slides": [
@@ -892,7 +887,11 @@
     "slides": [
       {
         "src": "stage/recipe-book/recipe.jpg",
-        "alt": "Chewy chocolate chip cookies: the real times, then the ingredients"
+        "alt": "Chewy chocolate chip cookies: the real times, then the ingredients, beside the recipe list and its cuisine and type filters"
+      },
+      {
+        "src": "stage/recipe-book/search.jpg",
+        "alt": "Searching chicken: four recipes, title matches first, one found through its chicken stock, with the filter counts following the search"
       },
       {
         "src": "stage/recipe-book/tonkatsu.jpg",
@@ -924,7 +923,7 @@
         ],
         [
           "Code",
-          "About 4,500 lines"
+          "About 5,300 lines"
         ]
       ]
     }
