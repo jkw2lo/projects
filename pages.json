@@ -1205,8 +1205,12 @@
   "photobook_studio": {
     "slides": [
       {
+        "src": "stage/photobook-studio/editor-spread.jpg",
+        "alt": "China v3 in the editor: a spread titled Function & no compromise on form, with green roof tiles and a temple roof"
+      },
+      {
         "src": "stage/photobook-studio/editor-stickers.jpg",
-        "alt": "A pink pinboard poster in the editor, with the sticker packs open beside it"
+        "alt": "A China collage poster in the editor, with the sticker packs open beside it"
       },
       {
         "src": "stage/photobook-studio/menu-looks.jpg",
@@ -1214,80 +1218,107 @@
       },
       {
         "src": "stage/photobook-studio/menu-background.jpg",
-        "alt": "The Background menu: a colour, a photo or one of nineteen patterns behind a poster"
+        "alt": "The Background menu: a colour, a photo or one of nineteen patterns behind the poster"
       },
       {
         "src": "stage/photobook-studio/editor-room.jpg",
-        "alt": "See it in a room: the poster framed on a wall above a sofa, at its real size"
+        "alt": "See it in a room: the China poster framed on a wall above a sofa, at its real size"
       }
     ],
     "features": [
       {
-        "title": "A full-service editor",
-        "text": "Scrapbook a trip, curate a magazine-style spread, lay out a photobook or design a poster, all in one place. Start from a template or an automatic draft, then move, crop, layer and style anything on the page.",
+        "title": "A guided start",
+        "text": "A new book opens in a short questionnaire: what it's for, how it should feel, a colour, how much writing, a cover and how long. Every answer is previewed with your own photos, then it lays out the whole book for you.",
         "details": [
-          "38 templates: 29 for books and 9 for posters",
-          "Shapes, banners, icons, calendars and maps to decorate with",
-          "Layers, groups, snapping guides and 50 past versions to go back to"
+          "Six Editions to choose from, with the best two for your book marked",
+          "Colours and covers made for each design",
+          "Skip it at any point, and change any answer later"
         ],
         "media": [
           {
-            "src": "stage/photobook-studio/editor-poster.jpg",
-            "alt": "A Japanese tea poster in the editor: label cutouts over a photo of a mountain and cherry blossom, with the collage tools beside it"
+            "src": "stage/photobook-studio/setup-design.jpg",
+            "alt": "Choosing how the book should feel: the Editions previewed with the China photos, the whole book beside them"
+          },
+          {
+            "src": "stage/photobook-studio/setup-cover.jpg",
+            "alt": "Choosing a cover made for the design, with the title China on it"
+          },
+          {
+            "src": "stage/photobook-studio/setup-review.jpg",
+            "alt": "The review screen: every answer with a Change link, and the book beside it"
+          }
+        ]
+      },
+      {
+        "title": "The best shot of every set",
+        "text": "A trip leaves a lot of near-identical photos. Similar shots are grouped with the best of each marked, so you can keep the best of every set in one click, or go through them a set at a time.",
+        "details": [
+          "Click a photo once to keep it, twice to leave it out",
+          "From the keyboard: Enter keeps the best, A keeps the whole set",
+          "The draft then uses only the photos you kept"
+        ],
+        "media": [
+          {
+            "src": "stage/photobook-studio/choose-sets.jpg",
+            "alt": "Two near-identical shots of a gate in Tianjin, with the better one marked Best"
+          },
+          {
+            "src": "stage/photobook-studio/choose-grid.jpg",
+            "alt": "Every photo in a grid: some kept with a green check, two left out"
+          }
+        ]
+      },
+      {
+        "title": "A full-service editor",
+        "text": "Scrapbook a trip, lay out a photobook, curate a magazine-style spread or design a poster, all in one place. Start from a template, then move, crop, layer and style anything on the page.",
+        "details": [
+          "35 book templates, 9 poster templates, 60 colour themes and 48 covers",
+          "A side table under the page for moving things between pages",
+          "Layers, groups, rulers, guides and 50 past versions to go back to"
+        ],
+        "media": [
+          {
+            "src": "stage/photobook-studio/side-table.jpg",
+            "alt": "The side table under the page, holding photos and words set aside while rearranging China v3"
           },
           {
             "src": "stage/photobook-studio/menu-templates.jpg",
-            "alt": "The Templates menu, with finished poster designs to start from"
+            "alt": "The Templates menu: China v3 in the Editorial Travel design, with its colour themes below"
           },
           {
-            "src": "stage/photobook-studio/editor-shapes.jpg",
-            "alt": "A travel scrapbook spread in the editor, with shapes, banners, lines and icons to add"
+            "src": "stage/photobook-studio/cover.jpg",
+            "alt": "The cover laid flat: a Great Wall window on the back and the front, with the title on the spine"
           },
           {
-            "src": "stage/photobook-studio/menu-fonts.jpg",
-            "alt": "The Text menu: twelve quick styles for the poster's title"
+            "src": "stage/photobook-studio/whole-book.jpg",
+            "alt": "The whole book at a glance, spread by spread"
           }
         ]
       },
       {
         "title": "Photo editing built in",
-        "text": "Fix the light, change the mood or cut a photo out without leaving the page. Every edit prints the way it looks on screen.",
+        "text": "Fix the light, level a horizon, change the mood or cut a photo out without leaving the page. Every edit prints the way it looks on screen.",
         "details": [
-          "One-click enhance, or sliders for light and colour",
-          "Cut photos into shapes, words or map outlines, or bring in AI cut-outs from Background Studio",
-          "Colour looks for the whole project, from film to vintage"
+          "15 colour looks, for one photo, a spread or the whole book",
+          "Turn a photo into art: cut paper, screen print, linocut, painted and more",
+          "Draw along the horizon to level a photo, or cut it into a shape or a word"
         ],
         "media": [
           {
-            "src": "stage/photobook-studio/menu-cutout.jpg",
-            "alt": "The Cut-out menu: a photo cut into an arch, with other shapes, words and maps to cut it into"
+            "src": "stage/photobook-studio/menu-colour.jpg",
+            "alt": "The Colour menu: fifteen looks for the selected photo, a spread or the whole book"
           },
           {
-            "src": "stage/photobook-studio/menu-colour.jpg",
-            "alt": "The Colour menu: fifteen looks, from warm to blue ink, for one photo or the whole poster"
+            "src": "stage/photobook-studio/menu-art.jpg",
+            "alt": "Turn it into art: the temple roof redrawn as cut paper"
           },
           {
             "src": "stage/photobook-studio/menu-crop.jpg",
             "alt": "The Crop menu: fill or fit, zoom, and levelling the horizon"
-          }
-        ]
-      },
-      {
-        "title": "A first draft for you",
-        "text": "Import a folder and it lays out the whole book, a chapter per day, so you start by editing instead of from a blank page.",
-        "details": [
-          "Picks the best of each burst and skips duplicates",
-          "Keeps your favourites and runs panoramas across a spread",
-          "Not quite right? Try another variation"
-        ],
-        "media": [
-          {
-            "src": "stage/photobook-studio/menu-draft.jpg",
-            "alt": "The Draft menu: the number of pages, Regenerate, Another variation and five styles"
           },
           {
-            "src": "stage/photobook-studio/whole-book.jpg",
-            "alt": "The whole drafted book at a glance, with its template and colour themes beside it"
+            "src": "stage/photobook-studio/menu-cutout.jpg",
+            "alt": "The Cut-out menu: the green roof tiles cut into an arch, with other shapes, words and maps to cut into"
           }
         ]
       },
@@ -1302,11 +1333,11 @@
         "media": [
           {
             "src": "stage/photobook-studio/menu-export.jpg",
-            "alt": "The export window: three quality levels, the exact page and cover sizes, and a web flipbook"
+            "alt": "The export window: three quality levels, the exact page and cover sizes, a preflight summary and a web flipbook"
           },
           {
             "src": "stage/photobook-studio/flip.jpg",
-            "alt": "Flipping through the finished book on screen, page by page"
+            "alt": "Flipping through China v3 on screen, page by page"
           }
         ]
       }
@@ -1315,8 +1346,39 @@
       "title": "Styles, templates and stickers",
       "groups": [
         {
+          "title": "Editions",
+          "text": "Six complete book designs, each with its own type, colours, layouts and cover. All shown with the same China photos.",
+          "cols": 3,
+          "items": [
+            {
+              "image": "stage/photobook-studio/edition-travel.jpg",
+              "label": "Editorial Travel"
+            },
+            {
+              "image": "stage/photobook-studio/edition-quiet.jpg",
+              "label": "Japanese Quiet"
+            },
+            {
+              "image": "stage/photobook-studio/edition-monograph.jpg",
+              "label": "Fine Art Monograph"
+            },
+            {
+              "image": "stage/photobook-studio/edition-grandtour.jpg",
+              "label": "Grand Tour"
+            },
+            {
+              "image": "stage/photobook-studio/edition-atelier.jpg",
+              "label": "Atelier"
+            },
+            {
+              "image": "stage/photobook-studio/edition-heritage.jpg",
+              "label": "Heritage Edition"
+            }
+          ]
+        },
+        {
           "title": "Book templates",
-          "text": "Twenty-nine designs, from coffee-table editions to travel journals. One click restyles the whole book: the paper, type, layouts and colour.",
+          "text": "Twenty-nine more, from coffee-table designs to travel journals. One click restyles the whole book: the paper, type, layouts and colour.",
           "cols": 3,
           "items": [
             {
@@ -1344,12 +1406,12 @@
               "label": "Print studio"
             },
             {
-              "image": "stage/photobook-studio/book-travel-journal.jpg",
-              "label": "Travel journal"
+              "image": "stage/photobook-studio/book-colour-field.jpg",
+              "label": "Colour field"
             },
             {
-              "image": "stage/photobook-studio/book-baby.jpg",
-              "label": "First year"
+              "image": "stage/photobook-studio/book-travel-journal.jpg",
+              "label": "Travel journal"
             },
             {
               "image": "stage/photobook-studio/book-evening.jpg",
@@ -1367,24 +1429,20 @@
               "label": "Greetings from"
             },
             {
-              "image": "stage/photobook-studio/poster-circles.jpg",
-              "label": "Night circles"
-            },
-            {
-              "image": "stage/photobook-studio/poster-party.jpg",
-              "label": "Pinboard party"
+              "image": "stage/photobook-studio/poster-gallery.jpg",
+              "label": "Gallery"
             },
             {
               "image": "stage/photobook-studio/poster-magazine.jpg",
               "label": "Magazine cover"
             },
             {
-              "image": "stage/photobook-studio/poster-film.jpg",
-              "label": "Film strip"
+              "image": "stage/photobook-studio/poster-party.jpg",
+              "label": "Pinboard party"
             },
             {
-              "image": "stage/photobook-studio/poster-gallery.jpg",
-              "label": "Gallery"
+              "image": "stage/photobook-studio/poster-circles.jpg",
+              "label": "Night circles"
             },
             {
               "image": "stage/photobook-studio/poster-year.jpg",
@@ -1393,6 +1451,14 @@
             {
               "image": "stage/photobook-studio/poster-minimal.jpg",
               "label": "Minimal hero"
+            },
+            {
+              "image": "stage/photobook-studio/poster-months.jpg",
+              "label": "12 months"
+            },
+            {
+              "image": "stage/photobook-studio/poster-film.jpg",
+              "label": "Film strip"
             }
           ]
         },
@@ -1510,7 +1576,7 @@
         ],
         [
           "Code",
-          "About 34,000 lines"
+          "About 36,000 lines"
         ]
       ]
     },
@@ -1525,7 +1591,7 @@
             "The same sticker in two colours isn't mistaken for a copy"
           ],
           "image": "stage/photobook-studio/challenge-library.jpg",
-          "alt": "The photo library, with badges marking which photos are in the book and how many look alike",
+          "alt": "The photo library beside China v3, with badges marking which photos are in the book",
           "wide": true
         },
         {
@@ -1536,7 +1602,7 @@
             "The last 50 saves are kept to go back to"
           ],
           "image": "stage/photobook-studio/challenge-pin.jpg",
-          "alt": "Right-clicking a photo on a poster: a ring of quick actions, and a menu that starts with Pin in place, Keep crop and Keep rotation when arranging",
+          "alt": "Right-clicking a photo on the China poster: a ring of quick actions, and a menu that starts with Pin in place, Keep crop and Keep rotation when arranging",
           "wide": true
         },
         {
