@@ -1206,19 +1206,19 @@
     "slides": [
       {
         "src": "stage/photobook-studio/editor-spread.jpg",
-        "alt": "China v3 in the editor: a spread titled Function & no compromise on form, with green roof tiles and a temple roof"
+        "alt": "China 2026 in the editor: a spread titled Function & no compromise on form, with green roof tiles and a temple roof"
       },
       {
-        "src": "stage/photobook-studio/editor-stickers.jpg",
-        "alt": "A China collage poster in the editor, with the sticker packs open beside it"
+        "src": "stage/photobook-studio/hero-setup.jpg",
+        "alt": "The guided setup's Design step: the Editions previewed with the China photos, and the whole book beside them"
       },
       {
-        "src": "stage/photobook-studio/menu-looks.jpg",
-        "alt": "The lettering looks menu: the poster's title restyled as 70s groovy, with more looks to click"
+        "src": "stage/photobook-studio/hero-art.jpg",
+        "alt": "Turn it into art: a willow-lined canal in Beijing redrawn as a painting, with the other effects beside it"
       },
       {
-        "src": "stage/photobook-studio/menu-background.jpg",
-        "alt": "The Background menu: a colour, a photo or one of nineteen patterns behind the poster"
+        "src": "stage/photobook-studio/hero-cover.jpg",
+        "alt": "The cover laid flat: a Great Wall window on the back and the front, the title on the spine, and cover designs beside it"
       },
       {
         "src": "stage/photobook-studio/editor-room.jpg",
@@ -1236,8 +1236,8 @@
         ],
         "media": [
           {
-            "src": "stage/photobook-studio/setup-design.jpg",
-            "alt": "Choosing how the book should feel: the Editions previewed with the China photos, the whole book beside them"
+            "src": "stage/photobook-studio/setup-colour.jpg",
+            "alt": "Choosing a colour made for the design, each option previewed on the China book"
           },
           {
             "src": "stage/photobook-studio/setup-cover.jpg",
@@ -1279,15 +1279,11 @@
         "media": [
           {
             "src": "stage/photobook-studio/side-table.jpg",
-            "alt": "The side table under the page, holding photos and words set aside while rearranging China v3"
+            "alt": "The side table under the page, holding photos and words set aside while rearranging China 2026"
           },
           {
             "src": "stage/photobook-studio/menu-templates.jpg",
-            "alt": "The Templates menu: China v3 in the Editorial Travel design, with its colour themes below"
-          },
-          {
-            "src": "stage/photobook-studio/cover.jpg",
-            "alt": "The cover laid flat: a Great Wall window on the back and the front, with the title on the spine"
+            "alt": "The Templates menu: China 2026 in the Editorial Travel design, with its colour themes below"
           },
           {
             "src": "stage/photobook-studio/whole-book.jpg",
@@ -1337,7 +1333,7 @@
           },
           {
             "src": "stage/photobook-studio/flip.jpg",
-            "alt": "Flipping through China v3 on screen, page by page"
+            "alt": "Flipping through China 2026 on screen, page by page"
           }
         ]
       }
@@ -1591,7 +1587,7 @@
             "The same sticker in two colours isn't mistaken for a copy"
           ],
           "image": "stage/photobook-studio/challenge-library.jpg",
-          "alt": "The photo library beside China v3, with badges marking which photos are in the book",
+          "alt": "The photo library beside China 2026, with badges marking which photos are in the book",
           "wide": true
         },
         {
