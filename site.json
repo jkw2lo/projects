@@ -10,7 +10,7 @@
 
   "featured": ["learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "value-maxxing"],
 
-  "showFirst": ["groundwork_habits_tasks", "background_studio", "pyon_mart", "coffee-shop-os", "trip_planner", "recipe_book", "awl-gusset", "off-script", "ui_field_guide", "yearly_calendar", "loose_leaf_notes", "learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "value-maxxing"],
+  "showFirst": ["groundwork_habits_tasks", "background_studio", "coffee-shop-os", "trip_planner", "recipe_book", "awl-gusset", "pyon_mart", "off-script", "ui_field_guide", "yearly_calendar", "loose_leaf_notes", "learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "value-maxxing"],
 
   "timeline": false,
 
