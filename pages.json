@@ -207,7 +207,12 @@
         "value": "20+",
         "label": "real reports"
       }
-    ]
+    ],
+    "clip": {
+      "src": "stage/value-maxxing/clip.mp4",
+      "poster": "stage/value-maxxing/clip.jpg",
+      "alt": "Value Maxxing: scrolling an office chair report from the verdict and top picks into the full report"
+    }
   },
   "writers-blocks": {
     "ai": "Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.",
@@ -423,7 +428,12 @@
         "value": "2,600",
         "label": "words written"
       }
-    ]
+    ],
+    "clip": {
+      "src": "stage/writers-blocks/clip.mp4",
+      "poster": "stage/writers-blocks/clip.jpg",
+      "alt": "Writers Blocks: the book as a map, then index cards, then a section being written"
+    }
   },
   "learn_japanese_nihongo_quest": {
     "phones": {
@@ -589,7 +599,12 @@
         "value": "12,952",
         "label": "answers"
       }
-    ]
+    ],
+    "clip": {
+      "src": "stage/nihongo-quest/clip.mp4",
+      "poster": "stage/nihongo-quest/clip.jpg",
+      "alt": "Nihongo Quest marking handwriting: シ and ツ drawn by hand, one marked wrong and redrawn right"
+    }
   },
   "trip_planner": {
     "slides": [
@@ -1655,14 +1670,15 @@
         "label": "of use"
       },
       {
-        "value": "11",
-        "label": "books and posters"
-      },
-      {
         "value": "6,400+",
         "label": "edits saved"
       }
-    ]
+    ],
+    "clip": {
+      "src": "stage/photobook-studio/clip.mp4",
+      "poster": "stage/photobook-studio/clip.jpg",
+      "alt": "China 2026 in Photobook Studio: stepping through spreads, then turning pages in the flipbook preview"
+    }
   },
   "background_studio": {
     "ai": "A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.",
