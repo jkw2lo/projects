@@ -201,7 +201,13 @@
           "wide": true
         }
       ]
-    }
+    },
+    "use": [
+      {
+        "value": "20+",
+        "label": "real reports"
+      }
+    ]
   },
   "writers-blocks": {
     "ai": "Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.",
@@ -411,7 +417,13 @@
           "wide": true
         }
       ]
-    }
+    },
+    "use": [
+      {
+        "value": "2,600",
+        "label": "words written"
+      }
+    ]
   },
   "learn_japanese_nihongo_quest": {
     "phones": {
@@ -563,7 +575,21 @@
           "About 23,000 lines"
         ]
       ]
-    }
+    },
+    "use": [
+      {
+        "value": "25 h 52 min",
+        "label": "studied"
+      },
+      {
+        "value": "43",
+        "label": "days of study"
+      },
+      {
+        "value": "12,952",
+        "label": "answers"
+      }
+    ]
   },
   "trip_planner": {
     "slides": [
@@ -1622,7 +1648,21 @@
           "wide": true
         }
       ]
-    }
+    },
+    "use": [
+      {
+        "value": "20+ hours",
+        "label": "of use"
+      },
+      {
+        "value": "11",
+        "label": "books and posters"
+      },
+      {
+        "value": "6,400+",
+        "label": "edits saved"
+      }
+    ]
   },
   "background_studio": {
     "ai": "A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.",
