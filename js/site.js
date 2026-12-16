@@ -426,7 +426,11 @@
         return '<button type="button" data-reel="' + i + '" aria-pressed="' + (i === homeReel.at) + '">' + esc(p.name) + "<i></i></button>";
       }).join("") + "</div>" +
       '<div class="reel-stage">' + ps.map(function (p, i) {
-        return slide(p, clip(p) || phones(p) || list(p.d.screens, 1)[0], i === homeReel.at, ' data-slug="' + p.slug + '" title="' + esc(p.name) + ': more details"');
+        var attrs = ' data-slug="' + p.slug + '" title="' + esc(p.name) + ': more details"', c = clip(p), pics = c ? [] : topPictures(p);
+        // no clip: the same pictures its page cycles through, one after another
+        if (pics.length > 1) return '<div class="reel-slide cycle' + (i === homeReel.at ? " on" : "") + '"' + attrs + ">" +
+          pics.map(function (pic, j) { return slide(p, pic, i === homeReel.at && !j).replace("reel-slide", "reel-slide part"); }).join("") + "</div>";
+        return slide(p, c || phones(p) || list(p.d.screens, 1)[0], i === homeReel.at, attrs);
       }).join("") + "</div>" +
       // all in one place, one shown: the space is always the longest one's, so nothing below moves
       '<div class="reel-text">' + ps.map(function (p, i) {
@@ -441,10 +445,30 @@
   function reelShow(box, i) {
     box.reel.at = i;
     box.querySelectorAll("[data-reel]").forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
-    [".reel-slide", ".reel-panel"].forEach(function (sel) {
+    [".reel-stage > .reel-slide", ".reel-panel"].forEach(function (sel) {
       box.querySelectorAll(sel).forEach(function (el, k) { el.classList.toggle("on", k === i); });
     });
     reelVideos(box, true);
+    reelCycle(box);
+  }
+  // a featured slide made of several pictures shows them one after another
+  var CYCLE_MS = 3000;
+  function reelCycle(box) {
+    clearInterval(box.cycle);
+    var s = box.querySelectorAll(".reel-stage > .reel-slide")[box.reel.at];
+    var parts = s ? s.querySelectorAll(":scope > .part") : [];
+    var show = function (k) { parts.forEach(function (el, j) { el.classList.toggle("on", j === k); }); };
+    show(0);
+    if (parts.length < 2 || calm()) return;
+    var k = 0;
+    box.cycle = setInterval(function () {
+      if (!box.isConnected) { clearInterval(box.cycle); return; }
+      if (box.unseen) return;
+      k = (k + 1) % parts.length;
+      var im = parts[k].querySelectorAll("img[loading]");
+      im.forEach(function (x) { x.removeAttribute("loading"); });
+      show(k);
+    }, CYCLE_MS);
   }
   // only the clip on show plays; it starts from the top each time it comes round
   function reelVideos(box, fresh) {
@@ -467,9 +491,10 @@
     var n = box.querySelectorAll("[data-reel]").length;
     if (!box.isConnected || box.unseen || box.reel.held || editing || n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // a slide with a clip stays up for the whole clip
-    var v = box.querySelectorAll(".reel-slide")[box.reel.at];
-    v = v && v.querySelector("video");
-    var ms = v ? Math.max(REEL_MS, Math.round((isFinite(v.duration) && v.duration ? v.duration : 13) * 1000)) : REEL_MS;
+    var cur = box.querySelectorAll(".reel-stage > .reel-slide")[box.reel.at];
+    var v = cur && cur.querySelector("video"), parts = cur ? cur.querySelectorAll(":scope > .part").length : 0;
+    var ms = v ? Math.max(REEL_MS, Math.round((isFinite(v.duration) && v.duration ? v.duration : 13) * 1000))
+      : parts > 1 ? Math.max(REEL_MS, parts * CYCLE_MS) : REEL_MS;
     box.style.setProperty("--ms", ms + "ms");
     void box.offsetWidth; // so the bar starts from empty again
     box.classList.add("auto");
@@ -497,6 +522,7 @@
         if (b) reelShow(box, +b.dataset.reel);
         reelRun(box);
       });
+      reelCycle(box);
       if (reelWatch) reelWatch.observe(box); else { reelVideos(box, false); reelRun(box); }
     });
   }
