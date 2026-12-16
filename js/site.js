@@ -585,6 +585,14 @@
         : '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + OUT + "</a>";
     }).join("");
   }
+  // how much it's really been used, from pages.json's "use": [{ value, label }]
+  function useLine(p) {
+    var items = list(page(p).use, 4).map(function (u) { return { value: str(u && u.value, 24), label: str(u && u.label, 40) }; })
+      .filter(function (u) { return u.value; });
+    return items.length ? '<dl class="p-use"><dt>In real use</dt>' + items.map(function (u) {
+      return "<dd><b>" + esc(u.value) + "</b> " + esc(u.label) + "</dd>";
+    }).join("") + "</dl>" : "";
+  }
   // something a project made, shown on a page of its own: #<project>/<label>
   function outputSlug(p, l) { return p.slug + "/" + slugify(l.label); }
   function outputAt(h) {
@@ -633,6 +641,7 @@
         "<h1>" + esc(p.name) + "</h1>" +
         (str(d.tagline) ? '<p class="tagline"' + ed(p.repo, "tagline") + ">" + esc(str(d.tagline, 60)) + "</p>" : "") +
         (str(d.pitch) ? '<p class="pitch"' + ed(p.repo, "pitch") + ">" + esc(str(d.pitch, 200)) + "</p>" : "") +
+        useLine(p) +
         (p.url ? '<div class="p-actions"><a class="btn accent" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener">' + esc(p.open) + " " + OUT + "</a>" +
           '<a class="btn" href="https://github.com/jkw2lo/' + esc(p.repo) + '">Source</a>' + extraLinks(p) + "</div>"
           : '<p class="p-local">' + esc(p.local) + "</p>" + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
