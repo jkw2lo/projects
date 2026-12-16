@@ -379,14 +379,25 @@
   // pages.json's pictures: a set of phone screens to show side by side, or a screenshot
   function picture(x) {
     var at = function (u) { return safeUrl(str(u, 300), location.href); };
+    if (x && x.video && at(x.video)) return { video: at(x.video), poster: at(x.poster), alt: str(x.alt, 300) };
     var images = list(x && x.images, 4).map(at).filter(Boolean);
     if (images.length) return { alt: str(x.alt, 300), images: images };
     return x && at(x.src) ? { src: at(x.src), alt: str(x.alt, 300), frame: x.frame } : null;
   }
   function phones(p) { return picture(page(p).phones); }
+  // a short looping clip of the app, from pages.json's "clip": { src, poster, alt }
+  function clip(p) { var c = page(p).clip; return c && c.src ? picture({ video: c.src, poster: c.poster, alt: c.alt }) : null; }
+  var calm = function () { return matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  // a clip plays muted and loops; with reduced motion only its still frame shows
+  function clipHtml(pic, on) {
+    if (calm() || !pic.video) return pic.poster ? '<img src="' + esc(pic.poster) + '" alt="' + esc(pic.alt) + '"' + (on ? "" : ' loading="lazy"') + ">" : "";
+    return '<video muted loop playsinline preload="' + (on ? "auto" : "none") + '"' + (pic.poster ? ' poster="' + esc(pic.poster) + '"' : "") +
+      ' aria-label="' + esc(pic.alt) + '" src="' + esc(pic.video) + '"></video>';
+  }
   // one picture on a stage: a set of phone screens side by side, or a screenshot
   function slide(p, pic, on, attrs) {
     var cls = '<div class="reel-slide' + (on ? " on" : "");
+    if (pic && pic.video) return cls + ' clip"' + (attrs || "") + ">" + clipHtml(pic, on) + "</div>";
     if (pic && pic.images) return cls + ' phones" role="img" aria-label="' + esc(pic.alt) + '"' + (attrs || "") + ">" +
       pic.images.map(function (u) { return '<img src="' + esc(u) + '" alt=""' + (on ? "" : ' loading="lazy"') + ">"; }).join("") + "</div>";
     return cls + (pic && pic.frame === "phone" ? " phone" : "") + '"' + (attrs || "") + ">" + img(p, pic, on ? "eager" : "") + "</div>";
@@ -394,6 +405,7 @@
   // pictures on a project page: a slide show when there's more than one
   function gallery(p, pics, first) {
     if (!pics.length) return "";
+    if (pics.length === 1 && pics[0].video) return '<div class="frame clip">' + clipHtml(pics[0], true) + "</div>";
     if (pics.length === 1 && !pics[0].images) return '<div class="frame' + (pics[0].frame === "phone" ? " phone" : "") + '">' + img(p, pics[0], first ? "eager" : "") + "</div>";
     return '<div class="reel gallery"><div class="reel-stage">' + pics.map(function (pic, i) { return slide(p, pic, !i); }).join("") + "</div>" +
       (pics.length > 1 ? '<div class="reel-dots" role="group" aria-label="Pictures of ' + esc(p.name) + '">' + pics.map(function (pic, i) {
@@ -403,7 +415,8 @@
   // the ones at the top: the phone screens, or the overview's own, then any extra from pages.json
   function topPictures(p) {
     var set = phones(p);
-    return (set ? [set] : list(p.d.screens, 3)).concat(list(page(p).slides, 6).map(picture).filter(Boolean));
+    var c = clip(p);
+    return (c ? [c] : []).concat(set ? [set] : list(p.d.screens, 3)).concat(list(page(p).slides, 6).map(picture).filter(Boolean));
   }
   function reel(ps) {
     if (homeReel.at >= ps.length) homeReel.at = 0;
@@ -413,7 +426,7 @@
         return '<button type="button" data-reel="' + i + '" aria-pressed="' + (i === homeReel.at) + '">' + esc(p.name) + "<i></i></button>";
       }).join("") + "</div>" +
       '<div class="reel-stage">' + ps.map(function (p, i) {
-        return slide(p, phones(p) || list(p.d.screens, 1)[0], i === homeReel.at, ' data-slug="' + p.slug + '"');
+        return slide(p, clip(p) || phones(p) || list(p.d.screens, 1)[0], i === homeReel.at, ' data-slug="' + p.slug + '" title="' + esc(p.name) + ': more details"');
       }).join("") + "</div>" +
       // all in one place, one shown: the space is always the longest one's, so nothing below moves
       '<div class="reel-text">' + ps.map(function (p, i) {
@@ -431,6 +444,18 @@
     [".reel-slide", ".reel-panel"].forEach(function (sel) {
       box.querySelectorAll(sel).forEach(function (el, k) { el.classList.toggle("on", k === i); });
     });
+    reelVideos(box, true);
+  }
+  // only the clip on show plays; it starts from the top each time it comes round
+  function reelVideos(box, fresh) {
+    box.querySelectorAll(".reel-slide video").forEach(function (v) {
+      var on = v.parentNode.classList.contains("on") && !box.unseen;
+      if (!on) { v.pause(); return; }
+      if (fresh) { try { v.currentTime = 0; } catch (e) {} }
+      if (v.preload === "none") v.preload = "auto";
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
   }
   function reelStop(box) {
     clearTimeout(box.timer);
@@ -441,14 +466,19 @@
     reelStop(box);
     var n = box.querySelectorAll("[data-reel]").length;
     if (!box.isConnected || box.unseen || box.reel.held || editing || n < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // a slide with a clip stays up for the whole clip
+    var v = box.querySelectorAll(".reel-slide")[box.reel.at];
+    v = v && v.querySelector("video");
+    var ms = v ? Math.max(REEL_MS, Math.round((isFinite(v.duration) && v.duration ? v.duration : 13) * 1000)) : REEL_MS;
+    box.style.setProperty("--ms", ms + "ms");
     void box.offsetWidth; // so the bar starts from empty again
     box.classList.add("auto");
-    box.timer = setTimeout(function () { if (box.isConnected) { reelShow(box, (box.reel.at + 1) % n); reelRun(box); } }, REEL_MS);
+    box.timer = setTimeout(function () { if (box.isConnected) { reelShow(box, (box.reel.at + 1) % n); reelRun(box); } }, ms);
   }
   function reelStart() {
     if (reelWatch) reelWatch.disconnect();
     reelWatch = window.IntersectionObserver ? new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.unseen = !e.isIntersecting; reelRun(e.target); });
+      es.forEach(function (e) { e.target.unseen = !e.isIntersecting; reelVideos(e.target, false); reelRun(e.target); });
     }, { threshold: 0.3 }) : null;
     main.querySelectorAll(".reel").forEach(function (box) {
       box.reel = box.id === "reel" ? homeReel : { at: 0, held: false };
@@ -458,13 +488,16 @@
       box.addEventListener("focusin", pause);
       box.addEventListener("focusout", function (e) { if (!box.contains(e.relatedTarget) && !box.matches(":hover")) reelRun(box); });
       box.addEventListener("click", function (e) {
+        // a featured project's picture opens its page
+        var shot = e.target.closest(".reel-slide[data-slug]");
+        if (shot) { location.hash = "#" + shot.getAttribute("data-slug"); return; }
         var b = e.target.closest("[data-reel]");
         if (!b && !e.target.closest(".reel-stage")) return;
         box.reel.held = true;
         if (b) reelShow(box, +b.dataset.reel);
         reelRun(box);
       });
-      if (reelWatch) reelWatch.observe(box); else reelRun(box);
+      if (reelWatch) reelWatch.observe(box); else { reelVideos(box, false); reelRun(box); }
     });
   }
   // the sign-off at the end of every page: the email address to copy, and the resume
@@ -563,7 +596,8 @@
       "<p" + ed("@pages", at + "text") + ">" + esc(str(n.text, 420)) + "</p>" +
       (list(n.details, 4).length ? '<ul class="feature-points">' + list(n.details, 4).map(function (t, i) {
         return "<li" + ed("@pages", at + "details." + i) + ">" + esc(str(t, 160)) + "</li>";
-      }).join("") + "</ul>" : "") + "</div>" +
+      }).join("") + "</ul>" : "") +
+      (p.url ? '<div class="p-actions"><a class="btn" href="https://github.com/jkw2lo/' + esc(p.repo) + '" target="_blank" rel="noopener">Source code ' + OUT + "</a></div>" : "") + "</div>" +
       '<dl class="specs">' + list(n.specs, 8).map(function (x, i) {
         return "<div><dt>" + esc(str(x && x[0], 30)) + "</dt><dd" + ed("@pages", at + "specs." + i + ".1") + ">" + esc(str(x && x[1], 60)) + "</dd></div>";
       }).join("") + "</dl></div></section>";
@@ -581,7 +615,7 @@
   }
   function extraLinks(p) {
     return p.links.map(function (l) {
-      return l.image ? '<a class="btn" href="#' + outputSlug(p, l) + '">' + esc(l.label) + " " + ARROW + "</a>"
+      return l.image ? '<a class="btn" href="#' + outputSlug(p, l) + '">' + esc(l.label) + " " + OUT + "</a>"
         : '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + OUT + "</a>";
     }).join("");
   }
@@ -643,7 +677,7 @@
         (str(d.pitch) ? '<p class="pitch"' + ed(p.repo, "pitch") + ">" + esc(str(d.pitch, 200)) + "</p>" : "") +
         useLine(p) +
         (p.url ? '<div class="p-actions"><a class="btn accent" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener">' + esc(p.open) + " " + OUT + "</a>" +
-          '<a class="btn" href="https://github.com/jkw2lo/' + esc(p.repo) + '">Source</a>' + extraLinks(p) + "</div>"
+          extraLinks(p) + "</div>"
           : '<p class="p-local">' + esc(p.local) + "</p>" + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
       "</div>" +
       gallery(p, topPictures(p), true) +
