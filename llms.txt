@@ -329,40 +329,6 @@ How it's built: Open-source AI models running entirely on a Mac, behind a local 
 - Offline: Yes, after setup
 - Code: About 12,000 lines
 
-### Pyon Mart
-
-A 3D konbini to practice Japanese. Walk around a 3D Japanese convenience store, pick up anything, and read the Japanese on all of it.
-
-- Why it exists: Textbook Japanese never looks like a real shop shelf.
-- Area: Learning
-- App: https://jkw2lo.github.io/pyon_mart/
-- Source: https://github.com/jkw2lo/pyon_mart
-- On the portfolio: https://jkw2lo.github.io/projects/#pyon-mart
-- In numbers: 153 fictional products to pick up; 297 words to find, each with its reading; 0 image or model files: all drawn in code
-
-Features:
-
-- **Hover to read:** Point at any Japanese text in the shop to see its reading and meaning.
-  - Packaging, signs, price tags, posters, even the road
-  - A word book keeps track of the ones you've found
-  - Hiragana-only mode reprints every label in kana
-- **Day and night:** A time-of-day slider moves the sun and moon across the sky.
-  - At night the sign, windows and vending machines glow
-- **Pick it up:** Click any product to turn it over in your hands.
-  - Store-brand lines share one look, like a real konbini
-- **Check out:** Bring your basket to the register for the usual questions.
-  - 温めますか？ 袋はご利用ですか？
-  - Then a printed receipt
-
-How it's built: A 3D shop with no 3D files: the building, the products and every label are generated in code.
-
-- Labels remember where each word was drawn, which is how hovering can translate them
-- The sounds are synthesized too
-- Runs on: Desktop, with a keyboard
-- Built with: three.js and Vite
-- Assets: None: all made in code
-- Code: About 5,500 lines
-
 ### Shop OS
 
 The back of house for coffee shops. Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.
@@ -528,6 +494,40 @@ How it's built: A geometry engine in plain JavaScript, working in millimetres fr
 - Saves to: The browser, or a file
 - Exports: Vector PDF at full size
 - Code: About 12,000 lines
+
+### Pyon Mart
+
+A 3D konbini to practice Japanese. Walk around a 3D Japanese convenience store, pick up anything, and read the Japanese on all of it.
+
+- Why it exists: Textbook Japanese never looks like a real shop shelf.
+- Area: Learning
+- App: https://jkw2lo.github.io/pyon_mart/
+- Source: https://github.com/jkw2lo/pyon_mart
+- On the portfolio: https://jkw2lo.github.io/projects/#pyon-mart
+- In numbers: 153 fictional products to pick up; 297 words to find, each with its reading; 0 image or model files: all drawn in code
+
+Features:
+
+- **Hover to read:** Point at any Japanese text in the shop to see its reading and meaning.
+  - Packaging, signs, price tags, posters, even the road
+  - A word book keeps track of the ones you've found
+  - Hiragana-only mode reprints every label in kana
+- **Day and night:** A time-of-day slider moves the sun and moon across the sky.
+  - At night the sign, windows and vending machines glow
+- **Pick it up:** Click any product to turn it over in your hands.
+  - Store-brand lines share one look, like a real konbini
+- **Check out:** Bring your basket to the register for the usual questions.
+  - 温めますか？ 袋はご利用ですか？
+  - Then a printed receipt
+
+How it's built: A 3D shop with no 3D files: the building, the products and every label are generated in code.
+
+- Labels remember where each word was drawn, which is how hovering can translate them
+- The sounds are synthesized too
+- Runs on: Desktop, with a keyboard
+- Built with: three.js and Vite
+- Assets: None: all made in code
+- Code: About 5,500 lines
 
 ### Off Script
 
