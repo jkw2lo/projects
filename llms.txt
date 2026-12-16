@@ -1,6 +1,6 @@
 # Jen's Side Projects
 
-> Precise, personalized, purpose-built projects. I design and build web apps for me: learning languages, planning trips and weeks, cooking, writing and making things by hand. Each one started with a problem or touchpoint in my life, is intuitively designed with low-lift onboarding, and gets tested in my day-to-day.
+> Precise, personalized, purpose-built projects. I design and build web apps for me to actually use or to learn from. Each one started with a problem or touchpoint, is intuitively designed with low-lift onboarding, and gets tested in my day-to-day.
 
 Designed and built by Jennifer Lo, applied AI and analytics leader. There are 22 projects here, and 5 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
 
