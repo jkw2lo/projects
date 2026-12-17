@@ -1058,7 +1058,7 @@
           (list(j.points, 10).length ? "<ul>" + list(j.points, 10).map(function (pt) { return "<li>" + esc(str(pt, 260)) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
       }).join("") + "</section>";
     }
-    html += '<section class="r-sec no-print-break"><h2>Selected projects</h2><p class="r-note">Everything here was designed and built by me. ' +
+    html += '<section class="r-sec no-print"><h2>Selected projects</h2><p class="r-note">Everything here was designed and built by me. ' +
       '<a href="' + HOME + '">See all ' + all.length + " projects</a>.</p><ul class=\"r-projects\">" +
       featuredRepos().map(function (repo) { return byRepo[repo]; }).filter(Boolean).map(function (p) {
         return '<li><a href="' + HOME + "#" + p.slug + '"' + vars(p) + "><b>" + esc(p.name) + "</b><span>" + esc(str(p.d.tagline, 60)) + "</span></a></li>";
