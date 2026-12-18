@@ -1025,7 +1025,7 @@ Applied AI and analytics leader with 7+ years of experience leading global enter
 - Authored runbooks and documentation for knowledge transfer and compliance
 - Refactored and maintained data remediation Python code for Relito
 
-**Data Analytics and Visualization Manager, Brookfield – Internal Audit** (Nov 2022 – Jul 2024, New York and Sydney)
+**Data Analytics and Visualization Manager, Brookfield – Internal Audit** (Nov 2022 – Jul 2024, New York, United States and Sydney, Australia)
 
 - Migrated legacy audit processes to Alteryx, enabling up-to-date, metric-based, scalable self-service compliance reporting
 - Redesigned Tableau dashboards for APAC T&E and accounts payable, giving C-suite reviews visibility into compliance trends and risks
