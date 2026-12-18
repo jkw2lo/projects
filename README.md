@@ -20,7 +20,7 @@ A project whose app lives somewhere other than its own Pages site gets `"app": "
 
 An entry can also add `"examples"`: a grid of things the app made, for visitors to open, shown on its page after the features. `{ "title", "note", "more": { "label", "url" }, "items": [{ "label", "note", "url" }] }`, up to 9 items. Value Maxxing uses it for its sample reports, each opening straight to that report in the demo (`…/value-maxxing/#<report-slug>`).
 
-A project that doesn't have a Pages site (a Chrome extension, a Mac app, a private repo) gets `"local": "<how it runs>"` in its entry. Its overview, screenshots and `shots.json` then live in this repo under `local/<repo>/`, along with `days.json` (its commit days, for the timeline, taken from the project's own git history). Its page shows the `local` text where the Open button would be.
+A project that doesn't have a Pages site (a Chrome extension, a Mac app, a private repo) gets `"local": "<how it runs>"` in its entry. Its overview, screenshots and `shots.json` then live in this repo under `local/<repo>/`, along with `days.json` (its commit days, for the timeline, taken from the project's own git history). Its page shows the `local` text where the Open button would be. If its repo is public on GitHub, add `"source": true` and the nerdy details get a Source code button, as every Pages project's do (Browser Buddy).
 
 ### Project pages
 
