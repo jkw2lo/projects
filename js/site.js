@@ -1056,7 +1056,7 @@
       html += '<section class="r-sec"><h2>Experience</h2>' + jobs.map(function (j) {
         return '<div class="r-item"><div class="r-item-head"><h3><span>' + esc(str(j.role, 80)) + "</span>" +
             (str(j.org) ? ' <span class="r-org">' + esc(str(j.org, 80)) + "</span>" : "") + "</h3>" +
-            '<span class="r-when">' + when(j) + (str(j.where) ? " · " + esc(str(j.where, 40)) : "") + "</span></div>" +
+            '<span class="r-when">' + when(j) + (str(j.where) ? " · " + esc(str(j.where, 60)) : "") + "</span></div>" +
           (list(j.points, 10).length ? "<ul>" + list(j.points, 10).map(function (pt) { return "<li>" + esc(str(pt, 260)) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
       }).join("") + "</section>";
     }
@@ -1177,7 +1177,7 @@
       entries("experience", "Experience", function (at) {
         return field(at + ".role", "Role", { max: 80 }) + field(at + ".org", "Company", { max: 80 }) +
           field(at + ".start", "Start", { max: 20, ph: "Mar 2022", size: "third" }) + field(at + ".end", "End", { max: 20, ph: "Present", size: "third" }) +
-          field(at + ".where", "Where", { max: 40, ph: "Remote", size: "third" }) +
+          field(at + ".where", "Where", { max: 60, ph: "Remote", size: "third" }) +
           field(at + ".points", "What you did", { rows: 4, as: "lines", size: "wide", hint: "one per line, up to 10" });
       }, "Newest first. New jobs go at the top.") +
       entries("skills", "Skills", function (at) {
