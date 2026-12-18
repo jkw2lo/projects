@@ -136,7 +136,7 @@
             links: list(entry.links, 3).map(function (l) {
               l = l || {};
               var at = function (k) { return safeUrl(str(l[k], 300), location.href); };
-              return { label: str(l.label, 40), url: at("url"), image: at("image"), note: str(l.note, 200), alt: str(l.alt, 300) };
+              return { label: str(l.label, 40), url: at("url"), image: at("image"), note: str(l.note, 200), alt: str(l.alt, 300), button: str(l.button, 40) };
             })
               .filter(function (l) { return l.label && l.url; }),
             examples: examples(entry.examples),
@@ -668,7 +668,7 @@
     document.title = l.label + " · " + brand();
     main.innerHTML = '<div class="wrap output"><a class="back" href="#' + p.slug + '">' + BACK + esc(p.name) + "</a>" +
       '<header class="o-head"><div><h1>' + esc(l.label) + "</h1>" + (l.note ? "<p>" + esc(l.note) + "</p>" : "") + "</div>" +
-        '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">Open the ' + (/\.pdf$/i.test(l.url) ? "PDF" : "file") + " " + OUT + "</a></header>" +
+        '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.button || "Open the " + (/\.pdf$/i.test(l.url) ? "PDF" : "file")) + " " + OUT + "</a></header>" +
       '<img class="o-img" src="' + esc(l.image) + '" alt="' + esc(l.alt || l.label) + '"></div>' + closing();
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });

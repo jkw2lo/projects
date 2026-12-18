@@ -1,23 +1,23 @@
 {
   "version": 3,
   "name": "Browser Buddy",
-  "tagline": "A calmer, tidier web",
-  "pitch": "A Chrome extension that hides ads and pop-ups, turns YouTube into one calm search screen, and keeps your everyday sites to one tab each.",
+  "tagline": "A calmer and tidier web experience",
+  "pitch": "A Chrome extension that hides ads and pop-ups, YouTube focus mode, and pinned tabs always one click away.",
   "accent": "#c04a7e",
   "status": "Version 1.0",
   "problem": "Ads on every page, the same site open in five tabs, and YouTube searches that turn into an hour.",
   "stats": [
     {
       "value": "4",
-      "label": "YouTube results at a time, not an endless feed"
+      "label": "YouTube results at a time, no endless feed"
     },
     {
       "value": "5",
       "label": "themes, from soft pink to Retro"
     },
     {
-      "value": "0",
-      "label": "servers, accounts or analytics"
+      "value": "8",
+      "label": "unique features in one extension"
     }
   ],
   "features": [

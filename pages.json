@@ -1854,6 +1854,46 @@
           "About 8,300 lines"
         ]
       ]
+    },
+    "steps": {
+      "title": "How to set it up",
+      "items": [
+        {
+          "title": "1. Download it",
+          "text": "On the extension's GitHub page, click Code, then Download ZIP. The Download the extension button at the top of this page does the same.",
+          "image": "local/browser-buddy/setup-1.jpg",
+          "alt": "Browser Buddy's GitHub page with the Code menu open, and Download ZIP circled",
+          "wide": true
+        },
+        {
+          "title": "2. Unzip it, and keep the folder",
+          "text": "Double-click the ZIP in Downloads, then move the browser-buddy-main folder somewhere it can stay, like Documents. Chrome loads it from there every time it starts.",
+          "image": "local/browser-buddy/setup-2.jpg",
+          "alt": "browser-buddy-main.zip unzipping into a browser-buddy-main folder, with manifest.json inside",
+          "wide": true
+        },
+        {
+          "title": "3. Turn on Developer mode",
+          "text": "Go to chrome://extensions, switch on Developer mode at the top right, then click Load unpacked.",
+          "image": "local/browser-buddy/setup-3.jpg",
+          "alt": "Chrome's Extensions page with Developer mode switched on and Load unpacked circled",
+          "wide": true
+        },
+        {
+          "title": "4. Choose the folder",
+          "text": "Pick browser-buddy-main, the one with manifest.json inside, and Browser Buddy joins your extensions. Then click the puzzle piece by the address bar and pin the rabbit.",
+          "image": "local/browser-buddy/setup-4.jpg",
+          "alt": "Browser Buddy's card on Chrome's Extensions page, switched on",
+          "wide": true
+        },
+        {
+          "title": "5. Check it's working",
+          "text": "Open youtube.com: instead of the feed, it asks what you want to put on. On news and recipe sites, ads become a small note from the rabbit.",
+          "image": "local/browser-buddy/setup-5.jpg",
+          "alt": "YouTube Focus asking: What do you want to put on?",
+          "wide": true
+        }
+      ]
     }
   }
 }
