@@ -2,7 +2,7 @@
 
 > Precise, personalized, purpose-built projects. I design and build web apps for me to actually use or to learn from. Each one started with a problem or touchpoint, is intuitively designed with low-lift onboarding, and gets tested in my day-to-day.
 
-Designed and built by Jennifer Lo, applied AI and analytics leader. There are 22 projects here, and 5 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
+Designed and built by Jennifer Lo, applied AI and analytics leader. There are 23 projects here, and 5 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
 
 - Resume (PDF): https://jkw2lo.github.io/projects/resume.pdf
 - LinkedIn: https://linkedin.com/in/jenniferkwlo
@@ -243,6 +243,54 @@ How it's built: One self-contained HTML file that runs as a Claude artifact: it 
 - Code: About 4,900 lines
 
 ## More projects
+
+### Browser Buddy
+
+A calmer, tidier web. A Chrome extension that hides ads and pop-ups, turns YouTube into one calm search screen, and keeps your everyday sites to one tab each.
+
+- Why it exists: Recipes buried under ads, and a quick YouTube search that turns into an hour.
+- Area: Home
+- Runs as: A Chrome extension, not in the Web Store: add it yourself in two minutes
+- On the portfolio: https://jkw2lo.github.io/projects/#browser-buddy
+- In numbers: 4 YouTube results at a time, not an endless feed; 5 themes, from soft pink to Retro; 0 servers, accounts or analytics
+
+Features:
+
+- **Ads, hidden:** Known ad networks are blocked before they load, and the slots they leave become a quiet note from the rabbit, a soft blank, or nothing at all. Google's sponsored results move below the real ones, folded away.
+  - Four styles: a note, a soft blank, gone entirely, or Seasons, where each hidden ad sends a few petals, leaves or snowflakes drifting down
+  - The number on the toolbar rabbit counts what it blocked on that page
+  - If a site looks wrong, pause Browser Buddy there from the toolbar
+- **Pop-ups, tucked away:** Cookie banners, newsletter boxes and ad-blocker nags slide into a small dock at the side instead of covering the page, and the page scrolls again.
+  - Show brings one back, for the times it was a dialog you wanted
+  - Or block them outright instead of docking them
+  - New windows a page tries to open without a click are cancelled
+- **YouTube Focus:** For when you open YouTube to find one thing and end up scrolling. Its home page and search results become one calm screen: a plain search bar with your own category shortcuts, and four results at a time, with no recommendations, Shorts or sponsored videos.
+  - Up to five sets of results per search, then it asks for new words
+  - Or a video roulette with a few spins an hour, or just your saved videos
+  - Regular YouTube is one click away when you need it
+- **A clean player:** Videos play on a calm page with only the player and a slim bar: back to Focus, save, or never show this channel again. No comments, no description, no Up next. When the video ends, a 10-second ring takes you back to search.
+  - It's YouTube's own player, so every video works, even ones that block embedding
+  - YouTube ads are stripped out before the video starts, and any that slip through are fast-forwarded
+  - The bar tucks away after a while and comes back when you point at the top
+- **Pinned apps, one tab each:** Small circles on the edge of every page jump to Messenger, WhatsApp, YouTube or anything you add, in whatever window its tab is in, with unread counts as a badge. Open a site you already have open and you're taken to that tab instead.
+  - ⌥1 to ⌥4 jump to your first four apps from the keyboard
+  - Bring here moves every app tab into the window you're in
+  - An entry can be a site and a path, so each of your projects keeps its own tab
+- **Your time:** See where your browsing time goes, with YouTube split into Shorts, watching and browsing. Set gentle daily limits, and time reminders like bedtime that show a full-screen clock.
+  - Five weeks kept, only on this computer
+  - Each snooze is shorter than the last
+  - Dismissing takes a small challenge you pick: hold, type a phrase, wait, or a quick sum
+
+How it's built: A Manifest V3 Chrome extension in plain JavaScript, with no build step and no servers of its own. Nothing leaves your computer except the requests a feature needs.
+
+- Ad networks are blocked with declarativeNetRequest rules, before a request leaves the browser
+- On YouTube it removes the ad list from the player's data before the video starts
+- Test pages in dev/ run each script without installing the extension
+- Runs on: Chrome, Edge, Brave and Arc
+- Built with: Plain JavaScript, Manifest V3
+- Saves to: Your Chrome profile
+- Installs: From a ZIP, in about two minutes
+- Code: About 8,300 lines
 
 ### Groundwork
 
