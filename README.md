@@ -79,11 +79,11 @@ The **Download PDF** button serves `resume.pdf`, which is the same page printed:
 
 ## Views
 
-Visits are counted in Firestore `showcase_visits` (project github-projects-5d4e4): one per browser session for the home page (`pf`) and each project page (`pp-<slug>`). Add `?for=<tag>` to a link you send (letters, digits and dashes, up to 16) and its visits are counted separately as `pf-<tag>`, so you can tell which link was opened. Nothing on the page shows the tag.
+Visits are counted in Firestore `showcase_visits` (project github-projects-5d4e4): one per browser session for the home page (`pf`) and each project page (`pp-<slug>`). Add `?for=<tag>` to a link you send (letters, digits and dashes, up to 16) and its visits are counted separately as `pf-<tag>`, so you can tell which link was opened. Nothing on the page shows the tag. Visits from browsers driven by software (headless Chrome, test tools, Claude's own browser, search crawlers) are counted as `a-<code>` instead, and Views shows them as one number apart from the rest.
 
 The resume counts `rv` (viewed) and `rd` (downloaded), with `-<tag>` for a tagged link.
 
-See the numbers at `#stats` (sign in with the launchpad account): one row per tag with its visits, resume views and downloads. **Make a link to send** at the top of that page turns a company name into the tag and gives a link to the home page and one straight to the resume, ready to copy. Opening `#stats` also marks that browser as yours, so your own visits aren't counted.
+See the numbers at `#stats` (sign in with the launchpad account): one row per tag with its visits, resume views and downloads. **Make a link to send** at the top of that page turns a company name into the tag and gives a link to the home page and one straight to the resume, ready to copy. Opening `#stats` also marks that browser as yours, so your own visits aren't counted. Each row also has an **Automated** column: opens by software, such as a company's email link scanner, kept out of the visit counts.
 
 ## Plain text
 
