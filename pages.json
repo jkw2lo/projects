@@ -1719,12 +1719,12 @@
     "clip": {
       "src": "local/browser-buddy/clip.mp4",
       "poster": "local/browser-buddy/clip.jpg",
-      "alt": "Scrolling the same cookie recipe side by side: ads across the top and down the side on the left, just the recipe on the right"
+      "alt": "YouTube side by side: searching for fresh pasta brings sponsored videos, Shorts and a pre-roll ad on the left; on the right, four plain results, Next 4, and the video alone under a slim bar"
     },
     "slides": [
       {
-        "src": "local/browser-buddy/ytsearch.jpg",
-        "alt": "YouTube search results for fresh pasta: sponsored videos and Shorts on the left, four plain results on YouTube Focus on the right"
+        "src": "local/browser-buddy/pinned.jpg",
+        "alt": "The pinned apps dock up close: Messenger and Spotify in another window, then one click on Bring here moves them into this one"
       },
       {
         "src": "local/browser-buddy/weather.jpg",
@@ -1748,6 +1748,25 @@
           {
             "src": "local/browser-buddy/recipe.jpg",
             "alt": "A cookie recipe side by side: a banner ad, a tall phone ad and a video ad over the photo on the left; just the recipe on the right"
+          }
+        ]
+      },
+      {
+        "title": "Pinned apps, one tab each",
+        "text": "A small stack of your everyday apps sits on the edge of every page: Messenger, WhatsApp, YouTube, Gmail or anything you add. Click one to jump to its tab, in whatever window it's in. Open a site you already have open and you're taken back to that tab instead of starting another, so the tab strip stays short and tidy.",
+        "details": [
+          "Faded means not open yet; a badge shows unread counts; ⌥1 to ⌥4 jump from the keyboard",
+          "Bring here moves every app tab from other windows into the one you're in, still pinned and without reloading",
+          "App tabs are pinned at the left of Chrome's tab strip, and an entry can be a site and a path, so each project keeps its own tab"
+        ],
+        "media": [
+          {
+            "src": "local/browser-buddy/pinned.jpg",
+            "alt": "The pinned apps dock up close: on the left, Messenger and Spotify are in another window and Gmail and Netflix aren't open; on the right, after one click on Bring here, Messenger and Spotify are in this window"
+          },
+          {
+            "src": "local/browser-buddy/one-tab.jpg",
+            "alt": "Opening YouTube again lands on the YouTube tab already open, with a note at the bottom: YouTube was already open, so here it is"
           }
         ]
       },
@@ -1794,15 +1813,6 @@
             "src": "local/browser-buddy/ytwatch.jpg",
             "alt": "A cooking video side by side: an ad playing, a column of suggestions and the comments on the left; just the video under a slim bar on the right"
           }
-        ]
-      },
-      {
-        "title": "Pinned apps, one tab each",
-        "text": "Small circles on the edge of every page jump to Messenger, WhatsApp, YouTube or anything you add, in whatever window its tab is in, with unread counts as a badge. Open a site you already have open and you're taken to that tab instead.",
-        "details": [
-          "⌥1 to ⌥4 jump to your first four apps from the keyboard",
-          "Bring here moves every app tab into the window you're in",
-          "An entry can be a site and a path, so each of your projects keeps its own tab"
         ]
       },
       {
