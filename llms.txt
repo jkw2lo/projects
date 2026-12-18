@@ -248,7 +248,7 @@ How it's built: One self-contained HTML file that runs as a Claude artifact: it 
 
 A calmer, tidier web. A Chrome extension that hides ads and pop-ups, turns YouTube into one calm search screen, and keeps your everyday sites to one tab each.
 
-- Why it exists: Recipes buried under ads, and a quick YouTube search that turns into an hour.
+- Why it exists: Ads on every page, the same site open in five tabs, and YouTube searches that turn into an hour.
 - Area: Home
 - Runs as: A Chrome extension, not in the Web Store: add it yourself in two minutes
 - On the portfolio: https://jkw2lo.github.io/projects/#browser-buddy
@@ -260,6 +260,10 @@ Features:
   - Four styles: a note, a soft blank, gone entirely, or Seasons, where each hidden ad sends a few petals, leaves or snowflakes drifting down
   - The number on the toolbar rabbit counts what it blocked on that page
   - If a site looks wrong, pause Browser Buddy there from the toolbar
+- **Pinned apps, one tab each:** A small stack of your everyday apps sits on the edge of every page: Messenger, WhatsApp, YouTube, Gmail or anything you add. Click one to jump to its tab, in whatever window it's in. Open a site you already have open and you're taken back to that tab instead of starting another, so the tab strip stays short and tidy.
+  - Faded means not open yet; a badge shows unread counts; ⌥1 to ⌥4 jump from the keyboard
+  - Bring here moves every app tab from other windows into the one you're in, still pinned and without reloading
+  - App tabs are pinned at the left of Chrome's tab strip, and an entry can be a site and a path, so each project keeps its own tab
 - **Pop-ups, tucked away:** Cookie banners, newsletter boxes and ad-blocker nags slide into a small dock at the side instead of covering the page, and the page scrolls again.
   - Show brings one back, for the times it was a dialog you wanted
   - Or block them outright instead of docking them
@@ -272,10 +276,6 @@ Features:
   - It's YouTube's own player, so every video works, even ones that block embedding
   - YouTube ads are stripped out before the video starts, and any that slip through are fast-forwarded
   - The bar tucks away after a while and comes back when you point at the top
-- **Pinned apps, one tab each:** Small circles on the edge of every page jump to Messenger, WhatsApp, YouTube or anything you add, in whatever window its tab is in, with unread counts as a badge. Open a site you already have open and you're taken to that tab instead.
-  - ⌥1 to ⌥4 jump to your first four apps from the keyboard
-  - Bring here moves every app tab into the window you're in
-  - An entry can be a site and a path, so each of your projects keeps its own tab
 - **Your time:** See where your browsing time goes, with YouTube split into Shorts, watching and browsing. Set gentle daily limits, and time reminders like bedtime that show a full-screen clock.
   - Five weeks kept, only on this computer
   - Each snooze is shorter than the last
