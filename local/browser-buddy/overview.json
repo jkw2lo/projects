@@ -5,7 +5,7 @@
   "pitch": "A Chrome extension that hides ads and pop-ups, turns YouTube into one calm search screen, and keeps your everyday sites to one tab each.",
   "accent": "#c04a7e",
   "status": "Version 1.0",
-  "problem": "Recipes buried under ads, and a quick YouTube search that turns into an hour.",
+  "problem": "Ads on every page, the same site open in five tabs, and YouTube searches that turn into an hour.",
   "stats": [
     {
       "value": "4",
@@ -34,6 +34,18 @@
       }
     },
     {
+      "title": "Pinned apps, one tab each",
+      "text": "Circles on every page jump to your Messenger, WhatsApp or YouTube tab, in any window.",
+      "details": [
+        "Open a site you already have open and you're taken to that tab",
+        "Bring here pulls app tabs from other windows into this one"
+      ],
+      "screen": {
+        "src": "pinned.jpg",
+        "alt": "The pinned apps dock up close, before and after Bring here"
+      }
+    },
+    {
       "title": "Pop-ups, tucked away",
       "text": "Cookie banners and newsletter boxes slide into a side dock instead of covering the page.",
       "details": [
@@ -56,14 +68,6 @@
         "src": "ytsearch.jpg",
         "alt": "YouTube search results for fresh pasta side by side: sponsored videos and Shorts on the left, four plain results on a calm pink screen on the right"
       }
-    },
-    {
-      "title": "Pinned apps, one tab each",
-      "text": "Circles on every page jump to your Messenger, WhatsApp or YouTube tab, in any window.",
-      "details": [
-        "Open a site you already have open and you're taken to that tab",
-        "Gentle daily limits and bedtime reminders"
-      ]
     }
   ],
   "screens": [
