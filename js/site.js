@@ -82,7 +82,14 @@
   try { tag = (new URLSearchParams(location.search).get("for") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16); } catch (e) {}
   var isMe = function () { try { return !!localStorage.getItem(ME); } catch (e) { return false; } };
   var tagged = function (k) { return tag ? k + "-" + tag : k; };
+  // a browser driven by software (headless Chrome, test tools, Claude's own browser, search
+  // crawlers): its visits are still counted, but as "a-<code>", so Views keeps them apart
+  var AUTO = (function () {
+    try { return navigator.webdriver === true || /HeadlessChrome|Claude\/|Electron\/|Playwright|Puppeteer|Lighthouse|bot\b|crawl|spider|slurp|facebookexternalhit/i.test(navigator.userAgent || ""); }
+    catch (e) { return false; }
+  })();
   function count(k) {
+    if (AUTO) k = "a-" + k;
     if (!LIVE || isMe()) return;
     try {
       if (sessionStorage.getItem("projects:seen:" + k)) return;
@@ -1269,9 +1276,9 @@
     if (!keys.length) return '<p class="lead" style="margin-top:12px">None yet.</p>';
     var num = function (n) { return '<td class="n">' + (n || '<span class="zero">–</span>') + "</td>"; };
     return '<div class="table-scroll"><table><thead><tr><th>Link</th><th class="n">Visits</th>' + (resume ? '<th class="n">Resume</th><th class="n">Downloaded</th>' : "") +
-      "<th>Last</th></tr></thead><tbody>" + keys.map(function (t) {
+      '<th class="n" title="Opened by software, such as an email link scanner">Automated</th><th>Last</th></tr></thead><tbody>' + keys.map(function (t) {
         var r = by[t];
-        return "<tr><td>" + (t ? "<b>" + esc(t) + "</b>" : "Direct, no tag") + "</td>" + num(r.pf) + (resume ? num(r.rv) + num(r.rd) : "") + "<td>" + when(r.last) + "</td></tr>";
+        return "<tr><td>" + (t ? "<b>" + esc(t) + "</b>" : "Direct, no tag") + "</td>" + num(r.pf) + (resume ? num(r.rv) + num(r.rd) : "") + num(r.auto) + "<td>" + when(r.last) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
   }
   // makes ?for=<tag> links to send; nothing is stored, the tag shows up above once the link is opened
@@ -1328,13 +1335,15 @@
           return;
         }
         fb.firestore().collection("showcase_visits").orderBy("at", "desc").limit(5000).get().then(function (snap) {
-          var home = {}, proj = {}, by = {}, total = 0, month = 0, cutoff = Date.now() - 30 * 864e5;
+          var home = {}, proj = {}, by = {}, total = 0, month = 0, auto = 0, cutoff = Date.now() - 30 * 864e5;
           var tally = function (t, col, at) {
-            var r = by[t] || (by[t] = { pf: 0, rv: 0, rd: 0, last: 0 }); r[col]++; if (at > r.last) r.last = at;
+            var r = by[t] || (by[t] = { pf: 0, rv: 0, rd: 0, auto: 0, last: 0 }); r[col]++; if (at > r.last) r.last = at;
           };
           var add = function (m, key, at) { var r = m[key] || (m[key] = { n: 0, last: 0 }); r.n++; if (at > r.last) r.last = at; };
           snap.docs.forEach(function (doc) {
             var v = doc.data(), k = String(v.k || ""), at = v.at && v.at.toMillis ? v.at.toMillis() : 0;
+            // automated browsers (link scanners, crawlers, tests): their own column, never in the visit counts
+            if (k.indexOf("a-") === 0) { if (/^a-pf(-|$)/.test(k)) { auto++; tally(k.slice(5), "auto", at); } return; }
             if (k === "pf" || k.indexOf("pf-") === 0) { add(home, k.slice(3), at); tally(k.slice(3), "pf", at); total++; if (at > cutoff) month++; }
             else if (k.indexOf("pp-") === 0) add(proj, k.slice(3), at);
             else if (/^r[vd](-|$)/.test(k)) tally(k.slice(3), k.slice(0, 2), at);
@@ -1349,7 +1358,8 @@
           };
           body('<div class="stat-row"><div><b>' + total + "</b><span>visits to the home page</span></div>" +
             "<div><b>" + month + "</b><span>in the last 30 days</span></div>" +
-            "<div><b>" + Object.keys(by).filter(Boolean).length + "</b><span>tagged links opened</span></div></div>" +
+            "<div><b>" + Object.keys(by).filter(Boolean).length + "</b><span>tagged links opened</span></div>" +
+            "<div><b>" + auto + "</b><span>opened by automated browsers (scanners, crawlers), not in these counts</span></div></div>" +
             "<h2>Who it came from</h2>" + sources(by) +
             "<h2>Project pages</h2>" + rows(proj, "Project"));
         }, function (e) {
