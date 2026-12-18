@@ -68,11 +68,10 @@
     { "repo": "loose_leaf_notes", "group": "home" },
     { "repo": "off-script", "group": "home" },
     { "repo": "magpie", "group": "home", "local": "A Chrome extension, not in the Web Store yet" },
-    { "repo": "browser-buddy", "group": "home", "local": "A Chrome extension, not in the Web Store: add it yourself in two minutes",
+    { "repo": "browser-buddy", "group": "home", "local": "A Chrome extension, not in the Web Store: add it yourself in two minutes", "source": true,
       "links": [
         { "label": "Download the extension", "url": "https://github.com/jkw2lo/browser-buddy/archive/refs/heads/main.zip" },
-        { "label": "How to install it", "url": "https://github.com/jkw2lo/browser-buddy#how-to-install" },
-        { "label": "Source code", "url": "https://github.com/jkw2lo/browser-buddy" }
+        { "label": "How to install it", "url": "https://github.com/jkw2lo/browser-buddy#how-to-install" }
       ] },
     { "repo": "photobook_studio", "group": "making", "links": [{ "label": "China 2026 photobook", "url": "outputs/china-2026-flipbook.html", "note": "A 66-page book of a trip to Beijing and Tianjin, made in Photobook Studio. It opens as a flipbook in any browser." }, { "label": "Japanese Teas poster", "url": "outputs/japanese-teas-poster.pdf", "image": "outputs/japanese-teas-poster.jpg",
       "note": "Designed by me in Photobook Studio, using tea labels from Tokyo, Nagoya and Okinawa. This is the finished, print-ready file.",

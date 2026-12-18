@@ -140,7 +140,9 @@
             })
               .filter(function (l) { return l.label && l.url; }),
             examples: examples(entry.examples),
-            accent: accent, ink: inkOn(accent), url: app || (local ? "" : "https://jkw2lo.github.io/" + repo + "/")
+            accent: accent, ink: inkOn(accent), url: app || (local ? "" : "https://jkw2lo.github.io/" + repo + "/"),
+            // its code on GitHub, for the nerdy details: every Pages project, and a local one whose repo is public ("source": true)
+            source: !local || entry.source === true ? "https://github.com/jkw2lo/" + repo : ""
           };
         });
     }));
@@ -623,7 +625,7 @@
       (list(n.details, 4).length ? '<ul class="feature-points">' + list(n.details, 4).map(function (t, i) {
         return "<li" + ed("@pages", at + "details." + i) + ">" + esc(str(t, 160)) + "</li>";
       }).join("") + "</ul>" : "") +
-      (p.url ? '<div class="p-actions"><a class="btn" href="https://github.com/jkw2lo/' + esc(p.repo) + '" target="_blank" rel="noopener">Source code ' + OUT + "</a></div>" : "") + "</div>" +
+      (p.source ? '<div class="p-actions"><a class="btn" href="' + esc(p.source) + '" target="_blank" rel="noopener">Source code ' + OUT + "</a></div>" : "") + "</div>" +
       '<dl class="specs">' + list(n.specs, 8).map(function (x, i) {
         return "<div><dt>" + esc(str(x && x[0], 30)) + "</dt><dd" + ed("@pages", at + "specs." + i + ".1") + ">" + esc(str(x && x[1], 60)) + "</dd></div>";
       }).join("") + "</dl></div></section>";
