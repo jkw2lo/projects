@@ -458,13 +458,19 @@ body.editing { padding-bottom: 88px; }
 
 /* phones: keep the longer name on one line; it links home, so the Projects link can go */
 .brand { white-space: nowrap; }
+/* large phones and small tablets: a little smaller and closer together, so the name never touches
+   the links; if they still don't fit (the owner links too), the links drop to a second row */
+@media (max-width: 639px) {
+  .brand { font-size: 1.25rem; margin-right: 12px; }
+  .nav nav { gap: 14px; }
+  .nav nav a { font-size: 0.86rem; }
+  .nav nav a.owner { padding: 3px 7px; }
+  .nav nav a.owner.first { margin-left: 2px; }
+  .nav-in { flex-wrap: wrap; height: auto; min-height: 64px; padding: 10px 0; row-gap: 10px; }
+}
 @media (max-width: 479px) {
   .brand { font-size: 1.15rem; }
   #navWork { display: none; }
-  .nav nav a.owner { padding: 3px 7px; }
-  .nav nav a.owner.first { margin-left: 2px; }
-  /* with the owner links there's too much for one line: the links drop to a second row */
-  .nav-in { flex-wrap: wrap; height: auto; min-height: 64px; padding: 10px 0; row-gap: 10px; }
 }
 
 /* the Get in touch colour, also on Try it out */
@@ -472,10 +478,11 @@ body.editing { padding-bottom: 88px; }
 .nav nav .cta, .btn.cta { background: var(--cta); color: var(--on-cta); border-color: var(--cta); }
 .nav nav .cta { padding: 8px 15px; margin: -8px 0; border: 0; border-radius: 999px; font: 600 0.92rem/1.6 var(--sans); white-space: nowrap; cursor: pointer; }
 .nav nav .cta:hover, .btn.cta:hover { color: var(--on-cta); filter: brightness(1.08); }
-@media (max-width: 479px) {
+@media (max-width: 639px) { .nav nav .cta { padding: 7px 12px; font-size: 0.86rem; } }
+/* GitHub moves to the footer where the header has no room for it */
+@media (max-width: 559px) {
   #navGithub { display: none; }
   #footGithub { display: inline; }
-  .nav nav .cta { padding: 7px 12px; font-size: 0.86rem; }
 }
 /* the email address, with a button to copy it */
 .email { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; padding: 5px 5px 5px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 600; }
