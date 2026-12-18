@@ -251,6 +251,7 @@ A calmer, tidier web. A Chrome extension that hides ads and pop-ups, turns YouTu
 - Why it exists: Ads on every page, the same site open in five tabs, and YouTube searches that turn into an hour.
 - Area: Home
 - Runs as: A Chrome extension, not in the Web Store: add it yourself in two minutes
+- Source: https://github.com/jkw2lo/browser-buddy
 - On the portfolio: https://jkw2lo.github.io/projects/#browser-buddy
 - In numbers: 4 YouTube results at a time, not an endless feed; 5 themes, from soft pink to Retro; 0 servers, accounts or analytics
 
