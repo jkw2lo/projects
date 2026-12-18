@@ -21,8 +21,9 @@
 
    Views are counted quietly, once per visit, in Firestore's showcase_visits (the code
    and the time, nothing else): "pf" for the home page, "pf-<tag>" when the link had
-   ?for=<tag>, "pp-<slug>" for a project page, and "rv" / "rd" for viewing and downloading the resume
-   (each with "-<tag>" when the link was tagged). Nothing is counted off the live site,
+   ?for=<tag>, "pp-<slug>" for a project page ("pt-<4-character code for the slug>-<tag>" when the
+   link was tagged, to fit Firestore's 24 characters), and "rv" / "rd" for viewing and downloading the
+   resume (each with "-<tag>" when the link was tagged). Software-driven browsers get "a-" in front. Nothing is counted off the live site,
    or in a browser that has opened the stats page. */
 (function () {
   "use strict";
@@ -88,6 +89,12 @@
     try { return navigator.webdriver === true || /HeadlessChrome|Claude\/|Electron\/|Playwright|Puppeteer|Lighthouse|bot\b|crawl|spider|slurp|facebookexternalhit/i.test(navigator.userAgent || ""); }
     catch (e) { return false; }
   })();
+  // a project's slug as 4 characters, so a tagged project visit fits in 24: "pt-" + this + "-" + tag
+  function shortSlug(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return ("000" + (h % 1679616).toString(36)).slice(-4);
+  }
   function count(k) {
     if (AUTO) k = "a-" + k;
     if (!LIVE || isMe()) return;
@@ -757,7 +764,7 @@
     wallStart();
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
-    count("pp-" + p.slug);
+    count(tag && !AUTO ? "pt-" + shortSlug(p.slug) + "-" + tag : "pp-" + p.slug);
   }
 
   // ---------- timeline ----------
@@ -1266,9 +1273,11 @@
   }
   function when(t) {
     if (!t) return "";
-    var days = Math.floor((Date.now() - t) / 864e5), dt = new Date(t);
-    return days < 1 ? "today " + dt.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
-      : days < 2 ? "yesterday" : dt.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    var dt = new Date(t), day = new Date(), time = dt.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    if (dt.toDateString() === day.toDateString()) return "today " + time;
+    day.setDate(day.getDate() - 1);
+    return dt.toDateString() === day.toDateString() ? "yesterday " + time
+      : dt.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ", " + time;
   }
   // one row per tagged link (and one for untagged visits): home page visits, resume views, downloads
   function sources(by) {
@@ -1276,10 +1285,26 @@
     if (!keys.length) return '<p class="lead" style="margin-top:12px">None yet.</p>';
     var num = function (n) { return '<td class="n">' + (n || '<span class="zero">–</span>') + "</td>"; };
     return '<div class="table-scroll"><table><thead><tr><th>Link</th><th class="n">Visits</th>' + (resume ? '<th class="n">Resume</th><th class="n">Downloaded</th>' : "") +
-      '<th class="n" title="Opened by software, such as an email link scanner">Automated</th><th>Last</th></tr></thead><tbody>' + keys.map(function (t) {
+      '<th class="n" title="Project pages opened from this link">Projects</th><th class="n" title="Opened by software, such as an email link scanner">Automated</th><th>Last</th></tr></thead><tbody>' + keys.map(function (t) {
         var r = by[t];
-        return "<tr><td>" + (t ? "<b>" + esc(t) + "</b>" : "Direct, no tag") + "</td>" + num(r.pf) + (resume ? num(r.rv) + num(r.rd) : "") + num(r.auto) + "<td>" + when(r.last) + "</td></tr>";
+        return "<tr><td>" + (t ? "<b>" + esc(t) + "</b>" : "Direct, no tag") + "</td>" + num(r.pf) + (resume ? num(r.rv) + num(r.rd) : "") + num(r.pp) + num(r.auto) + "<td>" + when(r.last) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
+  }
+  // every visit, newest first, with its date and time; a line marks a gap of over half an hour,
+  // so one person's visit (home page, then projects, then the resume) reads as a group
+  function recent(log) {
+    if (!log.length) return '<p class="lead" style="margin-top:12px">None yet.</p>';
+    var full = function (t) {
+      return new Date(t).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    };
+    return '<div class="table-scroll"><table class="visit-log"><thead><tr><th>When</th><th>Link</th><th>What</th></tr></thead><tbody>' +
+      log.map(function (e, i) {
+        var split = i > 0 && log[i - 1].at - e.at > 30 * 6e4;
+        return '<tr class="' + (split ? "split" : "") + (e.auto ? " auto" : "") + '"><td>' + esc(full(e.at)) + "</td><td>" +
+          (e.tag ? "<b>" + esc(e.tag) + "</b>" : '<span class="zero">no tag</span>') + "</td><td>" + esc(e.what) +
+          (e.auto ? ' <span class="zero">· automated</span>' : "") + "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
+      (log.length >= 150 ? '<p class="r-note" style="margin-top:8px">The latest 150.</p>' : "");
   }
   // makes ?for=<tag> links to send; nothing is stored, the tag shows up above once the link is opened
   // up to 16 characters, cut at a whole word
@@ -1335,17 +1360,32 @@
           return;
         }
         fb.firestore().collection("showcase_visits").orderBy("at", "desc").limit(5000).get().then(function (snap) {
-          var home = {}, proj = {}, by = {}, total = 0, month = 0, auto = 0, cutoff = Date.now() - 30 * 864e5;
+          var home = {}, proj = {}, by = {}, log = [], total = 0, month = 0, auto = 0, cutoff = Date.now() - 30 * 864e5;
           var tally = function (t, col, at) {
-            var r = by[t] || (by[t] = { pf: 0, rv: 0, rd: 0, auto: 0, last: 0 }); r[col]++; if (at > r.last) r.last = at;
+            var r = by[t] || (by[t] = { pf: 0, rv: 0, rd: 0, pp: 0, auto: 0, last: 0 }); r[col]++; if (at > r.last) r.last = at;
+          };
+          var fromShort = {};
+          Object.keys(bySlug).forEach(function (slug) { fromShort[shortSlug(slug)] = slug; });
+          var projName = function (slug) { return bySlug[slug] ? bySlug[slug].name : slug || "a project"; };
+          // what one code means, for the log
+          var read = function (k) {
+            var m;
+            if ((m = /^pf(?:-(.*))?$/.exec(k))) return { tag: m[1] || "", what: "Home page" };
+            if ((m = /^pt-([a-z0-9]{4})-(.*)$/.exec(k))) return { tag: m[2], what: projName(fromShort[m[1]]) };
+            if ((m = /^pp-(.*)$/.exec(k))) return { tag: "", what: projName(m[1]) };
+            if ((m = /^r([vd])(?:-(.*))?$/.exec(k))) return { tag: m[2] || "", what: m[1] === "v" ? "Viewed the resume" : "Downloaded the resume" };
+            return null;
           };
           var add = function (m, key, at) { var r = m[key] || (m[key] = { n: 0, last: 0 }); r.n++; if (at > r.last) r.last = at; };
           snap.docs.forEach(function (doc) {
             var v = doc.data(), k = String(v.k || ""), at = v.at && v.at.toMillis ? v.at.toMillis() : 0;
+            var e = read(k.replace(/^a-/, ""));
+            if (e && log.length < 150) { e.at = at; e.auto = k.indexOf("a-") === 0; log.push(e); }
             // automated browsers (link scanners, crawlers, tests): their own column, never in the visit counts
             if (k.indexOf("a-") === 0) { if (/^a-pf(-|$)/.test(k)) { auto++; tally(k.slice(5), "auto", at); } return; }
             if (k === "pf" || k.indexOf("pf-") === 0) { add(home, k.slice(3), at); tally(k.slice(3), "pf", at); total++; if (at > cutoff) month++; }
             else if (k.indexOf("pp-") === 0) add(proj, k.slice(3), at);
+            else if (k.indexOf("pt-") === 0) { if (fromShort[k.slice(3, 7)]) add(proj, fromShort[k.slice(3, 7)], at); tally(k.slice(8), "pp", at); }
             else if (/^r[vd](-|$)/.test(k)) tally(k.slice(3), k.slice(0, 2), at);
           });
           var rows = function (m, label) {
@@ -1361,6 +1401,7 @@
             "<div><b>" + Object.keys(by).filter(Boolean).length + "</b><span>tagged links opened</span></div>" +
             "<div><b>" + auto + "</b><span>opened by automated browsers (scanners, crawlers), not in these counts</span></div></div>" +
             "<h2>Who it came from</h2>" + sources(by) +
+            "<h2>Recent visits</h2>" + recent(log) +
             "<h2>Project pages</h2>" + rows(proj, "Project"));
         }, function (e) {
           var who = user.email || user.displayName || "another account";
