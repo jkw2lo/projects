@@ -286,6 +286,7 @@ main:focus { outline: none; }
 .stats th.n { text-align: right; }
 .stats .zero { color: var(--muted); }
 .table-scroll { overflow-x: auto; }
+.stats td.projs { min-width: 220px; font-size: 0.88rem; }
 .visit-log tr.split td { border-top: 2px solid var(--line); }
 .visit-log tr.auto td { color: var(--muted); }
 .visit-log td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
