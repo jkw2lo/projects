@@ -21,7 +21,7 @@
 
    Views are counted quietly, once per visit, in Firestore's showcase_visits (the code
    and the time, nothing else): "pf" for the home page, "pf-<tag>" when the link had
-   ?for=<tag>, "pp-<slug>" for a project page ("pt-<4-character code for the slug>-<tag>" when the
+   ?ref=<tag> (or the older ?for=<tag>), "pp-<slug>" for a project page ("pt-<4-character code for the slug>-<tag>" when the
    link was tagged, to fit Firestore's 24 characters), and "rv" / "rd" for viewing and downloading the
    resume (each with "-<tag>" when the link was tagged). Software-driven browsers get "a-" in front. Nothing is counted off the live site,
    or in a browser that has opened the stats page. */
@@ -79,8 +79,18 @@
   }
 
   // ---------- quiet view counting ----------
+  // A link to send carries its tag as ?ref=<tag> (older links: ?for=<tag>). The page takes it out of
+  // the address bar once read, so visitors only see the plain address, and remembers it for the visit.
   var tag = "";
-  try { tag = (new URLSearchParams(location.search).get("for") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16); } catch (e) {}
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has("ref") || q.has("for")) {
+      tag = (q.get("ref") || q.get("for") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16);
+      q.delete("ref"); q.delete("for");
+      history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash);
+      if (tag) sessionStorage.setItem("projects:tag", tag);
+    } else tag = sessionStorage.getItem("projects:tag") || "";
+  } catch (e) {}
   var isMe = function () { try { return !!localStorage.getItem(ME); } catch (e) { return false; } };
   var tagged = function (k) { return tag ? k + "-" + tag : k; };
   // a browser driven by software (headless Chrome, test tools, Claude's own browser, search
@@ -1313,7 +1323,7 @@
       }).join("") + "</tbody></table></div>" +
       (log.length >= 150 ? '<p class="r-note" style="margin-top:8px">The latest 150.</p>' : "");
   }
-  // makes ?for=<tag> links to send; nothing is stored, the tag shows up above once the link is opened
+  // makes ?ref=<tag> links to send; nothing is stored, the tag shows up above once the link is opened
   // up to 16 characters, cut at a whole word
   function linkTag(s) {
     var t = slugify(String(s || ""));
@@ -1331,7 +1341,7 @@
     var draw = function () {
       var t = linkTag(input.value);
       if (!t) { out.innerHTML = ""; return; }
-      var links = [["Home page", HOME + "?for=" + t]].concat(resume ? [["Resume", HOME + "?for=" + t + "#resume"]] : []);
+      var links = [["Home page", HOME + "?ref=" + t]].concat(resume ? [["Resume", HOME + "?ref=" + t + "#resume"]] : []);
       out.innerHTML = '<p class="lm-tag">Tag <b>' + esc(t) + "</b></p>" + links.map(function (l) {
         return '<div class="lm-row"><span class="lm-label">' + l[0] + '</span><code>' + esc(l[1]) + '</code><button type="button" class="btn small" data-copy="' + esc(l[1]) + '">Copy</button></div>';
       }).join("");
