@@ -1280,14 +1280,21 @@
       : dt.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ", " + time;
   }
   // one row per tagged link (and one for untagged visits): home page visits, resume views, downloads
+  // the projects one link opened, in the order first opened, each once ("× 2" when opened in more than one visit)
+  function projList(names) {
+    if (!names || !names.length) return '<span class="zero">–</span>';
+    var n = {}, order = [];
+    names.forEach(function (name) { if (!n[name]) order.push(name); n[name] = (n[name] || 0) + 1; });
+    return order.map(function (name) { return esc(name) + (n[name] > 1 ? ' <span class="zero">× ' + n[name] + "</span>" : ""); }).join(", ");
+  }
   function sources(by) {
     var keys = Object.keys(by).sort(function (a, b) { return !a ? 1 : !b ? -1 : by[b].last - by[a].last; });
     if (!keys.length) return '<p class="lead" style="margin-top:12px">None yet.</p>';
     var num = function (n) { return '<td class="n">' + (n || '<span class="zero">–</span>') + "</td>"; };
     return '<div class="table-scroll"><table><thead><tr><th>Link</th><th class="n">Visits</th>' + (resume ? '<th class="n">Resume</th><th class="n">Downloaded</th>' : "") +
-      '<th class="n" title="Project pages opened from this link">Projects</th><th class="n" title="Opened by software, such as an email link scanner">Automated</th><th>Last</th></tr></thead><tbody>' + keys.map(function (t) {
+      '<th>Projects opened</th><th class="n" title="Opened by software, such as an email link scanner">Automated</th><th>Last</th></tr></thead><tbody>' + keys.map(function (t) {
         var r = by[t];
-        return "<tr><td>" + (t ? "<b>" + esc(t) + "</b>" : "Direct, no tag") + "</td>" + num(r.pf) + (resume ? num(r.rv) + num(r.rd) : "") + num(r.pp) + num(r.auto) + "<td>" + when(r.last) + "</td></tr>";
+        return "<tr><td>" + (t ? "<b>" + esc(t) + "</b>" : "Direct, no tag") + "</td>" + num(r.pf) + (resume ? num(r.rv) + num(r.rd) : "") + '<td class="projs">' + projList(r.projects) + "</td>" + num(r.auto) + "<td>" + when(r.last) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
   }
   // every visit, newest first, with its date and time; a line marks a gap of over half an hour,
@@ -1362,7 +1369,8 @@
         fb.firestore().collection("showcase_visits").orderBy("at", "desc").limit(5000).get().then(function (snap) {
           var home = {}, proj = {}, by = {}, log = [], total = 0, month = 0, auto = 0, cutoff = Date.now() - 30 * 864e5;
           var tally = function (t, col, at) {
-            var r = by[t] || (by[t] = { pf: 0, rv: 0, rd: 0, pp: 0, auto: 0, last: 0 }); r[col]++; if (at > r.last) r.last = at;
+            var r = by[t] || (by[t] = { pf: 0, rv: 0, rd: 0, pp: 0, auto: 0, last: 0, projects: [] }); r[col]++; if (at > r.last) r.last = at;
+            return r;
           };
           var fromShort = {};
           Object.keys(bySlug).forEach(function (slug) { fromShort[shortSlug(slug)] = slug; });
@@ -1385,7 +1393,10 @@
             if (k.indexOf("a-") === 0) { if (/^a-pf(-|$)/.test(k)) { auto++; tally(k.slice(5), "auto", at); } return; }
             if (k === "pf" || k.indexOf("pf-") === 0) { add(home, k.slice(3), at); tally(k.slice(3), "pf", at); total++; if (at > cutoff) month++; }
             else if (k.indexOf("pp-") === 0) add(proj, k.slice(3), at);
-            else if (k.indexOf("pt-") === 0) { if (fromShort[k.slice(3, 7)]) add(proj, fromShort[k.slice(3, 7)], at); tally(k.slice(8), "pp", at); }
+            else if (k.indexOf("pt-") === 0) {
+              var slug = fromShort[k.slice(3, 7)], r = tally(k.slice(8), "pp", at);
+              if (slug) { add(proj, slug, at); r.projects.unshift(projName(slug)); } // newest come first, so this ends oldest first
+            }
             else if (/^r[vd](-|$)/.test(k)) tally(k.slice(3), k.slice(0, 2), at);
           });
           var rows = function (m, label) {
