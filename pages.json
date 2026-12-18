@@ -1714,5 +1714,136 @@
         ]
       ]
     }
+  },
+  "browser-buddy": {
+    "clip": {
+      "src": "local/browser-buddy/clip.mp4",
+      "poster": "local/browser-buddy/clip.jpg",
+      "alt": "Scrolling the same cookie recipe side by side: ads across the top and down the side on the left, just the recipe on the right"
+    },
+    "slides": [
+      {
+        "src": "local/browser-buddy/ytsearch.jpg",
+        "alt": "YouTube search results for fresh pasta: sponsored videos and Shorts on the left, four plain results on YouTube Focus on the right"
+      },
+      {
+        "src": "local/browser-buddy/weather.jpg",
+        "alt": "A weather site: video and display ads on the left, soft pink notes where they were on the right"
+      }
+    ],
+    "features": [
+      {
+        "title": "Ads, hidden",
+        "text": "Known ad networks are blocked before they load, and the slots they leave become a quiet note from the rabbit, a soft blank, or nothing at all. Google's sponsored results move below the real ones, folded away.",
+        "details": [
+          "Four styles: a note, a soft blank, gone entirely, or Seasons, where each hidden ad sends a few petals, leaves or snowflakes drifting down",
+          "The number on the toolbar rabbit counts what it blocked on that page",
+          "If a site looks wrong, pause Browser Buddy there from the toolbar"
+        ],
+        "media": [
+          {
+            "src": "local/browser-buddy/weather.jpg",
+            "alt": "A weather site side by side: a video ad and a tall movie ad on the left, soft pink notes saying the ad was tidied away on the right"
+          },
+          {
+            "src": "local/browser-buddy/recipe.jpg",
+            "alt": "A cookie recipe side by side: a banner ad, a tall phone ad and a video ad over the photo on the left; just the recipe on the right"
+          }
+        ]
+      },
+      {
+        "title": "Pop-ups, tucked away",
+        "text": "Cookie banners, newsletter boxes and ad-blocker nags slide into a small dock at the side instead of covering the page, and the page scrolls again.",
+        "details": [
+          "Show brings one back, for the times it was a dialog you wanted",
+          "Or block them outright instead of docking them",
+          "New windows a page tries to open without a click are cancelled"
+        ],
+        "media": [
+          {
+            "src": "local/browser-buddy/news.jpg",
+            "alt": "A news site side by side: a cookie banner across the story and an edition pop-up on the left, the story alone on the right"
+          }
+        ]
+      },
+      {
+        "title": "YouTube Focus",
+        "text": "For when you open YouTube to find one thing and end up scrolling. Its home page and search results become one calm screen: a plain search bar with your own category shortcuts, and four results at a time, with no recommendations, Shorts or sponsored videos.",
+        "details": [
+          "Up to five sets of results per search, then it asks for new words",
+          "Or a video roulette with a few spins an hour, or just your saved videos",
+          "Regular YouTube is one click away when you need it"
+        ],
+        "media": [
+          {
+            "src": "local/browser-buddy/ytsearch.jpg",
+            "alt": "YouTube search results for fresh pasta side by side: a sponsored video, Shorts and a sponsored shop on the left; four plain results on a calm pink screen on the right"
+          }
+        ]
+      },
+      {
+        "title": "A clean player",
+        "text": "Videos play on a calm page with only the player and a slim bar: back to Focus, save, or never show this channel again. No comments, no description, no Up next. When the video ends, a 10-second ring takes you back to search.",
+        "details": [
+          "It's YouTube's own player, so every video works, even ones that block embedding",
+          "YouTube ads are stripped out before the video starts, and any that slip through are fast-forwarded",
+          "The bar tucks away after a while and comes back when you point at the top"
+        ],
+        "media": [
+          {
+            "src": "local/browser-buddy/ytwatch.jpg",
+            "alt": "A cooking video side by side: an ad playing, a column of suggestions and the comments on the left; just the video under a slim bar on the right"
+          }
+        ]
+      },
+      {
+        "title": "Pinned apps, one tab each",
+        "text": "Small circles on the edge of every page jump to Messenger, WhatsApp, YouTube or anything you add, in whatever window its tab is in, with unread counts as a badge. Open a site you already have open and you're taken to that tab instead.",
+        "details": [
+          "⌥1 to ⌥4 jump to your first four apps from the keyboard",
+          "Bring here moves every app tab into the window you're in",
+          "An entry can be a site and a path, so each of your projects keeps its own tab"
+        ]
+      },
+      {
+        "title": "Your time",
+        "text": "See where your browsing time goes, with YouTube split into Shorts, watching and browsing. Set gentle daily limits, and time reminders like bedtime that show a full-screen clock.",
+        "details": [
+          "Five weeks kept, only on this computer",
+          "Each snooze is shorter than the last",
+          "Dismissing takes a small challenge you pick: hold, type a phrase, wait, or a quick sum"
+        ]
+      }
+    ],
+    "nerdy": {
+      "text": "A Manifest V3 Chrome extension in plain JavaScript, with no build step and no servers of its own. Nothing leaves your computer except the requests a feature needs.",
+      "details": [
+        "Ad networks are blocked with declarativeNetRequest rules, before a request leaves the browser",
+        "On YouTube it removes the ad list from the player's data before the video starts",
+        "Test pages in dev/ run each script without installing the extension"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Chrome, Edge, Brave and Arc"
+        ],
+        [
+          "Built with",
+          "Plain JavaScript, Manifest V3"
+        ],
+        [
+          "Saves to",
+          "Your Chrome profile"
+        ],
+        [
+          "Installs",
+          "From a ZIP, in about two minutes"
+        ],
+        [
+          "Code",
+          "About 8,300 lines"
+        ]
+      ]
+    }
   }
 }

@@ -1,0 +1,82 @@
+{
+  "version": 3,
+  "name": "Browser Buddy",
+  "tagline": "A calmer, tidier web",
+  "pitch": "A Chrome extension that hides ads and pop-ups, turns YouTube into one calm search screen, and keeps your everyday sites to one tab each.",
+  "accent": "#c04a7e",
+  "status": "Version 1.0",
+  "problem": "Recipes buried under ads, and a quick YouTube search that turns into an hour.",
+  "stats": [
+    {
+      "value": "4",
+      "label": "YouTube results at a time, not an endless feed"
+    },
+    {
+      "value": "5",
+      "label": "themes, from soft pink to Retro"
+    },
+    {
+      "value": "0",
+      "label": "servers, accounts or analytics"
+    }
+  ],
+  "features": [
+    {
+      "title": "Ads, hidden",
+      "text": "Ad networks are blocked before they load; the gaps become a quiet note, or vanish.",
+      "details": [
+        "Google's sponsored results move below the real ones",
+        "Pause it on any site from the toolbar"
+      ],
+      "screen": {
+        "src": "weather.jpg",
+        "alt": "A weather site side by side: video and display ads on the left, soft pink notes saying the ad was tidied away on the right"
+      }
+    },
+    {
+      "title": "Pop-ups, tucked away",
+      "text": "Cookie banners and newsletter boxes slide into a side dock instead of covering the page.",
+      "details": [
+        "Show brings one back if you wanted it",
+        "Windows opened without a click are cancelled"
+      ],
+      "screen": {
+        "src": "news.jpg",
+        "alt": "A news site side by side: a cookie banner and an edition pop-up over the story on the left, the story alone on the right"
+      }
+    },
+    {
+      "title": "YouTube Focus",
+      "text": "YouTube's home and search become one calm screen: a search bar and four results at a time.",
+      "details": [
+        "Or a video roulette with a few spins an hour",
+        "Videos play alone, with no comments or Up next"
+      ],
+      "screen": {
+        "src": "ytsearch.jpg",
+        "alt": "YouTube search results for fresh pasta side by side: sponsored videos and Shorts on the left, four plain results on a calm pink screen on the right"
+      }
+    },
+    {
+      "title": "Pinned apps, one tab each",
+      "text": "Circles on every page jump to your Messenger, WhatsApp or YouTube tab, in any window.",
+      "details": [
+        "Open a site you already have open and you're taken to that tab",
+        "Gentle daily limits and bedtime reminders"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "src": "recipe.jpg",
+      "alt": "The same chocolate chip cookie recipe side by side: a banner ad, a tall phone ad and a video ad over the photo on the left; just the recipe on the right",
+      "caption": "The same recipe, without and with Browser Buddy"
+    }
+  ],
+  "facts": {
+    "worksOn": "Chrome, Edge, Brave and Arc on desktop",
+    "data": "In your Chrome profile",
+    "builtWith": "Plain JS, Manifest V3",
+    "started": "Oct 2026"
+  }
+}
