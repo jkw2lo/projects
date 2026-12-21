@@ -40,8 +40,8 @@
 <h2>Projects that use AI</h2>
 <ul><li><b>Writers Blocks:</b> Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.</li>
 <li><b>Value Maxxing:</b> Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.</li>
-<li><b>Background Studio:</b> A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.</li>
 <li><b>Shop OS:</b> Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.</li>
+<li><b>Background Studio:</b> A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.</li>
 <li><b>Magpie:</b> Optional: with the user's own Anthropic API key, Claude reads each saved page and fills in the title, price, a short summary and the specs that matter for that kind of thing.</li></ul>
 <h2>Featured projects</h2>
 <article><h3>Nihongo Quest</h3>
@@ -71,6 +71,13 @@
 <p>How it's built: One self-contained HTML file that runs as a Claude artifact: it does the research, checks the answer and draws the report.</p>
 <p><a href="https://jkw2lo.github.io/value-maxxing/">Open the app</a> · <a href="https://github.com/jkw2lo/value-maxxing">Source</a></p></article>
 <h2>More projects</h2>
+<article><h3>Shop OS</h3>
+<p><b>The back of house for coffee shops.</b> Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.</p>
+<p>Why it exists: To help a friend run her one-person coffee shop with as little friction as possible.</p>
+<ul><li>Recipes with costing. Sizes, sub-recipes and allergens, with cost and margin per size.</li><li>Stock that orders itself. It works out what's on hand, then drafts the orders for anything running low.</li><li>Today, on any screen. Only what needs doing: late checklists, low stock and orders due.</li><li>Menus and boards. Seasonal menus go live by date, and the TV menu board follows.</li></ul>
+<p>How it uses AI: Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.</p>
+<p>How it's built: A full-stack app with a real database, plus an offline edition that runs the same screens on one tablet with no server at all.</p>
+<p><a href="https://jkw2lo.github.io/shop-os-offline/">Open the app</a> · <a href="https://github.com/jkw2lo/coffee-shop-os">Source</a></p></article>
 <article><h3>Browser Buddy</h3>
 <p><b>A calmer and tidier web experience.</b> A Chrome extension that hides ads and pop-ups, YouTube focus mode, and pinned tabs always one click away.</p>
 <p>Why it exists: Ads on every page, the same site open in five tabs, and YouTube searches that turn into an hour.</p>
@@ -90,13 +97,6 @@
 <p>How it uses AI: A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.</p>
 <p>How it's built: Open-source AI models running entirely on a Mac, behind a local web page: a choice of four for cutting out, and CLIP for sorting and search.</p>
 <p><a href="https://jkw2lo.github.io/background_studio/">Open the app</a> · <a href="https://github.com/jkw2lo/background_studio">Source</a></p></article>
-<article><h3>Shop OS</h3>
-<p><b>The back of house for coffee shops.</b> Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.</p>
-<p>Why it exists: To help a friend run her one-person coffee shop with as little friction as possible.</p>
-<ul><li>Recipes with costing. Sizes, sub-recipes and allergens, with cost and margin per size.</li><li>Stock that orders itself. It works out what's on hand, then drafts the orders for anything running low.</li><li>Today, on any screen. Only what needs doing: late checklists, low stock and orders due.</li><li>Menus and boards. Seasonal menus go live by date, and the TV menu board follows.</li></ul>
-<p>How it uses AI: Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.</p>
-<p>How it's built: A full-stack app with a real database, plus an offline edition that runs the same screens on one tablet with no server at all.</p>
-<p><a href="https://jkw2lo.github.io/shop-os-offline/">Open the app</a> · <a href="https://github.com/jkw2lo/coffee-shop-os">Source</a></p></article>
 <article><h3>Trip Board</h3>
 <p><b>Plan trips day by day.</b> A trip planner to replace the spreadsheet: drag days, places and hotels around, and pin what's certain.</p>
 <p>Why it exists: No more trips planned in spreadsheets, easily rearrange days.</p>

@@ -12,8 +12,8 @@ Designed and built by Jennifer Lo, applied AI and analytics leader. There are 23
 
 - **Writers Blocks:** Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.
 - **Value Maxxing:** Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.
-- **Background Studio:** A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.
 - **Shop OS:** Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.
+- **Background Studio:** A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.
 - **Magpie:** Optional: with the user's own Anthropic API key, Claude reads each saved page and fills in the title, price, a short summary and the specs that matter for that kind of thing.
 
 ## Featured projects
@@ -244,6 +244,59 @@ How it's built: One self-contained HTML file that runs as a Claude artifact: it 
 
 ## More projects
 
+### Shop OS
+
+The back of house for coffee shops. Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.
+
+- Why it exists: To help a friend run her one-person coffee shop with as little friction as possible.
+- Area: Planning
+- How it uses AI: Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.
+- App: https://jkw2lo.github.io/shop-os-offline/
+- Source: https://github.com/jkw2lo/coffee-shop-os
+- On the portfolio: https://jkw2lo.github.io/projects/#shop-os
+- In numbers: 5 roles, from owner to barista; 2 languages: English and Simplified Chinese; 9 features to switch on as the shop needs them
+
+Features:
+
+- **Recipes with costing:** Sizes, sub-recipes and allergens, with cost and margin per size.
+  - Syrups and cold brew nest inside drinks
+  - Version history with a note on every save
+  - About 20 starter café recipes to begin with
+- **Stock that orders itself:** It works out what's on hand, then drafts the orders for anything running low.
+  - Counts, deliveries, waste and sales all feed the estimate
+  - Orders follow each vendor's days, cutoffs and minimums
+  - Compares what was used with what should have been
+- **Today, on any screen:** Only what needs doing: late checklists, low stock and orders due.
+  - Readings with −/+ nudges and same as last
+  - Every screen in Simplified Chinese, per person
+- **Menus and boards:** Seasonal menus go live by date, and the TV menu board follows.
+  - Board names for customers, recipe names for staff
+  - Sold out in one tap from the bar
+  - Logo, cups and signs come from one brand kit
+
+Procedures that run the shop:
+
+- **Write it down once:** Every routine becomes a numbered procedure with photos, warnings and its past versions, so how things are done doesn't live in one person's head.
+  - Steps that mention a wait get a timer suggested
+- **Follow it with your hands full:** Step through shows one big step at a time, full screen. Tap anywhere to tick it off, and timers keep running and chime while you carry on.
+  - The screen stays awake until you're done
+- **Tied to the daily checklist:** Each item on a checklist can link to the procedure behind it, so nobody has to guess. A reading that's out of range needs a fix written down before anyone signs off.
+  - Readings are kept as a food safety log for inspectors
+- **Know who's trained on what:** Procedures build into training paths. Trainees mark what they've learned, someone signs off on what they've watched, and a changed procedure asks the team to confirm they've read it.
+  - A skills matrix shows the whole team at a glance
+
+How it's built: A full-stack app with a real database, plus an offline edition that runs the same screens on one tablet with no server at all.
+
+- Who can see and change what is checked on the server for every page and action
+- Recipe costs roll up through sub-recipes to any depth, with protection against loops
+- A test fails if any text on screen is missing its Chinese translation
+- Runs on: iPad, phone and desktop
+- Built with: Next.js, React and TypeScript
+- Saves to: SQLite, or the tablet itself
+- Languages: English and Simplified Chinese
+- Offline: Yes, in the offline edition
+- Code: About 43,000 lines
+
 ### Browser Buddy
 
 A calmer and tidier web experience. A Chrome extension that hides ads and pop-ups, YouTube focus mode, and pinned tabs always one click away.
@@ -385,59 +438,6 @@ How it's built: Open-source AI models running entirely on a Mac, behind a local 
 - Saves to: Your Mac, never uploaded
 - Offline: Yes, after setup
 - Code: About 12,000 lines
-
-### Shop OS
-
-The back of house for coffee shops. Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.
-
-- Why it exists: To help a friend run her one-person coffee shop with as little friction as possible.
-- Area: Planning
-- How it uses AI: Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.
-- App: https://jkw2lo.github.io/shop-os-offline/
-- Source: https://github.com/jkw2lo/coffee-shop-os
-- On the portfolio: https://jkw2lo.github.io/projects/#shop-os
-- In numbers: 5 roles, from owner to barista; 2 languages: English and Simplified Chinese; 9 features to switch on as the shop needs them
-
-Features:
-
-- **Recipes with costing:** Sizes, sub-recipes and allergens, with cost and margin per size.
-  - Syrups and cold brew nest inside drinks
-  - Version history with a note on every save
-  - About 20 starter café recipes to begin with
-- **Stock that orders itself:** It works out what's on hand, then drafts the orders for anything running low.
-  - Counts, deliveries, waste and sales all feed the estimate
-  - Orders follow each vendor's days, cutoffs and minimums
-  - Compares what was used with what should have been
-- **Today, on any screen:** Only what needs doing: late checklists, low stock and orders due.
-  - Readings with −/+ nudges and same as last
-  - Every screen in Simplified Chinese, per person
-- **Menus and boards:** Seasonal menus go live by date, and the TV menu board follows.
-  - Board names for customers, recipe names for staff
-  - Sold out in one tap from the bar
-  - Logo, cups and signs come from one brand kit
-
-Procedures that run the shop:
-
-- **Write it down once:** Every routine becomes a numbered procedure with photos, warnings and its past versions, so how things are done doesn't live in one person's head.
-  - Steps that mention a wait get a timer suggested
-- **Follow it with your hands full:** Step through shows one big step at a time, full screen. Tap anywhere to tick it off, and timers keep running and chime while you carry on.
-  - The screen stays awake until you're done
-- **Tied to the daily checklist:** Each item on a checklist can link to the procedure behind it, so nobody has to guess. A reading that's out of range needs a fix written down before anyone signs off.
-  - Readings are kept as a food safety log for inspectors
-- **Know who's trained on what:** Procedures build into training paths. Trainees mark what they've learned, someone signs off on what they've watched, and a changed procedure asks the team to confirm they've read it.
-  - A skills matrix shows the whole team at a glance
-
-How it's built: A full-stack app with a real database, plus an offline edition that runs the same screens on one tablet with no server at all.
-
-- Who can see and change what is checked on the server for every page and action
-- Recipe costs roll up through sub-recipes to any depth, with protection against loops
-- A test fails if any text on screen is missing its Chinese translation
-- Runs on: iPad, phone and desktop
-- Built with: Next.js, React and TypeScript
-- Saves to: SQLite, or the tablet itself
-- Languages: English and Simplified Chinese
-- Offline: Yes, in the offline edition
-- Code: About 43,000 lines
 
 ### Trip Board
 
