@@ -32,6 +32,7 @@ A project that doesn't have a Pages site (a Chrome extension, a Mac app, a priva
 - `showcase`: a wall of what it can make: `{ "title", "groups": [{ "title", "text", "cols", "items": [{ "image", "label" }] }] }`. Each group is one row of `cols` that scrolls sideways. Photobook Studio's templates and stickers, made with the app's own code from its sample trip.
 - `notes`: how it was designed: `{ "title", "items": [{ "title", "text", "details", "image", "alt", "wide" }] }`. The picture is a phone screen beside the text, or with `"wide": true` a 16:10 one above it. The featured projects have their design challenges here. `steps` is a second section like it, for how something works (Value Maxxing).
 - `nerdy`: the nerdy details, a few lines beside a spec sheet: `{ "text", "details", "specs": [["Built with", "…"]] }`. Every project has one.
+- `earlier`: the version before this one, when it has a page here too: `{ "repo", "title", "text", "button", "open" }` (the last two name its buttons). Shown as a box after the nerdy details, with buttons to that page and its app. The earlier project keeps its page and address, but is left out of the grid, the filters and Previous / Next, and its Back link goes to the newer one (Trip Planner and Trip Board).
 - `ai`: a sentence or two on how the project uses AI, for the plain-text version of the site. Only on the ones that do.
 
 Their pictures live in `stage/<project>/`, with the `shots.json` that made them where there is one.
@@ -73,7 +74,9 @@ The **Download PDF** button serves `resume.pdf`, which is the same page printed:
 
 **Open the app** links add `?from=portfolio`. An app that has `demo-welcome.js` then offers a visitor with nothing saved two ways in: **See the demo** (the app filled with sample data, so nothing is locked and there's no setup) or **Start fresh**. While the demo is in use, a small banner offers Start fresh. Anyone arriving another way never sees it.
 
-`tools/demo-welcome.js` is the master copy; each app keeps its own copy and supplies its sample and how to clear it (see the comment at the top of the file). An app can also give a `tour`: a few steps, each going to a screen and lighting up one part with a sentence about it, run right after the demo loads. So far: Nihongo Quest, Hanzi Quest, Cantonese Quest, Writers Blocks, Trip Board and UI Field Guide, all with walk-throughs.
+`tools/demo-welcome.js` is the master copy; each app keeps its own copy and supplies its sample and how to clear it (see the comment at the top of the file). An app can also give a `tour`: a few steps, each going to a screen and lighting up one part with a sentence about it, run right after the demo loads. So far: Nihongo Quest, Hanzi Quest, Cantonese Quest, Writers Blocks, Trip Board, Trip Planner and UI Field Guide, all with walk-throughs.
+
+**Trip Planner's app is served from here**, in `trip-planner/`, because its own repo (`trip_planner_v2`) is private. Don't edit that copy: run `node tools/trip-planner.mjs`, which remakes it from `../trip_planner_v2/Trip Board V2.html` and adds the demo. Run it again whenever that app changes.
 
 **[DEMO.md](DEMO.md) is the style guide**: when the overlay shows, what the demo should be, the shape and wording of a walk-through (with limits), and the steps for adding it to another app. Follow it so every project's welcome looks and reads the same.
 

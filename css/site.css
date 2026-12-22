@@ -581,3 +581,10 @@ body.editing .nudge { display: none; }
 .specs dt { color: var(--muted); }
 .specs dd { margin: 0; color: var(--ink); }
 @media (max-width: 479px) { .specs { padding: 6px 18px; } .specs > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* the version before this one: a way back to its page */
+.p-earlier { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 44px; align-items: center; margin-top: 56px; padding: 28px 32px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
+.p-earlier h2 { font: 500 clamp(1.4rem, 1.2rem + 0.6vw, 1.7rem)/1.15 var(--serif); }
+.p-earlier p { margin-top: 10px; max-width: 62ch; color: var(--ink-2); }
+.p-earlier .p-actions { margin-top: 0; }
+@media (max-width: 859px) { .p-earlier { grid-template-columns: minmax(0, 1fr); padding: 22px; } }

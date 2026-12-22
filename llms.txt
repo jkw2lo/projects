@@ -2,7 +2,7 @@
 
 > Precise, personalized, purpose-built projects. I design and build web apps for me to actually use or to learn from. Each one started with a problem or touchpoint, is intuitively designed with low-lift onboarding, and gets tested in my day-to-day.
 
-Designed and built by Jennifer Lo, applied AI and analytics leader. There are 23 projects here, and 5 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
+Designed and built by Jennifer Lo, applied AI and analytics leader. There are 23 projects here, and 6 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
 
 - Resume (PDF): https://jkw2lo.github.io/projects/resume.pdf
 - LinkedIn: https://linkedin.com/in/jenniferkwlo
@@ -14,6 +14,7 @@ Designed and built by Jennifer Lo, applied AI and analytics leader. There are 23
 - **Value Maxxing:** Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.
 - **Shop OS:** Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.
 - **Background Studio:** A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.
+- **Trip Planner:** Claude writes itineraries around your dates and tastes, fills gaps, writes guides for cities it doesn't have, reads bookings and gives the finished trip a second look.
 - **Magpie:** Optional: with the user's own Anthropic API key, Claude reads each saved page and fills in the title, price, a short summary and the specs that matter for that kind of thing.
 
 ## Featured projects
@@ -439,10 +440,62 @@ How it's built: Open-source AI models running entirely on a Mac, behind a local 
 - Offline: Yes, after setup
 - Code: About 12,000 lines
 
+### Trip Planner
+
+Plan a trip, step by step. Answer a few questions, pick an itinerary, then drag it into shape. Claude helps, and it still plans without it.
+
+- Why it exists: A blank board is hard to start, so you start with a plan to change.
+- Area: Planning
+- How it uses AI: Claude writes itineraries around your dates and tastes, fills gaps, writes guides for cities it doesn't have, reads bookings and gives the finished trip a second look.
+- App: https://jkw2lo.github.io/projects/trip-planner/
+- Runs as: In the browser, or inside Claude
+- On the portfolio: https://jkw2lo.github.io/projects/#trip-planner
+- In numbers: 3 ready-made itineraries to start from; 292 places with their usual opening hours; 10 full city guides built in
+
+Features:
+
+- **Start from a plan:** Setup asks one question at a time: when, where, what you like and who's coming. Then it lays out whole itineraries to choose from, and the one you pick goes on the board to change as you like.
+  - Three ready-made plans from the built-in guides, and up to three more written by Claude
+  - Your must-dos are worked into the plans, and it says if any won't fit
+  - Allows for short walks, slow mornings, young children or a tight budget
+- **Catches what's shut:** Check the trip reads the whole board and lists what to fix, from a museum that's closed that day to a night with no bed. Where it can, it offers a fix or adds the booking to your to-dos.
+  - Usual opening hours for 292 places in 50 cities
+  - Offers a swap with a stop that's open instead
+  - Claude can look up the exact dates and give a second opinion
+- **By the hour, person by person:** Open any day out into half hours and drag stops to a time. Add the people coming, and the group can split up for an afternoon and meet again for dinner.
+  - Tap an initial to say who's going
+  - Points out overlaps, tight journeys and anyone left with nothing to do
+  - Leave the other days as morning, afternoon and evening
+- **Vote on it together:** Share a trip and the people you invite can say yes or skip to each stop, and suggest their own. You decide what goes on the board.
+  - Notes, flights, hotels and costs stay private
+  - A stop most people would skip can go to the waiting list
+  - Works in the version inside Claude, not the copy you can open here
+- **Your day, on your phone:** While you're away, Today is a calendar day with a line for now: what's on, what's next and when to leave for it.
+  - Directions in Google Maps for any stop, or a route for the whole day
+  - Tonight's hotel is at the top
+  - Tap a stop for its hours, booking and notes
+- **Am I seeing enough?:** The coverage maps from the first version, redrawn. Each city shows every day's stops, by name, on one map.
+  - Pick a day to see its route in order
+  - Says when two days are in the same streets
+  - Day trips are arrows at the edge, so the city stays readable
+
+How it's built: It's still one HTML file, built on top of the first version, and now it runs inside Claude. Nothing Claude suggests goes on the board until you say so.
+
+- Claude's suggestions are checked before you see them: real dates, free slots, places in the right city
+- The copy you can open here runs without Claude, on the built-in planner and guides
+- Trips are saved to your Claude account, so they follow you between devices
+- The first version's tests run against this one too
+- Runs on: Phone and desktop
+- Built with: One HTML file, no framework
+- AI: Claude, through the page itself
+- Saves to: Your Claude account, or the browser
+- Code: About 14,700 lines
+
 ### Trip Board
 
 Plan trips day by day. A trip planner to replace the spreadsheet: drag days, places and hotels around, and pin what's certain.
 
+- The earlier version of Trip Planner
 - Why it exists: No more trips planned in spreadsheets, easily rearrange days.
 - Area: Planning
 - App: https://jkw2lo.github.io/trip_planner/

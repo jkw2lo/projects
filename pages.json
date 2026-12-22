@@ -601,6 +601,153 @@
       }
     ]
   },
+  "trip_planner_v2": {
+    "slides": [
+      {
+        "src": "local/trip_planner_v2/routes.jpg",
+        "alt": "Setup: three itineraries for a week in Tokyo and Kyoto, each listed day by day"
+      },
+      {
+        "src": "local/trip_planner_v2/coverage.jpg",
+        "alt": "Coverage: four days in Beijing on one map, with a note that two of them are in the same streets"
+      }
+    ],
+    "features": [
+      {
+        "title": "Start from a plan",
+        "text": "Setup asks one question at a time: when, where, what you like and who's coming. Then it lays out whole itineraries to choose from, and the one you pick goes on the board to change as you like.",
+        "details": [
+          "Three ready-made plans from the built-in guides, and up to three more written by Claude",
+          "Your must-dos are worked into the plans, and it says if any won't fit",
+          "Allows for short walks, slow mornings, young children or a tight budget"
+        ],
+        "media": [
+          {
+            "src": "local/trip_planner_v2/routes.jpg",
+            "alt": "Pick the one closest to your trip: The unmissables, Eat your way round and Room to breathe, each with its stops for seven days in Tokyo and Kyoto"
+          }
+        ]
+      },
+      {
+        "title": "Catches what's shut",
+        "text": "Check the trip reads the whole board and lists what to fix, from a museum that's closed that day to a night with no bed. Where it can, it offers a fix or adds the booking to your to-dos.",
+        "details": [
+          "Usual opening hours for 292 places in 50 cities",
+          "Offers a swap with a stop that's open instead",
+          "Claude can look up the exact dates and give a second opinion"
+        ],
+        "media": [
+          {
+            "src": "local/trip_planner_v2/check.png",
+            "alt": "Trip check: the Forbidden City is closed on Mondays, with a button to swap it with the Ming Tombs on Sunday, and a reminder to book timed tickets"
+          }
+        ]
+      },
+      {
+        "title": "By the hour, person by person",
+        "text": "Open any day out into half hours and drag stops to a time. Add the people coming, and the group can split up for an afternoon and meet again for dinner.",
+        "details": [
+          "Tap an initial to say who's going",
+          "Points out overlaps, tight journeys and anyone left with nothing to do",
+          "Leave the other days as morning, afternoon and evening"
+        ],
+        "media": [
+          {
+            "src": "local/trip_planner_v2/hours.png",
+            "alt": "A Monday in Beijing by the hour: everyone at the Temple of Heaven and lunch, then two people at 798 Art District while the third is at a flea market"
+          }
+        ]
+      },
+      {
+        "title": "Vote on it together",
+        "text": "Share a trip and the people you invite can say yes or skip to each stop, and suggest their own. You decide what goes on the board.",
+        "details": [
+          "Notes, flights, hotels and costs stay private",
+          "A stop most people would skip can go to the waiting list",
+          "Works in the version inside Claude, not the copy you can open here"
+        ],
+        "media": [
+          {
+            "src": "local/trip_planner_v2/votes.png",
+            "alt": "A shared trip to Tokyo and Kyoto, each stop with Yes and Skip counts and the names of who voted"
+          }
+        ]
+      },
+      {
+        "title": "Your day, on your phone",
+        "text": "While you're away, Today is a calendar day with a line for now: what's on, what's next and when to leave for it.",
+        "details": [
+          "Directions in Google Maps for any stop, or a route for the whole day",
+          "Tonight's hotel is at the top",
+          "Tap a stop for its hours, booking and notes"
+        ],
+        "media": [
+          {
+            "images": [
+              "local/trip_planner_v2/today-top.png",
+              "local/trip_planner_v2/today.png",
+              "local/trip_planner_v2/event.png"
+            ],
+            "alt": "Three phone screens: Saturday in Beijing with tonight's hotel, the afternoon with a line at the current time, and the details of a stop with a Directions button"
+          }
+        ]
+      },
+      {
+        "title": "Am I seeing enough?",
+        "text": "The coverage maps from the first version, redrawn. Each city shows every day's stops, by name, on one map.",
+        "details": [
+          "Pick a day to see its route in order",
+          "Says when two days are in the same streets",
+          "Day trips are arrows at the edge, so the city stays readable"
+        ],
+        "media": [
+          {
+            "src": "local/trip_planner_v2/coverage.jpg",
+            "alt": "Beijing's coverage map: thirteen named stops coloured by day, with arrows pointing to the Great Wall and the Ming Tombs"
+          }
+        ]
+      }
+    ],
+    "nerdy": {
+      "text": "It's still one HTML file, built on top of the first version, and now it runs inside Claude. Nothing Claude suggests goes on the board until you say so.",
+      "details": [
+        "Claude's suggestions are checked before you see them: real dates, free slots, places in the right city",
+        "The copy you can open here runs without Claude, on the built-in planner and guides",
+        "Trips are saved to your Claude account, so they follow you between devices",
+        "The first version's tests run against this one too"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Phone and desktop"
+        ],
+        [
+          "Built with",
+          "One HTML file, no framework"
+        ],
+        [
+          "AI",
+          "Claude, through the page itself"
+        ],
+        [
+          "Saves to",
+          "Your Claude account, or the browser"
+        ],
+        [
+          "Code",
+          "About 14,700 lines"
+        ]
+      ]
+    },
+    "earlier": {
+      "repo": "trip_planner",
+      "title": "This is the second version",
+      "text": "The first version, Trip Board, was a board you filled in yourself: drag days, places and hotels around, and swipe through what to see. Its page is still here as it was, and the app still works.",
+      "button": "See version 1",
+      "open": "Open the version 1 app"
+    },
+    "ai": "Claude writes itineraries around your dates and tastes, fills gaps, writes guides for cities it doesn't have, reads bookings and gives the finished trip a second look."
+  },
   "trip_planner": {
     "slides": [
       {

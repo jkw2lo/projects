@@ -10,7 +10,7 @@
 
   "featured": ["learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "value-maxxing"],
 
-  "showFirst": ["coffee-shop-os", "browser-buddy", "groundwork_habits_tasks", "background_studio", "trip_planner", "recipe_book", "awl-gusset", "pyon_mart", "off-script", "ui_field_guide", "yearly_calendar", "loose_leaf_notes", "learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "value-maxxing"],
+  "showFirst": ["coffee-shop-os", "browser-buddy", "groundwork_habits_tasks", "background_studio", "trip_planner_v2", "recipe_book", "awl-gusset", "pyon_mart", "off-script", "ui_field_guide", "yearly_calendar", "loose_leaf_notes", "learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "value-maxxing"],
 
   "timeline": false,
 
@@ -52,6 +52,8 @@
       } },
     { "repo": "writers-blocks", "group": "making" },
     { "repo": "learn_japanese_nihongo_quest", "group": "learning" },
+    { "repo": "trip_planner_v2", "group": "planning", "local": "In the browser, or inside Claude",
+      "app": "https://jkw2lo.github.io/projects/trip-planner/" },
     { "repo": "trip_planner", "group": "planning" },
     { "repo": "notebook_portfolio", "group": "making" },
     { "repo": "room-to-breathe", "group": "games" },

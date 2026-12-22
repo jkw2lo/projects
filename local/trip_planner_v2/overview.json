@@ -1,0 +1,66 @@
+{
+  "version": 3,
+  "name": "Trip Planner",
+  "tagline": "Plan a trip, step by step",
+  "pitch": "Answer a few questions, pick an itinerary, then drag it into shape. Claude helps, and it still plans without it.",
+  "accent": "#1f5c4a",
+  "problem": "A blank board is hard to start, so you start with a plan to change.",
+  "stats": [
+    {
+      "value": "3",
+      "label": "ready-made itineraries to start from"
+    },
+    {
+      "value": "292",
+      "label": "places with their usual opening hours"
+    },
+    {
+      "value": "10",
+      "label": "full city guides built in"
+    }
+  ],
+  "features": [
+    {
+      "title": "Start from a plan",
+      "text": "A few questions, then itineraries fitted to your dates and pace.",
+      "details": [
+        "Your must-dos are worked into every one"
+      ],
+      "screen": {
+        "src": "routes.jpg",
+        "alt": "Three ready-made itineraries for Tokyo and Kyoto"
+      }
+    },
+    {
+      "title": "Catches what's shut",
+      "text": "The trip check finds closed days, clashes and missing bookings.",
+      "details": [
+        "Suggests a swap that works"
+      ],
+      "screen": {
+        "src": "check.png",
+        "alt": "The trip check: the Forbidden City is closed that day"
+      }
+    },
+    {
+      "title": "Plan it together",
+      "text": "Friends vote on each stop, and a group can split up for an afternoon."
+    },
+    {
+      "title": "Your day on your phone",
+      "text": "Today shows what's on now, what's next and directions there."
+    }
+  ],
+  "screens": [
+    {
+      "src": "desktop.png",
+      "alt": "Trip Planner's calendar for an eight-day sample trip from Beijing to Shanghai, with a bar across the top saying what to do next and how much is planned"
+    }
+  ],
+  "facts": {
+    "worksOn": "Phone and desktop",
+    "data": "Browser or Claude account",
+    "builtWith": "One HTML file and Claude",
+    "started": "Dec 2026"
+  }
+}

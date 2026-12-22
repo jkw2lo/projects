@@ -16,7 +16,7 @@ a copy and supplies only what's its own: the words, the sample, how to clear it,
 steps. Look and behaviour live in the file, never in an app.
 
 Done so far: **Nihongo Quest**, **Hanzi Quest**, **Cantonese Quest**, **Writers Blocks** and
-**Photobook Studio** (all four); **Trip Board** and **UI Field Guide** (choice, demo and
+**Photobook Studio** (all four); **Trip Board**, **Trip Planner** and **UI Field Guide** (choice, demo and
 walk-through; their samples mark themselves, so no banner).
 
 ## When it shows
@@ -161,6 +161,8 @@ The same as the overviews (`jens_launchpad/OVERVIEW.md`):
   set aside for the demo only, eight steps across its stages and views.
 - **Trip Board** (end of the main script in `Trip Board.html`): its own sample trip, no banner
   because the sample marks itself, and eight steps across the calendar, Discover and Coverage.
+- **Trip Planner** (`tools/trip-planner.mjs` here): the setup is added when the public copy is
+  made, so the app's own repo has none of it. Seven steps round its own sample trip.
 - **Hanzi Quest** and **Cantonese Quest** (`js/demo.js`): the learner from each app's
   `overview/shots.json`, wrapped in a function, and seven steps that follow its overview.
 - **UI Field Guide** (last script in `index.html`): an app that's never empty. The demo loads

@@ -130,6 +130,11 @@
   var pagesReady = fetch("pages.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; })
     .then(function (d) { pages = d || {}; }, function () {});
   var page = function (p) { return pages[p.repo] || {}; };
+  // a project that has a newer version keeps its page, reached from the newer one's ("earlier" in
+  // pages.json: { repo, title, text, button, open }) and left out of the lists of projects
+  var earlierOf = function (p) { var e = page(p).earlier; return e && e.repo !== p.repo && byRepo[e.repo] || null; };
+  var newerOf = function (p) { return all.filter(function (q) { return earlierOf(q) === p; })[0] || null; };
+  var current = function () { return all.filter(function (p) { return !newerOf(p); }); };
   fetch("site.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (s) {
     site = s;
     (s.groups || []).forEach(function (g) { groups[g.id] = g.label; });
@@ -338,7 +343,7 @@
   var featuredRepos = function () { return picked("featured"); };
   function ranked() {
     var first = picked("showFirst");
-    return first.map(function (r) { return byRepo[r]; }).filter(Boolean).concat(all.filter(function (p) { return first.indexOf(p.repo) < 0; }));
+    return first.map(function (r) { return byRepo[r]; }).filter(function (p) { return p && !newerOf(p); }).concat(current().filter(function (p) { return first.indexOf(p.repo) < 0; }));
   }
   // the grid: everything but the featured ones, which are already above it; the first few until "Show all"
   var FIRST = 9;
@@ -352,7 +357,7 @@
   }
   // edit mode: pick and order one of those lists; it waits in `pending` like any other change
   function picker(key) {
-    var on = picked(key), max = PICKS[key].max, rest = all.filter(function (p) { return on.indexOf(p.repo) < 0; });
+    var on = picked(key), max = PICKS[key].max, rest = current().filter(function (p) { return on.indexOf(p.repo) < 0; });
     var btn = function (act, i, label, off) {
       return '<button type="button" class="icon-btn" data-fp="' + act + '" data-fk="' + key + '" data-i="' + i + '" aria-label="' + label + '" title="' + label + '"' + (off ? " disabled" : "") + ">" + ICON[act] + "</button>";
     };
@@ -654,6 +659,15 @@
         return "<div><dt>" + esc(str(x && x[0], 30)) + "</dt><dd" + ed("@pages", at + "specs." + i + ".1") + ">" + esc(str(x && x[1], 60)) + "</dd></div>";
       }).join("") + "</dl></div></section>";
   }
+  // the version before this one, from pages.json's "earlier": its page here, and its app
+  function earlierSection(p) {
+    var e = page(p).earlier, old = earlierOf(p), at = p.repo + ".earlier.";
+    if (!old) return "";
+    return '<section class="p-earlier" aria-labelledby="earlierTitle"><div><h2 id="earlierTitle"' + ed("@pages", at + "title") + ">" + esc(str(e.title, 60)) + "</h2>" +
+      "<p" + ed("@pages", at + "text") + ">" + esc(str(e.text, 420)) + "</p></div>" +
+      '<div class="p-actions"><a class="btn solid" href="#' + old.slug + '">' + esc(str(e.button, 40) || "See the earlier version") + " " + ARROW + "</a>" +
+      (old.url ? '<a class="btn" href="' + esc(old.url) + '?from=portfolio" target="_blank" rel="noopener">' + esc(str(e.open, 40) || old.open) + " " + OUT + "</a>" : "") + "</div></section>";
+  }
   function examplesSection(p) {
     var e = p.examples;
     if (!e) return "";
@@ -699,7 +713,7 @@
   }
   function renderProject(p) {
     lastSlug = p.slug;
-    var d = p.d, order = tour(), i = order.indexOf(p);
+    var d = p.d, order = tour(), newer = newerOf(p), i = order.indexOf(newer || p); // an earlier version sits where its newer one does
     var prev = order[(i - 1 + order.length) % order.length], next = order[(i + 1) % order.length];
     document.title = p.name + " · " + brand();
     var problem = str(d.problem, 100) || (d.problem && str(d.problem.headline, 100)) || "";
@@ -722,7 +736,7 @@
         (str(o.x.text) ? "<p" + ed(from, o.at + ".text") + ">" + esc(str(o.x.text, long ? 420 : 100)) + "</p>" : "");
     };
     var html = '<div class="wrap"' + vars(p) + ">" +
-      '<a class="back" href="./#work">' + BACK + "Projects</a>" +
+      (newer ? '<a class="back" href="#' + newer.slug + '">' + BACK + esc(newer.name) + "</a>" : '<a class="back" href="./#work">' + BACK + "Projects</a>") +
       '<section class="p-hero"><div>' +
         "<h1>" + esc(p.name) + "</h1>" +
         (str(d.tagline) ? '<p class="tagline"' + ed(p.repo, "tagline") + ">" + esc(str(d.tagline, 60)) + "</p>" : "") +
@@ -760,7 +774,7 @@
       flush();
       html += "</section>";
     }
-    html += showcaseSection(p) + notesSection(p, "notes") + notesSection(p, "steps") + nerdySection(p) + examplesSection(p);
+    html += showcaseSection(p) + notesSection(p, "notes") + notesSection(p, "steps") + nerdySection(p) + earlierSection(p) + examplesSection(p);
     if (all.length > 1) {
       // at the edges of the window, wherever you've scrolled to
       var side = function (q, cls, word, path) {
@@ -1085,7 +1099,7 @@
       }).join("") + "</section>";
     }
     html += '<section class="r-sec no-print"><h2>Selected projects</h2><p class="r-note">Everything here was designed and built by me. ' +
-      '<a href="' + HOME + '">See all ' + all.length + " projects</a>.</p><ul class=\"r-projects\">" +
+      '<a href="' + HOME + '">See all ' + current().length + " projects</a>.</p><ul class=\"r-projects\">" +
       featuredRepos().map(function (repo) { return byRepo[repo]; }).filter(Boolean).map(function (p) {
         return '<li><a href="' + HOME + "#" + p.slug + '"' + vars(p) + "><b>" + esc(p.name) + "</b><span>" + esc(str(p.d.tagline, 60)) + "</span></a></li>";
       }).join("") + "</ul></section>";

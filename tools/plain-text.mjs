@@ -57,7 +57,7 @@ const all = await Promise.all(site.projects.map(async (entry) => {
     features: (list(page.features).length ? page.features : list(d.features)).slice(0, 6)
       .map((f) => ({ title: text(f.title), text: text(f.text), details: list(f.details).map(text) })),
     notes: [page.notes, page.steps].filter(Boolean), nerdy: page.nerdy, ai: text(page.ai),
-    app: entry.app || (entry.local ? "" : `https://jkw2lo.github.io/${entry.repo}/`),
+    earlier: page.earlier && page.earlier.repo, app: entry.app || (entry.local ? "" : `https://jkw2lo.github.io/${entry.repo}/`),
     source: entry.local && entry.source !== true ? "" : `https://github.com/jkw2lo/${entry.repo}`,
     page: HOME + "#" + slugify(name)
   };
@@ -66,7 +66,14 @@ const all = await Promise.all(site.projects.map(async (entry) => {
 // the order the site shows them in: the featured ones, then the ones picked to come first
 const named = (repos) => list(repos).map((r) => all.find((p) => p.repo === r)).filter(Boolean);
 const featured = named(site.featured);
-const rest = [...new Set([...named(site.showFirst), ...all])].filter((p) => !featured.includes(p));
+// an earlier version of another project ("earlier" in pages.json) goes right after the newer one
+const newer = (p) => all.find((q) => q.earlier === p.repo && q !== p);
+for (const p of all) if (newer(p)) p.versionOf = newer(p).name;
+const rest = [...new Set([...named(site.showFirst), ...all])].filter((p) => !featured.includes(p) && !p.versionOf);
+for (const p of all.filter((p) => p.versionOf)) {
+  const i = rest.indexOf(newer(p));
+  rest.splice(i < 0 ? rest.length : i + 1, 0, p);
+}
 const usesAi = [...featured, ...rest].filter((p) => p.ai);
 
 const headline = text(site.headline).replace(/\*/g, "");
@@ -82,6 +89,7 @@ function htmlProject(p) {
   return [
     `<article><h3>${esc(p.name)}</h3>`,
     `<p><b>${esc(dot(p.tagline))}</b> ${esc(p.pitch)}</p>`,
+    p.versionOf && `<p>The earlier version of ${esc(p.versionOf)}.</p>`,
     p.why && `<p>Why it exists: ${esc(p.why)}</p>`,
     p.features.length && `<ul>${p.features.map((f) => `<li>${esc(dot(f.title))} ${esc(f.text)}</li>`).join("")}</ul>`,
     p.ai && `<p>How it uses AI: ${esc(p.ai)}</p>`,
@@ -108,6 +116,7 @@ if (from < 0 || to < from) throw new Error("index.html is missing its plain-text
 // ---------- llms.txt ----------
 function mdProject(p) {
   const out = [`### ${p.name}`, "", `${dot(p.tagline)} ${p.pitch}`, ""];
+  if (p.versionOf) out.push(`- The earlier version of ${p.versionOf}`);
   if (p.why) out.push(`- Why it exists: ${p.why}`);
   if (p.group) out.push(`- Area: ${p.group}`);
   if (p.ai) out.push(`- How it uses AI: ${p.ai}`);
@@ -135,7 +144,7 @@ const when = (x) => [text(x.start), text(x.end)].filter(Boolean).join(" – ");
 const md = [
   `# ${site.brand || site.title}`, "",
   `> ${headline} ${text(site.intro)}`, "",
-  `${who} There are ${all.length} projects here, and ${usesAi.length} of them use AI. This is a plain-text copy of ${HOME}.`, "",
+  `${who} There are ${all.filter((p) => !p.versionOf).length} projects here, and ${usesAi.length} of them use AI. This is a plain-text copy of ${HOME}.`, "",
   `- Resume (PDF): ${HOME}resume.pdf`, ...links.map((l) => `- ${l.label}: ${l.url}`), `- GitHub: ${site.github}`, "",
   "## Projects that use AI", "", ...usesAi.map((p) => `- **${p.name}:** ${p.ai}`), "",
   "## Featured projects", "", featured.map(mdProject).join("\n\n"), "",
