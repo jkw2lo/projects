@@ -165,7 +165,7 @@
             links: list(entry.links, 3).map(function (l) {
               l = l || {};
               var at = function (k) { return safeUrl(str(l[k], 300), location.href); };
-              return { label: str(l.label, 40), url: at("url"), image: at("image"), note: str(l.note, 200), alt: str(l.alt, 300), button: str(l.button, 40) };
+              return { label: str(l.label, 40), url: at("url"), image: at("image"), note: str(l.note, 200), alt: str(l.alt, 300), button: str(l.button, 40), setup: setupOf(l.setup) };
             })
               .filter(function (l) { return l.label && l.url; }),
             examples: examples(entry.examples),
@@ -679,8 +679,45 @@
           (l.note ? "<span>" + esc(l.note) + "</span>" : "") + "</a></li>";
       }).join("") + "</ul></section>";
   }
+  // a download that needs setting up: the button starts it and opens these steps
+  function setupOf(s) {
+    var steps = list(s && s.steps, 7).map(function (x) { return { title: str(x && x.title, 60), text: str(x && x.text, 240), copy: str(x && x.copy, 80) }; })
+      .filter(function (x) { return x.title; });
+    return steps.length ? { title: str(s.title, 60), needs: str(s.needs, 160), steps: steps } : null;
+  }
+  function setupDialog(p, l) {
+    // the download is no use on a phone, so there it waits to be asked for
+    var phone = matchMedia("(hover: none) and (pointer: coarse)").matches, s = l.setup;
+    var el = document.createElement("dialog");
+    el.className = "setup";
+    el.setAttribute("aria-labelledby", "setupTitle");
+    el.innerHTML = '<h2 id="setupTitle" tabindex="-1" autofocus>' + esc(s.title || l.label) + "</h2>" +
+      '<p class="setup-lead">' + (phone ? esc(s.needs) + " Open this page there, or " : "Your download is starting. If it doesn’t, ") +
+        '<a href="' + esc(l.url) + '" download>' + (phone ? "download it anyway" : "download it again") + "</a>.</p>" +
+      "<ol>" + s.steps.map(function (x) {
+        return "<li><b>" + esc(x.title) + "</b>" + (x.text ? "<span>" + esc(x.text) + "</span>" : "") +
+          (x.copy ? '<span class="email"><span class="email-at">' + esc(x.copy) + '</span><button type="button" data-copy aria-live="polite">Copy</button></span>' : "") + "</li>";
+      }).join("") + '</ol><div class="p-actions"><button type="button" class="btn accent">Done</button></div>';
+    ["--accent", "--on-accent"].forEach(function (k, i) { el.style.setProperty(k, i ? p.ink : p.accent); });
+    var leave = function () { el.close(); };
+    el.querySelector(".btn").addEventListener("click", leave);
+    el.addEventListener("click", function (e) { if (e.target === el) leave(); }); // outside it
+    window.addEventListener("hashchange", leave);
+    el.addEventListener("close", function () { window.removeEventListener("hashchange", leave); el.remove(); });
+    document.body.appendChild(el);
+    el.showModal();
+    return phone;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-setup]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var p = byRepo[a.dataset.setup], l = p && p.links[+a.dataset.link];
+    if (l && l.setup && setupDialog(p, l)) e.preventDefault(); // otherwise the link downloads the file as usual
+  });
+  var DOWN = svg('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>');
   function extraLinks(p) {
-    return p.links.map(function (l) {
+    return p.links.map(function (l, i) {
+      if (l.setup) return '<a class="btn" href="' + esc(l.url) + '" download data-setup="' + esc(p.repo) + '" data-link="' + i + '">' + DOWN + esc(l.label) + "</a>";
       return l.image ? '<a class="btn" href="#' + outputSlug(p, l) + '">' + esc(l.label) + " " + OUT + "</a>"
         : '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + OUT + "</a>";
     }).join("");
