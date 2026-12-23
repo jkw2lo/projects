@@ -493,6 +493,7 @@ Plan a trip, step by step. Answer a few questions, pick an itinerary, then drag 
 - App: https://jkw2lo.github.io/projects/trip-planner/
 - About the demo: The demo runs without Claude, so voting and Claude’s suggestions are off. The full version has both and runs in your own Claude account.
 - Runs as: In the browser, or inside Claude
+- Source: https://github.com/jkw2lo/projects/tree/main/trip-planner
 - On the portfolio: https://jkw2lo.github.io/projects/#trip-planner
 - In numbers: 3 ready-made itineraries to start from; 292 places with their usual opening hours; 10 full city guides built in
 

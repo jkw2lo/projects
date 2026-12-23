@@ -58,7 +58,7 @@ const all = await Promise.all(site.projects.map(async (entry) => {
       .map((f) => ({ title: text(f.title), text: text(f.text), details: list(f.details).map(text) })),
     notes: [page.notes, page.steps].filter(Boolean), nerdy: page.nerdy, ai: text(page.ai),
     earlier: page.earlier && page.earlier.repo, app: entry.app || (entry.local ? "" : `https://jkw2lo.github.io/${entry.repo}/`),
-    source: entry.local && entry.source !== true ? "" : `https://github.com/jkw2lo/${entry.repo}`,
+    source: typeof entry.source === "string" ? entry.source : entry.local && entry.source !== true ? "" : `https://github.com/jkw2lo/${entry.repo}`,
     page: HOME + "#" + slugify(name)
   };
 }));

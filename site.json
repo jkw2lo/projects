@@ -60,8 +60,8 @@
           { "title": "Find the download", "text": "It’s one file, trip-planner-full.html, in your Downloads." },
           { "title": "Give it to Claude", "text": "In the Claude desktop app, open the Code tab, start a session in your Downloads folder, and paste this:", "copy": "Read trip-planner-full.html and follow the setup note at the top of the file." },
           { "title": "Open the link it gives you", "text": "That’s your own private copy. Say yes when it asks to use Claude, which counts towards your plan’s usage." }
-        ] } },
-        { "label": "See it on GitHub", "url": "https://github.com/jkw2lo/projects/tree/main/trip-planner" }] },
+        ] } }],
+      "source": "https://github.com/jkw2lo/projects/tree/main/trip-planner" },
     { "repo": "trip_planner", "group": "planning" },
     { "repo": "notebook_portfolio", "group": "making" },
     { "repo": "room-to-breathe", "group": "games" },

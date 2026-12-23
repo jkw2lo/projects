@@ -170,8 +170,8 @@
               .filter(function (l) { return l.label && l.url; }),
             examples: examples(entry.examples),
             accent: accent, ink: inkOn(accent), url: app || (local ? "" : "https://jkw2lo.github.io/" + repo + "/"),
-            // its code on GitHub, for the nerdy details: every Pages project, and a local one whose repo is public ("source": true)
-            source: !local || entry.source === true ? "https://github.com/jkw2lo/" + repo : ""
+            // its code on GitHub, for the nerdy details: every Pages project, and a local one whose repo is public ("source": true) or whose code is somewhere else ("source": its address)
+            source: typeof entry.source === "string" ? safeUrl(entry.source, location.href) : !local || entry.source === true ? "https://github.com/jkw2lo/" + repo : ""
           };
         });
     }));
