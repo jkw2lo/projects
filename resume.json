@@ -11,6 +11,19 @@
   "summary": "Applied AI and analytics leader with 7+ years of experience leading global enterprise AI adoption, analytics modernization, and automation. Experienced in identifying high-value AI opportunities, governing enterprise platforms, and delivering solutions that improve operational efficiency and decision-making. A creative, adaptable and detail-oriented problem solver who enjoys learning, exploring new technologies, and communicating ideas.",
   "experience": [
     {
+      "role": "Independent AI Product Builder",
+      "org": "Personal projects",
+      "where": "jkw2lo.github.io/projects",
+      "start": "Sep 2026",
+      "end": "Present",
+      "points": [
+        "Designed, built and shipped 20+ apps with Claude, from product spec to deployment",
+        "Value Maxxing (Claude, JavaScript, JSON Schema): market research agent that maps a category's brands, checks reviews and prices, and writes a standardized report",
+        "Background Studio (Python, Flask, ONNX, CLIP): offline bulk background removal with four open-source segmentation models, plus search by description and sorting that learns",
+        "Also built Writers Blocks (word processor, Claude API), Browser Buddy (ad-blocking Chrome extension) and Nihongo Quest (language learning, Firebase)"
+      ]
+    },
+    {
       "role": "AI Manager and Product Owner",
       "org": "Brookfield – Technology Services",
       "where": "New York, United States",
