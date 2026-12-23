@@ -664,7 +664,7 @@
         "details": [
           "Notes, flights, hotels and costs stay private",
           "A stop most people would skip can go to the waiting list",
-          "Works in the version inside Claude, not the copy you can open here"
+          "In the full version, not the demo"
         ],
         "media": [
           {
@@ -712,7 +712,7 @@
       "text": "It's still one HTML file, built on top of the first version, and now it runs inside Claude. Nothing Claude suggests goes on the board until you say so.",
       "details": [
         "Claude's suggestions are checked before you see them: real dates, free slots, places in the right city",
-        "The copy you can open here runs without Claude, on the built-in planner and guides",
+        "The demo runs without Claude, on the built-in planner and guides",
         "Trips are saved to your Claude account, so they follow you between devices",
         "The first version's tests run against this one too"
       ],

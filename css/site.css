@@ -222,6 +222,7 @@ main:focus { outline: none; }
 .p-use dt { flex-basis: 100%; color: var(--muted); font-size: 0.78rem; font-weight: 600; }
 .p-use b { color: var(--ink); font: 500 1.3rem/1.2 var(--serif); }
 .p-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.p-note { max-width: 46ch; margin: 14px 0 0; color: var(--ink-2); font-size: 0.9rem; }
 .p-local { display: inline-block; margin-top: 28px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); font-size: 0.9rem; font-weight: 500; }
 
 .band { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 40px; align-items: center; padding: 40px; border-radius: 24px; background: var(--accent); color: var(--on-accent, #fff); }

@@ -159,7 +159,7 @@
           var accent = /^#[0-9a-f]{6}$/i.test(d.accent || "") ? d.accent : "#141414";
           var name = str(d.name, 60) || repo;
           return {
-            repo: repo, d: d, base: base, open: str(entry.open, 24) || "Open the app", tryIt: str(entry.open, 24) || "Try it out", name: name, slug: slugify(name), group: entry.group || "", local: local, here: here,
+            repo: repo, d: d, base: base, open: str(entry.open, 24) || "Open the app", openNote: str(entry.openNote, 200), tryIt: str(entry.open, 24) || "Try it out", name: name, slug: slugify(name), group: entry.group || "", local: local, here: here,
             // extra buttons on the project page, e.g. a finished file the app made
             // (with an "image", it's shown on a page of its own here rather than opened)
             links: list(entry.links, 3).map(function (l) {
@@ -780,7 +780,7 @@
         (str(d.pitch) ? '<p class="pitch"' + ed(p.repo, "pitch") + ">" + esc(str(d.pitch, 200)) + "</p>" : "") +
         useLine(p) +
         (p.url ? '<div class="p-actions"><a class="btn accent" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener">' + esc(p.open) + " " + OUT + "</a>" +
-          extraLinks(p) + "</div>"
+          extraLinks(p) + "</div>" + (p.openNote ? '<p class="p-note">' + esc(p.openNote) + "</p>" : "")
           : '<p class="p-local">' + esc(p.local) + "</p>" + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
       "</div>" +
       gallery(p, topPictures(p), true) +

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trip Planner</title>
+<title>Trip Planner demo</title>
 <meta name="claude:search" content="A trip planner that sets a trip up one question at a time, then opens a drag-and-drop day board. People choose a ready-made or Claude-written itinerary, or place their must-dos and have the gaps filled, then move magnets between days, track hotels, check opening times, read city reports and vote on stops with friends. While travelling, a phone view shows what is next with Google Maps directions. Cream board with a green panel and coloured magnets. Also known as an itinerary builder, travel planner or vacation planner.">
 <style>
 :root{
@@ -1686,7 +1686,7 @@ body:has(.gnav) #toasts{bottom:92px}
 </head>
 <body>
 <div class="topbar">
-  <div class="brand"><span class="dot"></span><span>Trip Planner</span></div>
+  <div class="brand"><span class="dot"></span><span>Trip Planner <b style="margin-left:4px;padding:2px 8px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:600">Demo</b></span></div>
   <div class="spacer"></div>
   <div id="storeslot"></div>
   <div id="navslot"></div>
@@ -13855,7 +13855,7 @@ function drawCheck(){
     ${k.more ? `<h4 class="sugday" style="margin-top:24px">What Claude noticed</h4><p style="margin:4px 0 12px">${esc(k.sum || "Nothing to change.")}</p>${k.more.map(row).join("")}` : ""}
     ${!busy && aiOn() ? (k.more ? "" : `<p style="margin:20px 0 0">Claude can also look for holidays, seasonal weather, bookings you need early and days that zigzag.</p>`) +
       (AI.web ? `<label class="checkopt"><input type="checkbox" id="k-web" ${k.web?"checked":""}><span>Search the web too. Slower, and sends your destinations, dates and place names to a search.</span></label>` : "")
-      : AI.state==="none" ? `<p class="gnote">Open this board in Claude for a second opinion on holidays, weather and bookings.</p>` : ""}
+      : AI.state==="none" ? `<p class="gnote">In the full version, Claude gives a second opinion on holidays, weather and bookings.</p>` : ""}
     <div class="modrow"><button class="btn left" data-act="close">Close</button>${!busy && aiOn() ? `<button class="btn primary" data-v="askcheck">${k.more?"Check again":"Ask Claude to check"}</button>` : ""}</div>`);
 }
 function goTo(sel){
@@ -14763,7 +14763,7 @@ try{
       { go: () => at("cal"), el: [".tabs"], title: "Every trip's tabs",
         text: "Calendar, Day view, To-do, Coverage, Eat & drink and City guides: every trip has the same tabs." },
       { go: () => at("cal"), title: "Over to you",
-        text: "Move anything you like. To choose from ready-made itineraries, go to All trips and plan a new one. Delete the sample from the bar at the top." },
+        text: "Move anything you like, or go to All trips and plan your own. Claude and voting are in the full version, which you can download from the portfolio." },
     ],
   });
 })();

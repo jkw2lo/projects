@@ -490,6 +490,7 @@ Plan a trip, step by step. Answer a few questions, pick an itinerary, then drag 
 - Area: Planning
 - How it uses AI: Claude writes itineraries around your dates and tastes, fills gaps, writes guides for cities it doesn't have, reads bookings and gives the finished trip a second look.
 - App: https://jkw2lo.github.io/projects/trip-planner/
+- About the demo: The demo runs without Claude, so voting and Claude’s suggestions are off. The full version has both and runs in your own Claude account.
 - Runs as: In the browser, or inside Claude
 - On the portfolio: https://jkw2lo.github.io/projects/#trip-planner
 - In numbers: 3 ready-made itineraries to start from; 292 places with their usual opening hours; 10 full city guides built in
@@ -511,7 +512,7 @@ Features:
 - **Vote on it together:** Share a trip and the people you invite can say yes or skip to each stop, and suggest their own. You decide what goes on the board.
   - Notes, flights, hotels and costs stay private
   - A stop most people would skip can go to the waiting list
-  - Works in the version inside Claude, not the copy you can open here
+  - In the full version, not the demo
 - **Your day, on your phone:** While you're away, Today is a calendar day with a line for now: what's on, what's next and when to leave for it.
   - Directions in Google Maps for any stop, or a route for the whole day
   - Tonight's hotel is at the top
@@ -524,7 +525,7 @@ Features:
 How it's built: It's still one HTML file, built on top of the first version, and now it runs inside Claude. Nothing Claude suggests goes on the board until you say so.
 
 - Claude's suggestions are checked before you see them: real dates, free slots, places in the right city
-- The copy you can open here runs without Claude, on the built-in planner and guides
+- The demo runs without Claude, on the built-in planner and guides
 - Trips are saved to your Claude account, so they follow you between devices
 - The first version's tests run against this one too
 - Runs on: Phone and desktop

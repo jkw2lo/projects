@@ -50,7 +50,7 @@ const groups = Object.fromEntries(list(site.groups).map((g) => [g.id, g.label]))
 const all = await Promise.all(site.projects.map(async (entry) => {
   const d = await overview(entry), page = pages[entry.repo] || {}, name = text(d.name) || entry.repo;
   return {
-    repo: entry.repo, name, group: groups[entry.group] || "", local: text(entry.local),
+    repo: entry.repo, name, group: groups[entry.group] || "", local: text(entry.local), openNote: text(entry.openNote), open: text(entry.open),
     tagline: text(d.tagline), pitch: text(d.pitch),
     why: text(d.problem) || text(d.problem && d.problem.headline),
     stats: list(d.stats).map((s) => `${text(s.value)} ${text(s.label)}`),
@@ -85,7 +85,7 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 const a = (url, label) => `<a href="${esc(url)}">${esc(label)}</a>`;
 
 function htmlProject(p) {
-  const urls = [p.app && a(p.app, "Open the app"), p.source && a(p.source, "Source")].filter(Boolean).join(" · ");
+  const urls = [p.app && a(p.app, p.open || "Open the app"), p.source && a(p.source, "Source")].filter(Boolean).join(" · ");
   return [
     `<article><h3>${esc(p.name)}</h3>`,
     `<p><b>${esc(dot(p.tagline))}</b> ${esc(p.pitch)}</p>`,
@@ -121,6 +121,7 @@ function mdProject(p) {
   if (p.group) out.push(`- Area: ${p.group}`);
   if (p.ai) out.push(`- How it uses AI: ${p.ai}`);
   if (p.app) out.push(`- App: ${p.app}`);
+  if (p.openNote) out.push(`- About the demo: ${p.openNote}`);
   if (p.local) out.push(`- Runs as: ${p.local}`);
   if (p.source) out.push(`- Source: ${p.source}`);
   out.push(`- On the portfolio: ${p.page}`);

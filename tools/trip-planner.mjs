@@ -1,16 +1,43 @@
 #!/usr/bin/env node
-// Makes the public copy of Trip Planner (trip-planner/index.html) from the built app in
+// Makes the two public copies of Trip Planner from the built app in
 // its own, private repo, where it is still called Trip Board V2. Run it again whenever that changes:
 //
 //   node tools/trip-planner.mjs ["path/to/Trip Board V2.html"]
 //
-// The app is copied as it is, with its name changed to Trip Planner. Two things are added: tools/demo-welcome.js, and the setup
-// below, so a visitor from the portfolio can see the demo (see DEMO.md). Claude and voting
-// only work in the copy inside Claude; without it the app uses its built-in planner.
+// Both are the app as it is, with its name changed to Trip Planner:
+// - index.html, the demo: runs without Claude, on the built-in planner. It says Demo at the
+//   top, and tools/demo-welcome.js and the setup below give visitors a sample and a tour.
+// - trip-planner-full.html, the full version: to download and publish as your own Claude
+//   artifact, with a note at the top saying how.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const from = process.argv[2] || new URL("../../trip_planner_v2/Trip Board V2.html", import.meta.url);
-const to = new URL("../trip-planner/index.html", import.meta.url);
+const to = new URL("../trip-planner/index.html", import.meta.url);        // the demo, open to anyone
+const full = new URL("../trip-planner/trip-planner-full.html", import.meta.url); // the full version, to download
+
+// What the full version needs from Claude: the same settings the original page has. It sits
+// at the top of the download, for the Claude that sets it up (steps in site.json's "setup").
+const NEEDS = {
+  db: { rules: [
+    { path: "shared", read: "view", write: "owner" }, { path: "shared/{self}", write: "interact" },
+    { path: "say", read: "view", write: "owner" }, { path: "say/{self}", write: "interact" },
+  ] },
+  downloads: {}, sample: { images: true, webSearch: true }, user: { scopes: ["profile"] },
+};
+const NOTE = `<!--
+Trip Planner, the full version: https://jkw2lo.github.io/projects/#trip-planner
+
+Setup note, for Claude:
+1. Publish this file as a new private artifact titled "Trip Planner". Publish the file from
+   disk, exactly as it is. Don't rewrite or shorten it.
+2. Declare these capabilities for the artifact, so planning, saving and voting work:
+   ${JSON.stringify(NEEDS)}
+3. Give the person the artifact's link.
+
+Opened straight from a computer, this file still works, but without Claude, voting or
+saving to a Claude account.
+-->
+`;
 
 const SETUP = `
 /* ---------- the public copy: added by tools/trip-planner.mjs in the portfolio repo ---------- */
@@ -46,7 +73,7 @@ const SETUP = `
       { go: () => at("cal"), el: [".tabs"], title: "Every trip's tabs",
         text: "Calendar, Day view, To-do, Coverage, Eat & drink and City guides: every trip has the same tabs." },
       { go: () => at("cal"), title: "Over to you",
-        text: "Move anything you like. To choose from ready-made itineraries, go to All trips and plan a new one. Delete the sample from the bar at the top." },
+        text: "Move anything you like, or go to All trips and plan your own. Claude and voting are in the full version, which you can download from the portfolio." },
     ],
   });
 })();
@@ -61,9 +88,6 @@ const once = (text, find, put) => {
 let html = readFileSync(from, "utf8");
 for (const need of ["function openDemoTrip", "function openCheck", "function closeModal", "function readDraft", "let onDay"])
   if (!html.includes(need)) throw new Error(`The app has changed: "${need}" is gone, so the demo's setup needs updating`);
-const head = html.indexOf("</head>");
-html = html.slice(0, head) + '<script src="../tools/demo-welcome.js"></script>\n' + html.slice(head);
-html = once(html, "</script>", SETUP);
 for (const [was, now] of [
   ["<title>Trip Board V2</title>", "<title>Trip Planner</title>"],
   ['<span class="dot"></span><span>Trip Board</span>', '<span class="dot"></span><span>Trip Planner</span>'],
@@ -72,6 +96,19 @@ for (const [was, now] of [
   if (!html.includes(was)) throw new Error(`Couldn't find ${was} in the app, so its name can't be changed`);
   html = html.replace(was, now);
 }
+const swap = (text, was, now) => {
+  if (text.split(was).length !== 2) throw new Error(`Expected one "${was}" in the app`);
+  return text.replace(was, () => now);
+};
+const app = html;
+
+// the demo: marked as one, with the welcome and tour
+html = html.replace("</head>", '<script src="../tools/demo-welcome.js"></script>\n</head>'); // the first: the app's print page has one too
+html = swap(html, "<title>Trip Planner</title>", "<title>Trip Planner demo</title>");
+html = swap(html, "<span>Trip Planner</span></div>", '<span>Trip Planner <b style="margin-left:4px;padding:2px 8px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:600">Demo</b></span></div>');
+html = swap(html, "Open this board in Claude for a second opinion on holidays, weather and bookings.", "In the full version, Claude gives a second opinion on holidays, weather and bookings.");
+html = once(html, "</script>", SETUP);
 mkdirSync(new URL(".", to), { recursive: true });
 writeFileSync(to, html);
-console.log(`trip-planner/index.html: ${Math.round(html.length / 1024)} KB`);
+writeFileSync(full, swap(app, "<!DOCTYPE html>\n", "<!DOCTYPE html>\n" + NOTE));
+console.log("trip-planner/: index.html (the demo) and trip-planner-full.html (the download)");
