@@ -269,6 +269,10 @@ Features:
   - Works on 15 application systems, including Greenhouse, Lever, Ashby and Workday
   - Self-identification questions start blank and are never guessed
   - Answer something yourself and it offers to remember it for next time
+- **Saved once it's sent:** When the site confirms your application, the job goes on your board under Applied by itself, with the posting and how well it fit. A note on the page says so, with an Undo.
+  - A Submit the site turns down doesn't count
+  - If the site doesn't say, it asks whether it went through
+  - If you'd already saved the job, it just moves along
 - **One board:** Every job, from Saved to Offer. Right-click a posting to add it, and the full description stays with it after the posting comes down.
   - Follow-up dates, notes and which resume you sent
   - Once an application has been quiet for 30 days, it offers to archive it
@@ -285,8 +289,8 @@ How it's built: A static page and a Manifest V3 extension, in plain JavaScript w
 - Runs on: Any browser; the extension needs Chrome
 - Built with: Plain JavaScript, Manifest V3
 - Saves to: Your browser, with optional sync
-- Tests: Over 400 checks
-- Code: About 6,600 lines
+- Tests: Over 450 checks
+- Code: About 7,200 lines
 
 ### Shop OS
 
