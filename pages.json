@@ -2096,6 +2096,21 @@
         ]
       },
       {
+        "title": "Jobs you've seen",
+        "text": "In a list of openings, the ones you've come across before are tagged: seen, opened, or where they stand on your board. After a new search or filter, what's new stands out.",
+        "details": [
+          "Works on the big job portals, and on company careers pages if you switch it on",
+          "The same job is recognized wherever it's linked from",
+          "Kept in your browser, and forgotten 30 days after you last saw it"
+        ],
+        "media": [
+          {
+            "src": "stage/callback/seen.jpg",
+            "alt": "A made-up company's list of five openings, tagged Applied, Seen 3×, Opened and Seen in front of the titles, and a new one with no tag"
+          }
+        ]
+      },
+      {
         "title": "One board",
         "text": "Every job, from Saved to Offer. Right-click a posting to add it, and the full description stays with it after the posting comes down.",
         "details": [
@@ -2141,11 +2156,11 @@
         ],
         [
           "Tests",
-          "Over 450 checks"
+          "Over 490 checks"
         ],
         [
           "Code",
-          "About 7,200 lines"
+          "About 7,800 lines"
         ]
       ]
     },
