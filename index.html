@@ -40,6 +40,7 @@
 <h2>Projects that use AI</h2>
 <ul><li><b>Writers Blocks:</b> Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.</li>
 <li><b>Value Maxxing:</b> Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.</li>
+<li><b>Callback:</b> Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring.</li>
 <li><b>Shop OS:</b> Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.</li>
 <li><b>Background Studio:</b> A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.</li>
 <li><b>Trip Planner:</b> Claude writes itineraries around your dates and tastes, fills gaps, writes guides for cities it doesn't have, reads bookings and gives the finished trip a second look.</li>
@@ -72,6 +73,13 @@
 <p>How it's built: One self-contained HTML file that runs as a Claude artifact: it does the research, checks the answer and draws the report.</p>
 <p><a href="https://jkw2lo.github.io/value-maxxing/">Open the app</a> · <a href="https://github.com/jkw2lo/value-maxxing">Source</a></p></article>
 <h2>More projects</h2>
+<article><h3>Callback</h3>
+<p><b>A job hunt, all in one place.</b> A job board and Chrome extension that show how well a posting fits you, then fill in the application.</p>
+<p>Why it exists: Every application asks for the same things, and postings disappear.</p>
+<ul><li>How well it fits. Open a posting and a side panel checks every line against your saved work history: a fit, partly there, or a gap. It matches what the words mean, so a rollout at your last job counts when a posting asks for change management.</li><li>Forms, filled in. On the application, one click fills every field it has a clear answer for. Then it lists what it put in and what's left for you, so you check it over and press submit yourself.</li><li>One board. Every job, from Saved to Offer. Right-click a posting to add it, and the full description stays with it after the posting comes down.</li><li>Set up from your resume. Paste your resume and it sorts out your jobs, schools and skills for you to check. Seven short steps, and any of them can wait.</li></ul>
+<p>How it uses AI: Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring.</p>
+<p>How it's built: A static page and a Manifest V3 extension, in plain JavaScript with no build step. The two talk through one small script, and your info stays in the extension's own storage until you fill a form with it or ask Claude for a closer read.</p>
+<p><a href="https://jkw2lo.github.io/callback/">Open the app</a> · <a href="https://github.com/jkw2lo/callback">Source</a></p></article>
 <article><h3>Shop OS</h3>
 <p><b>The back of house for coffee shops.</b> Recipes, checklists, stock, ordering, menus and a time clock, for the iPad on the bar and the phone in your apron.</p>
 <p>Why it exists: To help a friend run her one-person coffee shop with as little friction as possible.</p>

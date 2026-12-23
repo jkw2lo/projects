@@ -2,7 +2,7 @@
 
 > Precise, personalized, purpose-built projects. I design and build web apps for me to actually use or to learn from. Each one started with a problem or touchpoint, is intuitively designed with low-lift onboarding, and gets tested in my day-to-day.
 
-Designed and built by Jennifer Lo, applied AI and analytics leader. There are 23 projects here, and 6 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
+Designed and built by Jennifer Lo, applied AI and analytics leader. There are 24 projects here, and 7 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
 
 - Resume (PDF): https://jkw2lo.github.io/projects/resume.pdf
 - LinkedIn: https://linkedin.com/in/jenniferkwlo
@@ -12,6 +12,7 @@ Designed and built by Jennifer Lo, applied AI and analytics leader. There are 23
 
 - **Writers Blocks:** Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.
 - **Value Maxxing:** Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.
+- **Callback:** Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring.
 - **Shop OS:** Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.
 - **Background Studio:** A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.
 - **Trip Planner:** Claude writes itineraries around your dates and tastes, fills gaps, writes guides for cities it doesn't have, reads bookings and gives the finished trip a second look.
@@ -244,6 +245,47 @@ How it's built: One self-contained HTML file that runs as a Claude artifact: it 
 - Code: About 4,900 lines
 
 ## More projects
+
+### Callback
+
+A job hunt, all in one place. A job board and Chrome extension that show how well a posting fits you, then fill in the application.
+
+- Why it exists: Every application asks for the same things, and postings disappear.
+- Area: Planning
+- How it uses AI: Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring.
+- App: https://jkw2lo.github.io/callback/
+- Source: https://github.com/jkw2lo/callback
+- On the portfolio: https://jkw2lo.github.io/projects/#callback
+- In numbers: 15 application systems it can fill in; 208 skills and tools it knows by other names; 0 applications sent without you
+
+Features:
+
+- **How well it fits:** Open a posting and a side panel checks every line against your saved work history: a fit, partly there, or a gap. It matches what the words mean, so a rollout at your last job counts when a posting asks for change management.
+  - Each match quotes the part of your history that shows it
+  - Close counts as close: Tableau experience helps when they ask for Looker
+  - Pay, level, location and visa sponsorship are checked as well
+- **Forms, filled in:** On the application, one click fills every field it has a clear answer for. Then it lists what it put in and what's left for you, so you check it over and press submit yourself.
+  - Works on 15 application systems, including Greenhouse, Lever, Ashby and Workday
+  - Self-identification questions start blank and are never guessed
+  - Answer something yourself and it offers to remember it for next time
+- **One board:** Every job, from Saved to Offer. Right-click a posting to add it, and the full description stays with it after the posting comes down.
+  - Follow-up dates, notes and which resume you sent
+  - Once an application has been quiet for 30 days, it offers to archive it
+  - Works without an account; sign in to keep it on every device
+- **Set up from your resume:** Paste your resume and it sorts out your jobs, schools and skills for you to check. Seven short steps, and any of them can wait.
+  - Read in your browser and sent nowhere
+  - Ends on what's ready and what's still worth adding
+
+How it's built: A static page and a Manifest V3 extension, in plain JavaScript with no build step. The two talk through one small script, and your info stays in the extension's own storage until you fill a form with it or ask Claude for a closer read.
+
+- Requirements are matched on 208 skills and tools, each with the other ways people say it
+- It types into forms the way a person would, so pages built with React notice
+- Tests drive the real extension in a real browser, on copies of each portal's quirks
+- Runs on: Any browser; the extension needs Chrome
+- Built with: Plain JavaScript, Manifest V3
+- Saves to: Your browser, with optional sync
+- Tests: Over 400 checks
+- Code: About 6,600 lines
 
 ### Shop OS
 
