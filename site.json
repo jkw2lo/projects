@@ -89,7 +89,9 @@
             { "title": "Pin it, and check it’s working", "text": "Click the puzzle piece by the address bar and pin the rabbit. Then open youtube.com: it should ask what you want to put on." }
           ] } }
       ] },
-    { "repo": "callback", "group": "planning", "links": [{ "label": "Download the extension", "url": "https://jkw2lo.github.io/callback/callback-extension.zip",
+    { "repo": "callback", "group": "planning", "open": "Try the demo",
+      "openNote": "The demo is a board of made-up jobs. You can also start fresh and use it for your own.",
+      "links": [{ "label": "Download the extension", "url": "https://jkw2lo.github.io/callback/callback-extension.zip",
       "setup": { "title": "Set up the extension", "needs": "You’ll need Chrome on a computer.", "steps": [
         { "title": "Unzip it, and keep the folder", "text": "Double-click callback-extension.zip in your Downloads, then move the callback-extension folder somewhere it can stay, like Documents. Chrome loads it from there." },
         { "title": "Open Chrome’s extensions page", "text": "Paste this into the address bar:", "copy": "chrome://extensions" },

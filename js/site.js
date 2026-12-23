@@ -781,7 +781,7 @@
         useLine(p) +
         (p.url ? '<div class="p-actions"><a class="btn accent" href="' + esc(p.url) + '?from=portfolio" target="_blank" rel="noopener">' + esc(p.open) + " " + OUT + "</a>" +
           extraLinks(p) + "</div>" + (p.openNote ? '<p class="p-note">' + esc(p.openNote) + "</p>" : "")
-          : '<p class="p-local">' + esc(p.local) + "</p>" + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
+          : (p.links.some(function (l) { return l.setup; }) ? "" : '<p class="p-local">' + esc(p.local) + "</p>") + (p.links.length ? '<div class="p-actions">' + extraLinks(p) + "</div>" : "")) +
       "</div>" +
       gallery(p, topPictures(p), true) +
       "</section>";
