@@ -387,14 +387,6 @@ Features:
   - Each snooze is shorter than the last
   - Dismissing takes a small challenge you pick: hold, type a phrase, wait, or a quick sum
 
-How to set it up:
-
-- **1. Download it:** On the extension's GitHub page, click Code, then Download ZIP. The Download the extension button at the top of this page does the same.
-- **2. Unzip it, and keep the folder:** Double-click the ZIP in Downloads, then move the browser-buddy-main folder somewhere it can stay, like Documents. Chrome loads it from there every time it starts.
-- **3. Turn on Developer mode:** Go to chrome://extensions, switch on Developer mode at the top right, then click Load unpacked.
-- **4. Choose the folder:** Pick browser-buddy-main, the one with manifest.json inside, and Browser Buddy joins your extensions. Then click the puzzle piece by the address bar and pin the rabbit.
-- **5. Check it's working:** Open youtube.com: instead of the feed, it asks what you want to put on. On news and recipe sites, ads become a small note from the rabbit.
-
 How it's built: A Manifest V3 Chrome extension in plain JavaScript, with no build step and no servers of its own. Nothing leaves your computer except the requests a feature needs.
 
 - Ad networks are blocked with declarativeNetRequest rules, before a request leaves the browser
