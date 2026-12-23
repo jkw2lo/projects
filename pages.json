@@ -2047,7 +2047,7 @@
     "clip": {
       "src": "stage/callback/clip.mp4",
       "poster": "stage/callback/clip.jpg",
-      "alt": "Callback on a made-up posting: the side panel scores it a 71% fit and shows each line's reason, fills in ten fields of the application, then moves the job to Applied on the board"
+      "alt": "Callback on a made-up posting: the side panel scores it a 71% fit and shows each line's reason, fills in ten fields of the application, and once it's sent the job moves to Applied on the board by itself"
     },
     "features": [
       {
@@ -2077,6 +2077,21 @@
           {
             "src": "stage/callback/fill.jpg",
             "alt": "A made-up application with ten fields filled and outlined in green, beside a list of each answer with an Undo button"
+          }
+        ]
+      },
+      {
+        "title": "Saved once it's sent",
+        "text": "When the site confirms your application, the job goes on your board under Applied by itself, with the posting and how well it fit. A note on the page says so, with an Undo.",
+        "details": [
+          "A Submit the site turns down doesn't count",
+          "If the site doesn't say, it asks whether it went through",
+          "If you'd already saved the job, it just moves along"
+        ],
+        "media": [
+          {
+            "src": "stage/callback/sent.jpg",
+            "alt": "A made-up company's thank-you page after applying, with a note in the corner saying the job was saved to the board as Applied, and buttons to open the board or undo"
           }
         ]
       },
@@ -2126,11 +2141,11 @@
         ],
         [
           "Tests",
-          "Over 400 checks"
+          "Over 450 checks"
         ],
         [
           "Code",
-          "About 6,600 lines"
+          "About 7,200 lines"
         ]
       ]
     },
