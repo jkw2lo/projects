@@ -266,7 +266,7 @@ Features:
   - Close counts as close: Tableau experience helps when they ask for Looker
   - Pay, level, location and visa sponsorship are checked as well
 - **Forms, filled in:** On the application, one click fills every field it has a clear answer for. Then it lists what it put in and what's left for you, so you check it over and press submit yourself.
-  - Works on 15 application systems, including Greenhouse, Lever, Ashby and Workday
+  - Works on 15 application systems, including Greenhouse, Lever, Ashby and Workday, even forms with several steps
   - Self-identification questions start blank and are never guessed
   - Answer something yourself and it offers to remember it for next time
 - **Saved once it's sent:** When the site confirms your application, the job goes on your board under Applied by itself, with the posting and how well it fit. A note on the page says so, with an Undo.
@@ -293,8 +293,8 @@ How it's built: A static page and a Manifest V3 extension, in plain JavaScript w
 - Runs on: Any browser; the extension needs Chrome
 - Built with: Plain JavaScript, Manifest V3
 - Saves to: Your browser, with optional sync
-- Tests: Over 490 checks
-- Code: About 7,800 lines
+- Tests: Over 540 checks
+- Code: About 7,900 lines
 
 ### Shop OS
 
