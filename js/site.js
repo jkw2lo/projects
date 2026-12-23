@@ -717,7 +717,7 @@
   var DOWN = svg('<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>');
   function extraLinks(p) {
     return p.links.map(function (l, i) {
-      if (l.setup) return '<a class="btn" href="' + esc(l.url) + '" download data-setup="' + esc(p.repo) + '" data-link="' + i + '">' + DOWN + esc(l.label) + "</a>";
+      if (l.setup) return '<a class="btn' + (p.url ? "" : " accent") + '" href="' + esc(l.url) + '" download data-setup="' + esc(p.repo) + '" data-link="' + i + '">' + DOWN + esc(l.label) + "</a>";
       return l.image ? '<a class="btn" href="#' + outputSlug(p, l) + '">' + esc(l.label) + " " + OUT + "</a>"
         : '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + OUT + "</a>";
     }).join("");

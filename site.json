@@ -80,10 +80,14 @@
     { "repo": "magpie", "group": "home", "local": "A Chrome extension, not in the Web Store yet" },
     { "repo": "browser-buddy", "group": "home", "local": "A Chrome extension, not in the Web Store: add it yourself in two minutes", "source": true,
       "links": [
-        { "label": "Download the extension", "url": "https://github.com/jkw2lo/browser-buddy/archive/refs/heads/main.zip" },
-        { "label": "How to install it", "url": "https://github.com/jkw2lo/browser-buddy/archive/refs/heads/main.zip", "button": "Download the extension", "image": "local/browser-buddy/install.jpg",
-          "note": "Five steps, about two minutes, in Chrome, Edge, Brave or Arc. Nothing leaves your computer.",
-          "alt": "Set up Browser Buddy in five steps: download the ZIP from GitHub, unzip it and keep the folder, turn on Developer mode in chrome://extensions and click Load unpacked, choose the folder, then check YouTube asks what you want to put on" }
+        { "label": "Download the extension", "url": "https://github.com/jkw2lo/browser-buddy/archive/refs/heads/main.zip",
+          "setup": { "title": "Set up Browser Buddy", "needs": "You’ll need Chrome, Edge, Brave or Arc on a computer.", "steps": [
+            { "title": "Unzip it, and keep the folder", "text": "Double-click browser-buddy-main.zip in your Downloads, then move the browser-buddy-main folder somewhere it can stay, like Documents. Your browser loads it from there." },
+            { "title": "Open the extensions page", "text": "Paste this into the address bar:", "copy": "chrome://extensions" },
+            { "title": "Turn on Developer mode", "text": "In Chrome, it’s the switch at the top right." },
+            { "title": "Load the folder", "text": "Click Load unpacked and choose browser-buddy-main, the one with manifest.json inside." },
+            { "title": "Pin it, and check it’s working", "text": "Click the puzzle piece by the address bar and pin the rabbit. Then open youtube.com: it should ask what you want to put on." }
+          ] } }
       ] },
     { "repo": "callback", "group": "planning", "links": [{ "label": "Download the extension", "url": "https://jkw2lo.github.io/callback/callback-extension.zip",
       "setup": { "title": "Set up the extension", "needs": "You’ll need Chrome on a computer.", "steps": [
