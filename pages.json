@@ -2069,7 +2069,7 @@
         "title": "Forms, filled in",
         "text": "On the application, one click fills every field it has a clear answer for. Then it lists what it put in and what's left for you, so you check it over and press submit yourself.",
         "details": [
-          "Works on 15 application systems, including Greenhouse, Lever, Ashby and Workday",
+          "Works on 15 application systems, including Greenhouse, Lever, Ashby and Workday, even forms with several steps",
           "Self-identification questions start blank and are never guessed",
           "Answer something yourself and it offers to remember it for next time"
         ],
@@ -2156,11 +2156,11 @@
         ],
         [
           "Tests",
-          "Over 490 checks"
+          "Over 540 checks"
         ],
         [
           "Code",
-          "About 7,800 lines"
+          "About 7,900 lines"
         ]
       ]
     },
