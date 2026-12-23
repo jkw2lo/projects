@@ -254,6 +254,7 @@ A job hunt, all in one place. A job board and Chrome extension that show how wel
 - Area: Planning
 - How it uses AI: Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring.
 - App: https://jkw2lo.github.io/callback/
+- About the demo: The demo is a board of made-up jobs. You can also start fresh and use it for your own.
 - Source: https://github.com/jkw2lo/callback
 - On the portfolio: https://jkw2lo.github.io/projects/#callback
 - In numbers: 15 application systems it can fill in; 208 skills and tools it knows by other names; 0 applications sent without you
