@@ -15,8 +15,8 @@ All four come from one file, `tools/demo-welcome.js` in this repo (the master). 
 a copy and supplies only what's its own: the words, the sample, how to clear it, and the
 steps. Look and behaviour live in the file, never in an app.
 
-Done so far: **Nihongo Quest**, **Hanzi Quest**, **Cantonese Quest**, **Writers Blocks** and
-**Photobook Studio** (all four); **Trip Board**, **Trip Planner** and **UI Field Guide** (choice, demo and
+Done so far: **Nihongo Quest**, **Hanzi Quest**, **Cantonese Quest**, **Writers Blocks**,
+**Photobook Studio** and **Callback** (all four); **Trip Board**, **Trip Planner** and **UI Field Guide** (choice, demo and
 walk-through; their samples mark themselves, so no banner).
 
 ## When it shows

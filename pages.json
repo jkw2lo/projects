@@ -2042,5 +2042,98 @@
         }
       ]
     }
+  },
+  "callback": {
+    "clip": {
+      "src": "stage/callback/clip.mp4",
+      "poster": "stage/callback/clip.jpg",
+      "alt": "Callback on a made-up posting: the side panel scores it a 71% fit and shows each line's reason, fills in ten fields of the application, then moves the job to Applied on the board"
+    },
+    "features": [
+      {
+        "title": "How well it fits",
+        "text": "Open a posting and a side panel checks every line against your saved work history: a fit, partly there, or a gap. It matches what the words mean, so a rollout at your last job counts when a posting asks for change management.",
+        "details": [
+          "Each match quotes the part of your history that shows it",
+          "Close counts as close: Tableau experience helps when they ask for Looker",
+          "Pay, level, location and visa sponsorship are checked as well"
+        ],
+        "media": [
+          {
+            "src": "stage/callback/fit.jpg",
+            "alt": "A made-up posting with its lines marked green, amber and red, beside the side panel's report: 71% fit, pay in range, right level, remote"
+          }
+        ]
+      },
+      {
+        "title": "Forms, filled in",
+        "text": "On the application, one click fills every field it has a clear answer for. Then it lists what it put in and what's left for you, so you check it over and press submit yourself.",
+        "details": [
+          "Works on 15 application systems, including Greenhouse, Lever, Ashby and Workday",
+          "Self-identification questions start blank and are never guessed",
+          "Answer something yourself and it offers to remember it for next time"
+        ],
+        "media": [
+          {
+            "src": "stage/callback/fill.jpg",
+            "alt": "A made-up application with ten fields filled and outlined in green, beside a list of each answer with an Undo button"
+          }
+        ]
+      },
+      {
+        "title": "One board",
+        "text": "Every job, from Saved to Offer. Right-click a posting to add it, and the full description stays with it after the posting comes down.",
+        "details": [
+          "Follow-up dates, notes and which resume you sent",
+          "Once an application has been quiet for 30 days, it offers to archive it",
+          "Works without an account; sign in to keep it on every device"
+        ],
+        "media": [
+          {
+            "src": "stage/callback/board.png",
+            "alt": "The board with made-up jobs in five columns, a follow-up due today and an offer to archive two old applications"
+          }
+        ]
+      },
+      {
+        "title": "Set up from your resume",
+        "text": "Paste your resume and it sorts out your jobs, schools and skills for you to check. Seven short steps, and any of them can wait.",
+        "details": [
+          "Read in your browser and sent nowhere",
+          "Ends on what's ready and what's still worth adding"
+        ]
+      }
+    ],
+    "nerdy": {
+      "text": "A static page and a Manifest V3 extension, in plain JavaScript with no build step. The two talk through one small script, and your info stays in the extension's own storage until you fill a form with it or ask Claude for a closer read.",
+      "details": [
+        "Requirements are matched on 208 skills and tools, each with the other ways people say it",
+        "It types into forms the way a person would, so pages built with React notice",
+        "Tests drive the real extension in a real browser, on copies of each portal's quirks"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Any browser; the extension needs Chrome"
+        ],
+        [
+          "Built with",
+          "Plain JavaScript, Manifest V3"
+        ],
+        [
+          "Saves to",
+          "Your browser, with optional sync"
+        ],
+        [
+          "Tests",
+          "Over 400 checks"
+        ],
+        [
+          "Code",
+          "About 6,600 lines"
+        ]
+      ]
+    },
+    "ai": "Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring."
   }
 }
