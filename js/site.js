@@ -831,9 +831,7 @@
   // ---------- timeline ----------
   // One row per month, listing the projects started that month. Only the first day of work
   // counts: later commits are often screenshots or small fixes, so they'd overstate the work.
-  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var monthOf = function (s) { return MON[+s.slice(5, 7) - 1]; };
   function timelineOn() { return pending["@site|timeline"] != null ? pending["@site|timeline"] : site.timeline !== false; }
   function timelineSection(n) {
     var on = timelineOn();

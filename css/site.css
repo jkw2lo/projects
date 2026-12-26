@@ -322,7 +322,6 @@ main:focus { outline: none; }
 }
 
 /* edit mode */
-.edit-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 20px 0 8px; color: var(--muted); font-size: 0.9rem; }
 body.editing { padding-bottom: 88px; }
 [data-edit] { outline: 1.5px dashed color-mix(in srgb, currentColor 35%, transparent); outline-offset: 3px; border-radius: 4px; cursor: text; }
 [data-edit]:hover { outline-color: color-mix(in srgb, currentColor 65%, transparent); }
@@ -448,7 +447,6 @@ body.editing { padding-bottom: 88px; }
   .r-skill { margin-bottom: 7px; }
   .r-item-head, .r-sec h2 { break-after: avoid; }
   .r-item li, .r-skill, .r-side .r-item { break-inside: avoid; }
-  .no-print-break { break-inside: avoid; }
   a { color: inherit; }
 }
 

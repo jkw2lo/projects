@@ -167,8 +167,6 @@ h2{font-size:calc(17px * var(--ts));letter-spacing:-.01em;margin:0 0 10px}
 .inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent2)}
 .row{display:flex;gap:12px}
 .row>*{flex:1}
-.wizcard{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:22px}
-.wiznav{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
@@ -194,20 +192,10 @@ h2{font-size:calc(17px * var(--ts));letter-spacing:-.01em;margin:0 0 10px}
 .found li{margin:1px 0}
 
 /* ---------- clock picker ---------- */
-.clockwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-.clockbox{text-align:center}
-.clockface{touch-action:none;cursor:grab;user-select:none;display:block}
-.clockface:active{cursor:grabbing}
-.clockface:focus{outline:none}
-.clockface:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:50%}
-.clockface .knob{transition:cx .09s ease-out, cy .09s ease-out}
 .nudge{display:inline-flex;gap:5px;margin-top:8px}
 .nudge button{border:1px solid var(--line);background:var(--paper2);border-radius:7px;
   padding:3px 9px;font-size:calc(12px * var(--ts));color:var(--ink2);transition:.12s}
 .nudge button:hover{border-color:var(--accent);color:var(--accent)}
-.clocklbl{font-size:calc(12.5px * var(--ts));font-weight:600;color:var(--ink2);text-transform:uppercase;
-  letter-spacing:.06em;margin-bottom:7px}
-.clockhint{font-size:calc(11.5px * var(--ts));color:var(--ink2);margin-top:5px;max-width:170px}
 
 /* ---------- pace ---------- */
 .pacelist{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:9px}
@@ -883,14 +871,6 @@ body.printing{--ts:1}
 .annofoot .hint{font-size:calc(11.5px * var(--ts));color:var(--ink2)}
 
 /* ---------- coverage by city ---------- */
-.coverage{background:var(--paper2);border:1px solid var(--line);border-radius:14px;
-  padding:13px 15px;margin-bottom:14px}
-.coverage>summary{cursor:pointer;font-size:calc(12px * var(--ts));text-transform:uppercase;letter-spacing:.07em;
-  color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:10px;list-style:none}
-.coverage>summary::-webkit-details-marker{display:none}
-.coverage>summary:before{content:"▸";font-size:calc(10px * var(--ts));transition:.15s}
-.coverage[open]>summary:before{transform:rotate(90deg)}
-.coverage>summary span{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400;font-size:calc(12px * var(--ts))}
 .citymap{border-top:1px solid var(--line);margin-top:11px;padding-top:11px}
 .citymap:first-of-type{border-top:none}
 .cmhead{display:flex;align-items:baseline;gap:9px;margin-bottom:8px}
@@ -907,8 +887,6 @@ body.printing{--ts:1}
 .cmday span{font-size:calc(10.5px * var(--ts));color:var(--ink2)}
 .cmday:hover{border-color:var(--t)}
 .cmday.on{border-color:var(--t);background:color-mix(in srgb, var(--t) 10%, transparent)}
-.cmwait{display:flex;align-items:center;gap:7px;font-size:calc(11px * var(--ts));color:var(--ink2);margin-top:3px}
-.cmwait i{width:9px;height:9px;border-radius:50%;border:1.5px dashed var(--ink2);flex:none}
 .cmnote{font-size:calc(11.5px * var(--ts));line-height:1.45;color:#7A5C14;background:#FFF6E0;border-radius:8px;
   padding:7px 9px;margin:4px 0 0}
 @media (max-width:760px){.cmbody{flex-direction:column}.cmside{width:100%}}
@@ -2249,28 +2227,6 @@ const interestMagnet = (id, custom) => {
   return {label:interestLabel(id, custom), kind:"do"};
 };
 
-// suggestion templates: {label, kind, note}
-const SUGGEST = {
-  food:[["Signature local dish","eat","the one thing you'd regret missing"],
-        ["Dinner reservation","eat","book 2-4 weeks ahead"],
-        ["Street food crawl","eat",""],
-        ["Cooking class","do","half day"]],
-  coffee:[["Morning cafe","eat",""],["Specialty coffee stop","eat",""]],
-  bars:[["Cocktail bar","eat","late"],["Neighborhood pub night","eat",""]],
-  markets:[["Morning market","see","go early"],["Food hall","eat",""],["Flea / antique market","see","weekend only?"]],
-  museums:[["Headline museum","see","half day, book timed entry"],["Small niche museum","see","1-2 hrs"]],
-  art:[["Gallery district walk","see",""],["Contemporary art space","see",""]],
-  history:[["Old town walk","see","2-3 hrs"],["Landmark site","see","book ahead"],["Guided history tour","do","morning"]],
-  architecture:[["Architecture walk","see",""],["Notable building visit","see",""]],
-  nature:[["Day hike","do","full day, check weather"],["Park / garden morning","see",""],["Scenic viewpoint at sunset","see",""]],
-  beach:[["Beach afternoon","do",""],["Boat / island trip","do","full day"],["Sunset swim","do",""]],
-  shopping:[["Local design shops","do",""],["Department store / mall","do","rainy day backup"]],
-  music:[["Live music venue","do","check listings"],["Concert / show","do","book ahead"]],
-  wellness:[["Spa / bathhouse","do","2-3 hrs"],["Slow morning, no plans","note","protect this"]],
-  photo:[["Golden hour shoot","do","sunset"],["Blue hour city shots","do","early morning"]],
-  sports:[["Bike rental day","do",""],["Local sports match","do","check schedule"]],
-  kids:[["Kid-friendly afternoon","do",""],["Playground / park break","do",""]]
-};
 
 // Trip admin, which has nothing to do with your interests
 const TODO_SUGGEST = [
@@ -3304,7 +3260,6 @@ function snap30(t){
 }
 // one ring, 48 half-hour stops. midnight at the top, noon at the bottom.
 function minOfDay(t){ const [h,m]=t.split(":").map(Number); return h*60+m; }
-function fromMin(v){ v=((v%1440)+1440)%1440; return d2(Math.floor(v/60))+":"+d2(v%60); }
 /* =========================================================
    5c. NEARBY CITY SUGGESTIONS
    ========================================================= */
@@ -3378,25 +3333,10 @@ function interestLabel(id, custom){
   if(std) return std.label;
   return (custom && custom[id]) || id.replace(/^c:/,"");
 }
-function suggestionsFor(id, custom){
-  if(SUGGEST[id]) return SUGGEST[id];
-  const lbl = interestLabel(id, custom);
-  const low = lbl.toLowerCase();
-  return [[lbl, "do", ""], ["Best "+low+" spot", "see", "ask someone local"]];
-}
 
 /* =========================================================
    5e. TRIP NAME CONVENTION
    ========================================================= */
-function suggestName(codes, dateStr){
-  const clean = (codes||[]).filter(c=>c && c!=="???");
-  const uniq = [];
-  clean.forEach(c=>{ if(!uniq.includes(c)) uniq.push(c); });
-  const year = dateStr ? dateStr.slice(0,4) : new Date().getFullYear();
-  if(!uniq.length) return "";
-  if(uniq.length===1) return uniq[0]+" "+year;
-  return uniq.slice(0,4).join("-")+" "+year;
-}
 
 /* =========================================================
    5f. ITINERARY IMPORT (PDF / IMAGE)
@@ -6268,9 +6208,6 @@ function reportStatus(cityName){
   if(REPORTS[s]) return "ready";
   return REPORT_STATE[s] || (reportDir ? "loading" : "nofolder");
 }
-function reportsLocked(t){
-  return t.cities.some(c=>reportStatus(c.name)==="locked");
-}
 function reportsSummary(t){
   const cities = t.cities.map(c=>({city:c, status:reportStatus(c.name)}));
   return {
@@ -7585,21 +7522,6 @@ const HOUR_LABELS = (()=>{
   }
   return out;
 })();
-function timeSelectHTML(value){
-  const has = !!value;
-  const hh = has ? value.split(":")[0] : "";
-  const mm = has ? value.split(":")[1] : "00";
-  return `<div class="timepick">
-    <select class="inp" id="e-hour">
-      <option value="" ${has?"":"selected"}>no time</option>
-      ${HOUR_LABELS.map(h=>`<option value="${h.v}" ${h.v===hh?"selected":""}>${h.label}</option>`).join("")}
-    </select>
-    <select class="inp" id="e-min" ${has?"":"disabled"}>
-      <option value="00" ${mm==="00"?"selected":""}>:00</option>
-      <option value="30" ${mm==="30"?"selected":""}>:30</option>
-    </select>
-  </div>`;
-}
 function magnetHTML(m, opts){
   const k = KIND_META[m.kind] || KIND_META.note;
   const o = opts || {};
@@ -7663,7 +7585,6 @@ function todoTrayItems(t){
 function traySub(i){
   return [i.city, i.hint].filter(Boolean).join(" · ");
 }
-const isReusableId = id => /^sug:(interest|base):/.test(id||"");
 
 function resolveDragged(t, id){
   if(!id) return null;
@@ -9168,14 +9089,6 @@ function cityMapHTML(t, city, idx){
 let coverW = 0;
 if(typeof addEventListener === "function") addEventListener("resize", ()=>{ clearTimeout(coverW); coverW = setTimeout(()=>{ if(view.name === "trip" && view.tab === "cover" && !document.querySelector(".modal")) render(); }, 180); });
 
-function coverageHTML(t){
-  const maps = t.cities.map((c,i)=>cityMapHTML(t, c, i)).filter(Boolean);
-  if(!maps.length) return "";
-  return `<details class="coverage" ${maps.length?"open":""}>
-    <summary>Coverage by city<span>where each day takes you</span></summary>
-    ${maps.join("")}
-  </details>`;
-}
 /* Its own tab: it answers "have I seen enough of this city", which is a
    different question from "what am I doing on Tuesday". */
 function coverTabHTML(t){
@@ -10597,36 +10510,9 @@ function drawEditor(){
     const c = m.cityId ? cityById(t, m.cityId) : null;
     return c ? c.name : (t.cities[0] ? t.cities[0].name : "");
   })();
-  // Where does it sit? Same job as a drag, for when dragging is a nuisance —
-  // a long trip, a trackpad, or a day that is nowhere near the one you are on.
-  const allDays = tripDays(t);
-  const whenBlock = (m.kind==="fly" || !allDays.length) ? "" : `
-    <div class="field">
-      <label>Which day</label>
-      <div class="row">
-        <select class="inp" id="e-day" data-act="e-day">
-          <option value="tray" ${m.board!=="cal"?"selected":""}>Not on a day yet — your magnets</option>
-          ${allDays.map((dd,ix)=>{
-            const lk = dayLocked(t, dd), on = (m.board==="cal" && m.day===dd);
-            return `<option value="${dd}" ${on?"selected":""} ${lk&&!on?"disabled":""}
-              >Day ${ix+1} · ${esc(dayLabel(dd))}${lk?" · finalised":""}</option>`;
-          }).join("")}
-        </select>
-        <select class="inp" id="e-slot" data-act="e-slot" style="flex:none;width:auto"
-          ${m.board!=="cal"?"disabled":""}>
-          ${SLOTS.concat(MEALS).map(sl=>
-            `<option value="${sl.id}" ${m.slot===sl.id?"selected":""}>${sl.label}</option>`).join("")}
-          <option value="transit" ${m.slot==="transit"?"selected":""}>Getting around</option>
-        </select>
-      </div>
-      <div class="hint">Moves it there as if you had dragged it. Finalised days are greyed out.</div>
-    </div>`;
 
-  const rep0 = placeHours(t, m) || {open:"", closed:""};
-  const shutNow = magnetShut(m);
 
   const fr = edState.find || {};
-  const whyLine = m.why ? `<p class="est" style="margin:0 0 14px">${esc(m.why)}${m.src==="claude" ? " <i>Suggested by Claude</i>" : ""}</p>` : "";
   const findBlock = `
     <div class="field">
       ${pinned
@@ -11156,8 +11042,6 @@ function itineraryHTML(t){
         `<figure>${imageSVG(im)}${im.caption?`<figcaption>${esc(im.caption)}</figcaption>`:""}</figure>`).join("")}</div>`:""}
     </section>`;
   };
-  const listBlock = (title, ms) => ms.length ? `<section class="plist"><h3>${title}</h3><ul>${
-    ms.map(m=>`<li><b>${esc(m.label)}</b>${m.note?` — ${esc(m.note)}`:""}</li>`).join("")}</ul></section>` : "";
   const todo = TODO_COLS.map(c=>{
     const ms = magnetsIn(t, m=>m.board==="todo"&&m.col===c.id);
     return ms.length ? `<div class="pcol"><h4>${c.label}</h4><ul>${
