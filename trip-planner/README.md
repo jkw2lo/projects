@@ -4,7 +4,7 @@ A guided trip planner: answer a few questions, pick an itinerary, then drag it i
 
 | | What it is |
 |---|---|
-| [Demo](https://jkw2lo.github.io/projects/trip-planner/) (`index.html`) | Opens in any browser. Runs without Claude, on the built-in planner and city guides, and saves to that browser. |
+| [Demo](https://jkw2lo.github.io/projects/trip-planner/) (`index.html`) | Opens in any browser. Runs without Claude, on the built-in planner and full guides to 20 cities, and saves to that browser. |
 | [Full version](trip-planner-full.html) (`trip-planner-full.html`) | Runs as an artifact in your own Claude account. |
 
 The full version adds:
