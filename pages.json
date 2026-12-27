@@ -2088,7 +2088,7 @@
         "details": [
           "Faded means not open yet; a badge shows unread counts; ⌥1 to ⌥4 jump from the keyboard",
           "Bring here moves every app tab from other windows into the one you're in, still pinned and without reloading",
-          "App tabs are pinned at the left of Chrome's tab strip, and an entry can be a site and a path, so each project keeps its own tab"
+          "Icons come as each site's logo, flat circles or thin line symbols, in three sizes"
         ],
         "media": [
           {
@@ -2103,10 +2103,10 @@
       },
       {
         "title": "Pop-ups, tucked away",
-        "text": "Cookie banners, newsletter boxes and ad-blocker nags slide into a small dock at the side instead of covering the page, and the page scrolls again.",
+        "text": "Cookie banners, newsletter boxes, log-in walls and “turn off your ad blocker” messages slide into a small dock at the side instead of covering the page, and the page scrolls again.",
         "details": [
-          "Show brings one back, for the times it was a dialog you wanted",
-          "Or block them outright instead of docking them",
+          "Reddit's log-in prompts are caught too, and Log In still opens when you click it yourself",
+          "Show brings one back, for the times it was a dialog you wanted; or block them outright",
           "New windows a page tries to open without a click are cancelled"
         ],
         "media": [
@@ -2120,9 +2120,9 @@
         "title": "YouTube Focus",
         "text": "For when you open YouTube to find one thing and end up scrolling. Its home page and search results become one calm screen: a plain search bar with your own category shortcuts, and four results at a time, with no recommendations, Shorts or sponsored videos.",
         "details": [
-          "Up to five sets of results per search, then it asks for new words",
-          "Or a video roulette with a few spins an hour, or just your saved videos",
-          "Regular YouTube is one click away when you need it"
+          "A video roulette deals a few random picks, with only so many spins an hour",
+          "Videos you've watched or skipped stay out of roulette and your categories; a search you type still shows everything",
+          "Search today, this week, this month or this year, with up to five sets of results"
         ],
         "media": [
           {
@@ -2133,11 +2133,11 @@
       },
       {
         "title": "A clean player",
-        "text": "Videos play on a calm page with only the player and a slim bar: back to Focus, save, or never show this channel again. No comments, no description, no Up next. When the video ends, a 10-second ring takes you back to search.",
+        "text": "Videos play on a calm page with only the player and a slim bar: back to Focus, save, or never show this channel again. No description, no Up next, and comments only if you ask for them. When the video ends, a 10-second ring takes you back to search.",
         "details": [
+          "Comments open in a panel beside the video, without the recommendations; or turn them off altogether",
           "It's YouTube's own player, so every video works, even ones that block embedding",
-          "YouTube ads are stripped out before the video starts, and any that slip through are fast-forwarded",
-          "The bar tucks away after a while and comes back when you point at the top"
+          "YouTube ads are stripped out before the video starts, and any that slip through are fast-forwarded"
         ],
         "media": [
           {
@@ -2182,7 +2182,7 @@
         ],
         [
           "Code",
-          "About 8,300 lines"
+          "About 10,100 lines"
         ]
       ]
     }
