@@ -973,12 +973,12 @@
   },
   "groundwork_habits_tasks": {
     "phones": {
-      "alt": "Groundwork on a phone: today's habit rings, a focus timer growing a seedling, leg exercises to tap off, and the year in check-ins",
+      "alt": "Groundwork on a phone: today's habit rings, a focus timer growing a seedling, chores to tap off by person, and leg exercises to log",
       "images": [
         "stage/groundwork/habits.png",
         "stage/groundwork/focus.png",
-        "stage/groundwork/workout.png",
-        "stage/groundwork/year.png"
+        "stage/groundwork/chores.png",
+        "stage/groundwork/workout.png"
       ]
     },
     "slides": [
@@ -987,20 +987,16 @@
         "alt": "Groundwork on a desktop: 2 of 5 done, with a ring for each habit"
       },
       {
+        "src": "stage/groundwork/wall-habits.jpg",
+        "alt": "Wall mode on a tablet: five large habit rings filling the screen, with a side bar for Habits, Tasks, Chores and Recipes"
+      },
+      {
         "src": "stage/groundwork/month.jpg",
         "alt": "The Month view: a small calendar for each habit, with this month against last"
-      },
-      {
-        "src": "stage/groundwork/year-desktop.jpg",
-        "alt": "The Year view: 417 check-ins and a grid for each habit"
-      },
-      {
-        "src": "stage/groundwork/workout-desktop.jpg",
-        "alt": "Workout mode: Pull day, with a circle for each exercise"
       }
     ],
     "nerdy": {
-      "text": "The whole app is one HTML file with no framework: habits, focus timer, workouts, charts and all.",
+      "text": "The whole app is one HTML file with no framework: habits, focus timer, chores, workouts, charts and all.",
       "details": [
         "Sign in with Google or GitHub and changes arrive live on every device through Firestore",
         "Each device can keep its own layout of the same data",
@@ -1009,7 +1005,7 @@
       "specs": [
         [
           "Runs on",
-          "Phone and desktop"
+          "Phone, tablet and desktop"
         ],
         [
           "Built with",
@@ -1025,13 +1021,111 @@
         ],
         [
           "Code",
-          "About 8,600 lines"
+          "About 10,600 lines"
         ]
       ]
-    }
+    },
+    "features": [
+      {
+        "title": "Your year at a glance",
+        "text": "Tap a ring when you do a habit. Month and Year views show every check-in, your best runs and how you've progressed.",
+        "details": [
+          "Each habit's year as a grid, month by month",
+          "This month so far against the same days last month",
+          "Mark days away and your streak carries straight over them"
+        ],
+        "media": [
+          {
+            "src": "stage/groundwork/year-desktop.jpg",
+            "alt": "The Year view: 417 check-ins, 107 days showed up, longest run 32, and a grid for each habit"
+          }
+        ]
+      },
+      {
+        "title": "Tasks you tap, not type",
+        "text": "Add tasks suggests your chores and everyday to-dos, so most of the day's list takes a few taps. Then start focus and take them one by one.",
+        "details": [
+          "Finish a chore here and it's logged in Chores too",
+          "Need longer? Add 5 or 15 minutes, and the extra time is counted",
+          "A seedling, tower or gumball scene grows as you work"
+        ],
+        "media": [
+          {
+            "src": "stage/groundwork/add-tasks.jpg",
+            "alt": "Add tasks: a grid of chores to tap, with Cook dinner and Clean bath picked and their minutes below"
+          }
+        ]
+      },
+      {
+        "title": "Who did what around the house",
+        "text": "Pick a name, tap the chore, and it's logged. Daily, weekly and monthly chores come back around on their own, and the tally shows how the time is split.",
+        "details": [
+          "Four layouts, including one where each person has a side of every tile",
+          "Plan chores for certain days, and keep the ones you missed",
+          "Two phones can log at once without losing an entry"
+        ],
+        "media": [
+          {
+            "src": "stage/groundwork/chores.jpg",
+            "alt": "The Chores tab: 3 chores and 30 minutes today, with a tile for each chore and who did it"
+          },
+          {
+            "src": "stage/groundwork/tally.jpg",
+            "alt": "The tally for this week: Sam 2 h 40 min, Alex 2 h 50 min, and a table by chore"
+          }
+        ]
+      },
+      {
+        "title": "Made for the wall",
+        "text": "Wall mode fills a shared tablet with the tabs you pick, big enough to read from a few steps away. Start it from any tab and it opens right there.",
+        "details": [
+          "Habit rings grow to fill the screen, upright or sideways",
+          "Asks what to show once, then remembers it on that tablet",
+          "Keeps the screen awake, with an optional code to leave"
+        ],
+        "media": [
+          {
+            "src": "stage/groundwork/wall-tasks.jpg",
+            "alt": "Tasks in wall mode: large rows with big check circles, times and play buttons"
+          },
+          {
+            "src": "stage/groundwork/wall-habits.jpg",
+            "alt": "Habits in wall mode: five large rings filling the screen"
+          }
+        ]
+      },
+      {
+        "title": "Workouts, one tap per set",
+        "text": "In workout mode, each exercise becomes a circle you tap as your sets go in.",
+        "details": [
+          "Deal me a workout picks from today's plan and what's overdue",
+          "Tells you when to add weight, or step back if sets fall short",
+          "Weekly sets per muscle group, records and a monthly review"
+        ],
+        "media": [
+          {
+            "src": "stage/groundwork/workout-desktop.jpg",
+            "alt": "Workout mode: Legs and Cardio day, with a circle for each exercise and the overdue ones in red"
+          }
+        ]
+      },
+      {
+        "title": "Yours on every device",
+        "text": "Sign in with Google or GitHub and changes arrive live everywhere.",
+        "details": [
+          "A phone, a desktop and a wall tablet can each show a different layout",
+          "My Recipe Book can open in a tab of its own",
+          "Back up everything to one file, and import it anywhere"
+        ]
+      }
+    ]
   },
   "recipe_book": {
     "slides": [
+      {
+        "src": "stage/recipe-book/menu-cook.jpg",
+        "alt": "Cooking a four-dish menu: the current step with its amounts, and what's going on meanwhile beside it"
+      },
       {
         "src": "stage/recipe-book/recipe.jpg",
         "alt": "Chewy chocolate chip cookies: the real times, then the ingredients, beside the recipe list and its cuisine and type filters"
@@ -1039,22 +1133,19 @@
       {
         "src": "stage/recipe-book/search.jpg",
         "alt": "Searching chicken: four recipes, title matches first, one found through its chicken stock, with the filter counts following the search"
-      },
-      {
-        "src": "stage/recipe-book/tonkatsu.jpg",
-        "alt": "Tonkatsu, with a note on why it takes longer than the source claims"
       }
     ],
     "nerdy": {
       "text": "One HTML file that works offline by double-clicking it, recipes and all.",
       "details": [
-        "Tests cover the timers, imports and backups",
+        "The menu planner tries about a hundred cooking orders and keeps the one that lets you start latest",
+        "Tests cover the timers, imports, backups and cooking orders",
         "It keeps the screen awake while you cook"
       ],
       "specs": [
         [
           "Runs on",
-          "Phone and desktop"
+          "Phone, tablet and desktop"
         ],
         [
           "Built with",
@@ -1070,10 +1161,103 @@
         ],
         [
           "Code",
-          "About 5,300 lines"
+          "About 7,100 lines"
         ]
       ]
-    }
+    },
+    "features": [
+      {
+        "title": "A whole menu in one cooking order",
+        "text": "Pick several recipes and they become one plan, worked back from when you want to eat. While the cookie dough chills, it has you making the salad.",
+        "details": [
+          "Similar prep is grouped, so the chopping for several dishes happens together",
+          "The current step stays put, with what's cooking meanwhile beside it",
+          "Running late? One tap re-times the rest"
+        ],
+        "media": [
+          {
+            "src": "stage/recipe-book/menu-columns.jpg",
+            "alt": "The whole order as columns, one per dish: tonkatsu, zaru soba, macaroni salad and matcha cookies, with time running down"
+          },
+          {
+            "src": "stage/recipe-book/menu-cook.jpg",
+            "alt": "The current step, mixing the salad dressing, with the pasta boiling and the cookie dough chilling meanwhile"
+          }
+        ]
+      },
+      {
+        "title": "One list to get everything out",
+        "text": "Everything the menu needs, added up across the dishes and sorted by where it's kept.",
+        "details": [
+          "Each dish's share sits beside the total",
+          "Tick things off as you find them"
+        ],
+        "media": [
+          {
+            "src": "stage/recipe-book/menu-ingredients.jpg",
+            "alt": "The ingredients list: 35 things to get out, under Vegetables, fruit & herbs and Cupboard, with each dish's share"
+          }
+        ]
+      },
+      {
+        "title": "A menu card, like a restaurant's",
+        "text": "Set the dishes in one of eight styles, from bistro to dim sum slip. Print it, or send it as a phone menu.",
+        "details": [
+          "The menu travels inside the link itself, so nothing is uploaded"
+        ],
+        "media": [
+          {
+            "src": "stage/recipe-book/menu-card.jpg",
+            "alt": "A menu card for Saturday dinner in the Izakaya style: mains and sides in cream and gold on black"
+          }
+        ]
+      },
+      {
+        "title": "Honest timing",
+        "text": "Every recipe splits its time into hands-on, waiting and cooking.",
+        "details": [
+          "A note flags when the source's total leaves time out",
+          "Sort the book by real total time",
+          "Waiting steps are marked, so you know when you're free"
+        ],
+        "media": [
+          {
+            "src": "stage/recipe-book/tonkatsu.jpg",
+            "alt": "Tonkatsu, with a note that the source's 30 minutes is nearer 1 hr 8 min"
+          }
+        ]
+      },
+      {
+        "title": "Ingredients at each step",
+        "text": "Efficient view gives one short line per step, with its amounts right beside it.",
+        "details": [
+          "No scrolling back up to check how much flour",
+          "Split into parts (sauce, breading, frying), in the order you make them",
+          "Full view keeps the source's complete instructions"
+        ],
+        "media": [
+          {
+            "src": "stage/recipe-book/steps.png",
+            "alt": "Tonkatsu in Efficient view: numbered steps grouped by part, each with its ingredient amounts and a timer badge"
+          }
+        ]
+      },
+      {
+        "title": "Fits your kitchen, and your counter",
+        "text": "Change the servings or pan size and every amount recalculates. Tablet mode puts the filters first, with bigger buttons for floury hands.",
+        "details": [
+          "US or metric, in kitchen fractions like 1/2 cup, not 0.5",
+          "Tap a step's time to start a countdown, several at once",
+          "Four text sizes, and cook mode keeps the screen awake"
+        ],
+        "media": [
+          {
+            "src": "stage/recipe-book/tablet.jpg",
+            "alt": "Tablet mode: large cuisine and type filters above four columns of recipes"
+          }
+        ]
+      }
+    ]
   },
   "cha-chaan-teng-rush": {
     "slides": [

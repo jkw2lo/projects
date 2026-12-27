@@ -73,6 +73,169 @@
         "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
         "wait:800"
       ]
+    },
+    {
+      "file": "month.jpg",
+      "size": [
+        1440,
+        900
+      ],
+      "settle": 1500,
+      "steps": [
+        "eval:const pad = n => String(n).padStart(2, '0'); const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); const ago = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return key(d); }; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const habits = [ { id: 'h1', name: 'Move', emoji: '🏃', glaze: 'moss', cat: 'c-body', rate: 0.86 }, { id: 'h2', name: 'Read', emoji: '📖', glaze: 'indigo', cat: 'c-mind', rate: 0.78 }, { id: 'h3', name: 'Water', emoji: '💧', glaze: 'sea', cat: 'c-body', rate: 0.93 }, { id: 'h4', name: 'Stretch', emoji: '🧘', glaze: 'teal', cat: 'c-body', rate: 0.7 }, { id: 'h5', name: 'Journal', emoji: '✍️', glaze: 'plum', cat: 'c-mind', rate: 0.64 } ]; const log = {}; for (let n = 110; n >= 1; n--) { if (n >= 24 && n <= 27) continue; const day = ago(n), done = habits.filter(h => n < 9 ? (h.id !== 'h5' || n % 3) : rnd() < h.rate).map(h => h.id); if (done.length) log[day] = done; } log[ago(0)] = ['h1', 'h3']; const tasks = [ { id: 't1', text: 'Reply to the landlord', mins: 10, day: ago(0), done: true, doneAt: ago(0) + 'T09:40' }, { id: 't2', text: 'Draft the trip budget', mins: 25, day: ago(0), done: false, doneAt: null }, { id: 't3', text: 'Book the dentist', mins: 5, day: ago(0), done: false, doneAt: null }, { id: 't4', text: 'Sort the photo backlog', mins: 45, day: ago(0), done: false, doneAt: null } ]; const sessions = [{ id: 's1', taskId: 't1', text: 'Reply to the landlord', day: ago(0), at: '09:30', spent: 610, done: true }]; const state = { v: 4, categories: [{ id: 'c-body', name: 'Body' }, { id: 'c-mind', name: 'Mind' }], habits: habits.map(h => ({ id: h.id, name: h.name, emoji: h.emoji, glaze: h.glaze, created: ago(110), cat: h.cat, retired: null })), grouped: false, spans: [{ id: 'sp1', kind: 'away', from: ago(27), to: ago(24), reason: 'Lisbon', habits: null }], tasks, sessions, scene: 'plant', log, reminder: { on: false, times: [] }, sound: false, notify: false, layouts: [{ mode: 'auto', cols: 0, rows: 0, cells: [], size: 1, id: 'l1', name: 'Layout 1' }], savedAt: Date.now() }; localStorage.setItem('day-rings-v1', JSON.stringify(state)); localStorage.setItem('day-rings-v1:nudged', '1');",
+        "reload",
+        "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
+        "click:[data-view=month]",
+        "wait:900"
+      ]
+    },
+    {
+      "file": "year-desktop.jpg",
+      "size": [
+        1440,
+        900
+      ],
+      "settle": 1500,
+      "steps": [
+        "eval:const pad = n => String(n).padStart(2, '0'); const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); const ago = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return key(d); }; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const habits = [ { id: 'h1', name: 'Move', emoji: '🏃', glaze: 'moss', cat: 'c-body', rate: 0.86 }, { id: 'h2', name: 'Read', emoji: '📖', glaze: 'indigo', cat: 'c-mind', rate: 0.78 }, { id: 'h3', name: 'Water', emoji: '💧', glaze: 'sea', cat: 'c-body', rate: 0.93 }, { id: 'h4', name: 'Stretch', emoji: '🧘', glaze: 'teal', cat: 'c-body', rate: 0.7 }, { id: 'h5', name: 'Journal', emoji: '✍️', glaze: 'plum', cat: 'c-mind', rate: 0.64 } ]; const log = {}; for (let n = 110; n >= 1; n--) { if (n >= 24 && n <= 27) continue; const day = ago(n), done = habits.filter(h => n < 9 ? (h.id !== 'h5' || n % 3) : rnd() < h.rate).map(h => h.id); if (done.length) log[day] = done; } log[ago(0)] = ['h1', 'h3']; const tasks = [ { id: 't1', text: 'Reply to the landlord', mins: 10, day: ago(0), done: true, doneAt: ago(0) + 'T09:40' }, { id: 't2', text: 'Draft the trip budget', mins: 25, day: ago(0), done: false, doneAt: null }, { id: 't3', text: 'Book the dentist', mins: 5, day: ago(0), done: false, doneAt: null }, { id: 't4', text: 'Sort the photo backlog', mins: 45, day: ago(0), done: false, doneAt: null } ]; const sessions = [{ id: 's1', taskId: 't1', text: 'Reply to the landlord', day: ago(0), at: '09:30', spent: 610, done: true }]; const state = { v: 4, categories: [{ id: 'c-body', name: 'Body' }, { id: 'c-mind', name: 'Mind' }], habits: habits.map(h => ({ id: h.id, name: h.name, emoji: h.emoji, glaze: h.glaze, created: ago(110), cat: h.cat, retired: null })), grouped: false, spans: [{ id: 'sp1', kind: 'away', from: ago(27), to: ago(24), reason: 'Lisbon', habits: null }], tasks, sessions, scene: 'plant', log, reminder: { on: false, times: [] }, sound: false, notify: false, layouts: [{ mode: 'auto', cols: 0, rows: 0, cells: [], size: 1, id: 'l1', name: 'Layout 1' }], savedAt: Date.now() }; localStorage.setItem('day-rings-v1', JSON.stringify(state)); localStorage.setItem('day-rings-v1:nudged', '1');",
+        "reload",
+        "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
+        "click:[data-view=year]",
+        "wait:900"
+      ]
+    },
+    {
+      "file": "workout-desktop.jpg",
+      "size": [
+        1440,
+        760
+      ],
+      "settle": 1500,
+      "steps": [
+        "eval:const pad = n => String(n).padStart(2, '0'); const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); const ago = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return key(d); }; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const habits = [ { id: 'h1', name: 'Move', emoji: '🏃', glaze: 'moss', cat: 'c-body', rate: 0.86 }, { id: 'h2', name: 'Read', emoji: '📖', glaze: 'indigo', cat: 'c-mind', rate: 0.78 }, { id: 'h3', name: 'Water', emoji: '💧', glaze: 'sea', cat: 'c-body', rate: 0.93 }, { id: 'h4', name: 'Stretch', emoji: '🧘', glaze: 'teal', cat: 'c-body', rate: 0.7 }, { id: 'h5', name: 'Journal', emoji: '✍️', glaze: 'plum', cat: 'c-mind', rate: 0.64 } ]; const log = {}; for (let n = 110; n >= 1; n--) { if (n >= 24 && n <= 27) continue; const day = ago(n), done = habits.filter(h => n < 9 ? (h.id !== 'h5' || n % 3) : rnd() < h.rate).map(h => h.id); if (done.length) log[day] = done; } log[ago(0)] = ['h1', 'h3']; const tasks = [ { id: 't1', text: 'Reply to the landlord', mins: 10, day: ago(0), done: true, doneAt: ago(0) + 'T09:40' }, { id: 't2', text: 'Draft the trip budget', mins: 25, day: ago(0), done: false, doneAt: null }, { id: 't3', text: 'Book the dentist', mins: 5, day: ago(0), done: false, doneAt: null }, { id: 't4', text: 'Sort the photo backlog', mins: 45, day: ago(0), done: false, doneAt: null } ]; const sessions = [{ id: 's1', taskId: 't1', text: 'Reply to the landlord', day: ago(0), at: '09:30', spent: 610, done: true }]; const state = { v: 4, categories: [{ id: 'c-body', name: 'Body' }, { id: 'c-mind', name: 'Mind' }], habits: habits.map(h => ({ id: h.id, name: h.name, emoji: h.emoji, glaze: h.glaze, created: ago(110), cat: h.cat, retired: null })), grouped: false, spans: [{ id: 'sp1', kind: 'away', from: ago(27), to: ago(24), reason: 'Lisbon', habits: null }], tasks, sessions, scene: 'plant', log, reminder: { on: false, times: [] }, sound: false, notify: false, layouts: [{ mode: 'auto', cols: 0, rows: 0, cells: [], size: 1, id: 'l1', name: 'Layout 1' }], savedAt: Date.now(), workout: { on: true, setup: true, shape: 'circle', shapeV: 2 } }; localStorage.setItem('day-rings-v1', JSON.stringify(state)); localStorage.setItem('day-rings-v1:nudged', '1');",
+        "reload",
+        "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
+        "click:[data-sec=workout]",
+        "click:#btn-settings",
+        "click:#ws-demo",
+        "click:[data-wv=today]",
+        "eval:document.getElementById('wo-helpbar').hidden = true; document.getElementById('wo-demo').hidden = true; const k = document.querySelector('[data-hint=keep]'); if (k) k.click();"
+      ]
+    },
+    {
+      "file": "wall-habits.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "settle": 1500,
+      "steps": [
+        "eval:const pad = n => String(n).padStart(2, '0'); const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); const ago = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return key(d); }; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const habits = [ { id: 'h1', name: 'Move', emoji: '🏃', glaze: 'moss', cat: 'c-body', rate: 0.86 }, { id: 'h2', name: 'Read', emoji: '📖', glaze: 'indigo', cat: 'c-mind', rate: 0.78 }, { id: 'h3', name: 'Water', emoji: '💧', glaze: 'sea', cat: 'c-body', rate: 0.93 }, { id: 'h4', name: 'Stretch', emoji: '🧘', glaze: 'teal', cat: 'c-body', rate: 0.7 }, { id: 'h5', name: 'Journal', emoji: '✍️', glaze: 'plum', cat: 'c-mind', rate: 0.64 } ]; const log = {}; for (let n = 110; n >= 1; n--) { if (n >= 24 && n <= 27) continue; const day = ago(n), done = habits.filter(h => n < 9 ? (h.id !== 'h5' || n % 3) : rnd() < h.rate).map(h => h.id); if (done.length) log[day] = done; } log[ago(0)] = ['h1', 'h3']; const tasks = [ { id: 't1', text: 'Reply to the landlord', mins: 10, day: ago(0), done: true, doneAt: ago(0) + 'T09:40' }, { id: 't2', text: 'Draft the trip budget', mins: 25, day: ago(0), done: false, doneAt: null }, { id: 't3', text: 'Book the dentist', mins: 5, day: ago(0), done: false, doneAt: null }, { id: 't4', text: 'Sort the photo backlog', mins: 45, day: ago(0), done: false, doneAt: null } ]; const sessions = [{ id: 's1', taskId: 't1', text: 'Reply to the landlord', day: ago(0), at: '09:30', spent: 610, done: true }]; const state = { v: 4, categories: [{ id: 'c-body', name: 'Body' }, { id: 'c-mind', name: 'Mind' }], habits: habits.map(h => ({ id: h.id, name: h.name, emoji: h.emoji, glaze: h.glaze, created: ago(110), cat: h.cat, retired: null })), grouped: false, spans: [{ id: 'sp1', kind: 'away', from: ago(27), to: ago(24), reason: 'Lisbon', habits: null }], tasks, sessions, scene: 'plant', log, reminder: { on: false, times: [] }, sound: false, notify: false, layouts: [{ mode: 'auto', cols: 0, rows: 0, cells: [], size: 1, id: 'l1', name: 'Layout 1' }], savedAt: Date.now() }; localStorage.setItem('day-rings-v1', JSON.stringify(state)); localStorage.setItem('day-rings-v1:nudged', '1');",
+        "eval:const K = 'day-rings-v1', st = JSON.parse(localStorage.getItem(K)); const p2 = n => String(n).padStart(2, '0'); const day = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }; let q = 11; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647; const jobs = [['coffee', 5, 0.5], ['dw-empty', 10, 0.7], ['dw-load', 10, 0.75], ['counters', 5, 0.7], ['dinner', 45, 0.8], ['v-living', 15, 0.4], ['v-wash', 5, 0.3], ['toilet', 15, 0.15], ['bath', 20, 0.12], ['trash', 10, 0.35]]; const log = []; for (let n = 55; n >= 1; n--) jobs.forEach((j, i) => { if (rn() < j[2]) log.push({ id: 'e' + n + '-' + i, c: j[0], w: rn() < 0.52 ? 'p1' : 'p2', d: day(n), t: p2(8 + i) + ':15', m: j[1], u: 1 }); }); [['dw-empty', 'p1', 10], ['counters', 'p2', 5], ['v-living', 'p1', 15]].forEach((x, i) => log.push({ id: 'n' + i, c: x[0], w: x[1], d: day(0), t: '08:' + p2(10 + i * 9), m: x[2], u: 1 })); st.chores = { v: 2, on: true, people: [{ id: 'p1', name: 'Sam', c: 'indigo' }, { id: 'p2', name: 'Alex', c: 'ochre' }], log }; st.recipes = { on: true }; localStorage.setItem(K, JSON.stringify(st)); localStorage.setItem(K + ':wall-secs', JSON.stringify(['habits', 'tasks', 'chores', 'recipes'])); localStorage.setItem(K + ':chore-who', 'p1');",
+        "reload",
+        "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
+        "wait:800",
+        "click:#btn-wall",
+        "wait:900"
+      ]
+    },
+    {
+      "file": "wall-tasks.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "settle": 1500,
+      "steps": [
+        "eval:const pad = n => String(n).padStart(2, '0'); const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); const ago = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return key(d); }; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const habits = [ { id: 'h1', name: 'Move', emoji: '🏃', glaze: 'moss', cat: 'c-body', rate: 0.86 }, { id: 'h2', name: 'Read', emoji: '📖', glaze: 'indigo', cat: 'c-mind', rate: 0.78 }, { id: 'h3', name: 'Water', emoji: '💧', glaze: 'sea', cat: 'c-body', rate: 0.93 }, { id: 'h4', name: 'Stretch', emoji: '🧘', glaze: 'teal', cat: 'c-body', rate: 0.7 }, { id: 'h5', name: 'Journal', emoji: '✍️', glaze: 'plum', cat: 'c-mind', rate: 0.64 } ]; const log = {}; for (let n = 110; n >= 1; n--) { if (n >= 24 && n <= 27) continue; const day = ago(n), done = habits.filter(h => n < 9 ? (h.id !== 'h5' || n % 3) : rnd() < h.rate).map(h => h.id); if (done.length) log[day] = done; } log[ago(0)] = ['h1', 'h3']; const tasks = [ { id: 't1', text: 'Reply to the landlord', mins: 10, day: ago(0), done: true, doneAt: ago(0) + 'T09:40' }, { id: 't2', text: 'Draft the trip budget', mins: 25, day: ago(0), done: false, doneAt: null }, { id: 't3', text: 'Book the dentist', mins: 5, day: ago(0), done: false, doneAt: null }, { id: 't4', text: 'Sort the photo backlog', mins: 45, day: ago(0), done: false, doneAt: null } ]; const sessions = [{ id: 's1', taskId: 't1', text: 'Reply to the landlord', day: ago(0), at: '09:30', spent: 610, done: true }]; const state = { v: 4, categories: [{ id: 'c-body', name: 'Body' }, { id: 'c-mind', name: 'Mind' }], habits: habits.map(h => ({ id: h.id, name: h.name, emoji: h.emoji, glaze: h.glaze, created: ago(110), cat: h.cat, retired: null })), grouped: false, spans: [{ id: 'sp1', kind: 'away', from: ago(27), to: ago(24), reason: 'Lisbon', habits: null }], tasks, sessions, scene: 'plant', log, reminder: { on: false, times: [] }, sound: false, notify: false, layouts: [{ mode: 'auto', cols: 0, rows: 0, cells: [], size: 1, id: 'l1', name: 'Layout 1' }], savedAt: Date.now() }; localStorage.setItem('day-rings-v1', JSON.stringify(state)); localStorage.setItem('day-rings-v1:nudged', '1');",
+        "eval:const K = 'day-rings-v1', st = JSON.parse(localStorage.getItem(K)); const p2 = n => String(n).padStart(2, '0'); const day = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }; let q = 11; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647; const jobs = [['coffee', 5, 0.5], ['dw-empty', 10, 0.7], ['dw-load', 10, 0.75], ['counters', 5, 0.7], ['dinner', 45, 0.8], ['v-living', 15, 0.4], ['v-wash', 5, 0.3], ['toilet', 15, 0.15], ['bath', 20, 0.12], ['trash', 10, 0.35]]; const log = []; for (let n = 55; n >= 1; n--) jobs.forEach((j, i) => { if (rn() < j[2]) log.push({ id: 'e' + n + '-' + i, c: j[0], w: rn() < 0.52 ? 'p1' : 'p2', d: day(n), t: p2(8 + i) + ':15', m: j[1], u: 1 }); }); [['dw-empty', 'p1', 10], ['counters', 'p2', 5], ['v-living', 'p1', 15]].forEach((x, i) => log.push({ id: 'n' + i, c: x[0], w: x[1], d: day(0), t: '08:' + p2(10 + i * 9), m: x[2], u: 1 })); st.chores = { v: 2, on: true, people: [{ id: 'p1', name: 'Sam', c: 'indigo' }, { id: 'p2', name: 'Alex', c: 'ochre' }], log }; st.recipes = { on: true }; localStorage.setItem(K, JSON.stringify(st)); localStorage.setItem(K + ':wall-secs', JSON.stringify(['habits', 'tasks', 'chores', 'recipes'])); localStorage.setItem(K + ':chore-who', 'p1');",
+        "reload",
+        "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
+        "wait:800",
+        "click:[data-sec=tasks]",
+        "click:#btn-wall",
+        "click:#btn-add-tasks",
+        "click:#t-ideas [data-chore=dinner]",
+        "click:#t-ideas [data-chore=bath]",
+        "click:#t-close",
+        "eval:const n=document.getElementById('next-later'); if (n && document.getElementById('dlg-next').open) n.click()",
+        "wait:900"
+      ]
+    },
+    {
+      "file": "add-tasks.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "settle": 1500,
+      "steps": [
+        "eval:const pad = n => String(n).padStart(2, '0'); const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); const ago = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return key(d); }; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const habits = [ { id: 'h1', name: 'Move', emoji: '🏃', glaze: 'moss', cat: 'c-body', rate: 0.86 }, { id: 'h2', name: 'Read', emoji: '📖', glaze: 'indigo', cat: 'c-mind', rate: 0.78 }, { id: 'h3', name: 'Water', emoji: '💧', glaze: 'sea', cat: 'c-body', rate: 0.93 }, { id: 'h4', name: 'Stretch', emoji: '🧘', glaze: 'teal', cat: 'c-body', rate: 0.7 }, { id: 'h5', name: 'Journal', emoji: '✍️', glaze: 'plum', cat: 'c-mind', rate: 0.64 } ]; const log = {}; for (let n = 110; n >= 1; n--) { if (n >= 24 && n <= 27) continue; const day = ago(n), done = habits.filter(h => n < 9 ? (h.id !== 'h5' || n % 3) : rnd() < h.rate).map(h => h.id); if (done.length) log[day] = done; } log[ago(0)] = ['h1', 'h3']; const tasks = [ { id: 't1', text: 'Reply to the landlord', mins: 10, day: ago(0), done: true, doneAt: ago(0) + 'T09:40' }, { id: 't2', text: 'Draft the trip budget', mins: 25, day: ago(0), done: false, doneAt: null }, { id: 't3', text: 'Book the dentist', mins: 5, day: ago(0), done: false, doneAt: null }, { id: 't4', text: 'Sort the photo backlog', mins: 45, day: ago(0), done: false, doneAt: null } ]; const sessions = [{ id: 's1', taskId: 't1', text: 'Reply to the landlord', day: ago(0), at: '09:30', spent: 610, done: true }]; const state = { v: 4, categories: [{ id: 'c-body', name: 'Body' }, { id: 'c-mind', name: 'Mind' }], habits: habits.map(h => ({ id: h.id, name: h.name, emoji: h.emoji, glaze: h.glaze, created: ago(110), cat: h.cat, retired: null })), grouped: false, spans: [{ id: 'sp1', kind: 'away', from: ago(27), to: ago(24), reason: 'Lisbon', habits: null }], tasks, sessions, scene: 'plant', log, reminder: { on: false, times: [] }, sound: false, notify: false, layouts: [{ mode: 'auto', cols: 0, rows: 0, cells: [], size: 1, id: 'l1', name: 'Layout 1' }], savedAt: Date.now() }; localStorage.setItem('day-rings-v1', JSON.stringify(state)); localStorage.setItem('day-rings-v1:nudged', '1');",
+        "eval:const K = 'day-rings-v1', st = JSON.parse(localStorage.getItem(K)); const p2 = n => String(n).padStart(2, '0'); const day = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }; let q = 11; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647; const jobs = [['coffee', 5, 0.5], ['dw-empty', 10, 0.7], ['dw-load', 10, 0.75], ['counters', 5, 0.7], ['dinner', 45, 0.8], ['v-living', 15, 0.4], ['v-wash', 5, 0.3], ['toilet', 15, 0.15], ['bath', 20, 0.12], ['trash', 10, 0.35]]; const log = []; for (let n = 55; n >= 1; n--) jobs.forEach((j, i) => { if (rn() < j[2]) log.push({ id: 'e' + n + '-' + i, c: j[0], w: rn() < 0.52 ? 'p1' : 'p2', d: day(n), t: p2(8 + i) + ':15', m: j[1], u: 1 }); }); [['dw-empty', 'p1', 10], ['counters', 'p2', 5], ['v-living', 'p1', 15]].forEach((x, i) => log.push({ id: 'n' + i, c: x[0], w: x[1], d: day(0), t: '08:' + p2(10 + i * 9), m: x[2], u: 1 })); st.chores = { v: 2, on: true, people: [{ id: 'p1', name: 'Sam', c: 'indigo' }, { id: 'p2', name: 'Alex', c: 'ochre' }], log }; st.recipes = { on: true }; localStorage.setItem(K, JSON.stringify(st)); localStorage.setItem(K + ':wall-secs', JSON.stringify(['habits', 'tasks', 'chores', 'recipes'])); localStorage.setItem(K + ':chore-who', 'p1');",
+        "reload",
+        "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
+        "wait:800",
+        "click:[data-sec=tasks]",
+        "click:#btn-wall",
+        "click:#btn-add-tasks",
+        "click:#t-ideas [data-chore=dinner]",
+        "click:#t-ideas [data-chore=bath]",
+        "wait:900"
+      ]
+    },
+    {
+      "file": "chores.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "settle": 1500,
+      "steps": [
+        "eval:const pad = n => String(n).padStart(2, '0'); const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); const ago = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return key(d); }; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const habits = [ { id: 'h1', name: 'Move', emoji: '🏃', glaze: 'moss', cat: 'c-body', rate: 0.86 }, { id: 'h2', name: 'Read', emoji: '📖', glaze: 'indigo', cat: 'c-mind', rate: 0.78 }, { id: 'h3', name: 'Water', emoji: '💧', glaze: 'sea', cat: 'c-body', rate: 0.93 }, { id: 'h4', name: 'Stretch', emoji: '🧘', glaze: 'teal', cat: 'c-body', rate: 0.7 }, { id: 'h5', name: 'Journal', emoji: '✍️', glaze: 'plum', cat: 'c-mind', rate: 0.64 } ]; const log = {}; for (let n = 110; n >= 1; n--) { if (n >= 24 && n <= 27) continue; const day = ago(n), done = habits.filter(h => n < 9 ? (h.id !== 'h5' || n % 3) : rnd() < h.rate).map(h => h.id); if (done.length) log[day] = done; } log[ago(0)] = ['h1', 'h3']; const tasks = [ { id: 't1', text: 'Reply to the landlord', mins: 10, day: ago(0), done: true, doneAt: ago(0) + 'T09:40' }, { id: 't2', text: 'Draft the trip budget', mins: 25, day: ago(0), done: false, doneAt: null }, { id: 't3', text: 'Book the dentist', mins: 5, day: ago(0), done: false, doneAt: null }, { id: 't4', text: 'Sort the photo backlog', mins: 45, day: ago(0), done: false, doneAt: null } ]; const sessions = [{ id: 's1', taskId: 't1', text: 'Reply to the landlord', day: ago(0), at: '09:30', spent: 610, done: true }]; const state = { v: 4, categories: [{ id: 'c-body', name: 'Body' }, { id: 'c-mind', name: 'Mind' }], habits: habits.map(h => ({ id: h.id, name: h.name, emoji: h.emoji, glaze: h.glaze, created: ago(110), cat: h.cat, retired: null })), grouped: false, spans: [{ id: 'sp1', kind: 'away', from: ago(27), to: ago(24), reason: 'Lisbon', habits: null }], tasks, sessions, scene: 'plant', log, reminder: { on: false, times: [] }, sound: false, notify: false, layouts: [{ mode: 'auto', cols: 0, rows: 0, cells: [], size: 1, id: 'l1', name: 'Layout 1' }], savedAt: Date.now() }; localStorage.setItem('day-rings-v1', JSON.stringify(state)); localStorage.setItem('day-rings-v1:nudged', '1');",
+        "eval:const K = 'day-rings-v1', st = JSON.parse(localStorage.getItem(K)); const p2 = n => String(n).padStart(2, '0'); const day = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }; let q = 11; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647; const jobs = [['coffee', 5, 0.5], ['dw-empty', 10, 0.7], ['dw-load', 10, 0.75], ['counters', 5, 0.7], ['dinner', 45, 0.8], ['v-living', 15, 0.4], ['v-wash', 5, 0.3], ['toilet', 15, 0.15], ['bath', 20, 0.12], ['trash', 10, 0.35]]; const log = []; for (let n = 55; n >= 1; n--) jobs.forEach((j, i) => { if (rn() < j[2]) log.push({ id: 'e' + n + '-' + i, c: j[0], w: rn() < 0.52 ? 'p1' : 'p2', d: day(n), t: p2(8 + i) + ':15', m: j[1], u: 1 }); }); [['dw-empty', 'p1', 10], ['counters', 'p2', 5], ['v-living', 'p1', 15]].forEach((x, i) => log.push({ id: 'n' + i, c: x[0], w: x[1], d: day(0), t: '08:' + p2(10 + i * 9), m: x[2], u: 1 })); st.chores = { v: 2, on: true, people: [{ id: 'p1', name: 'Sam', c: 'indigo' }, { id: 'p2', name: 'Alex', c: 'ochre' }], log }; st.recipes = { on: true }; localStorage.setItem(K, JSON.stringify(st)); localStorage.setItem(K + ':wall-secs', JSON.stringify(['habits', 'tasks', 'chores', 'recipes'])); localStorage.setItem(K + ':chore-who', 'p1');",
+        "reload",
+        "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
+        "wait:800",
+        "click:[data-sec=chores]",
+        "wait:900"
+      ]
+    },
+    {
+      "file": "chores.png",
+      "size": "phone",
+      "settle": 1500,
+      "steps": [
+        "eval:const pad = n => String(n).padStart(2, '0'); const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); const ago = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return key(d); }; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const habits = [ { id: 'h1', name: 'Move', emoji: '🏃', glaze: 'moss', cat: 'c-body', rate: 0.86 }, { id: 'h2', name: 'Read', emoji: '📖', glaze: 'indigo', cat: 'c-mind', rate: 0.78 }, { id: 'h3', name: 'Water', emoji: '💧', glaze: 'sea', cat: 'c-body', rate: 0.93 }, { id: 'h4', name: 'Stretch', emoji: '🧘', glaze: 'teal', cat: 'c-body', rate: 0.7 }, { id: 'h5', name: 'Journal', emoji: '✍️', glaze: 'plum', cat: 'c-mind', rate: 0.64 } ]; const log = {}; for (let n = 110; n >= 1; n--) { if (n >= 24 && n <= 27) continue; const day = ago(n), done = habits.filter(h => n < 9 ? (h.id !== 'h5' || n % 3) : rnd() < h.rate).map(h => h.id); if (done.length) log[day] = done; } log[ago(0)] = ['h1', 'h3']; const tasks = [ { id: 't1', text: 'Reply to the landlord', mins: 10, day: ago(0), done: true, doneAt: ago(0) + 'T09:40' }, { id: 't2', text: 'Draft the trip budget', mins: 25, day: ago(0), done: false, doneAt: null }, { id: 't3', text: 'Book the dentist', mins: 5, day: ago(0), done: false, doneAt: null }, { id: 't4', text: 'Sort the photo backlog', mins: 45, day: ago(0), done: false, doneAt: null } ]; const sessions = [{ id: 's1', taskId: 't1', text: 'Reply to the landlord', day: ago(0), at: '09:30', spent: 610, done: true }]; const state = { v: 4, categories: [{ id: 'c-body', name: 'Body' }, { id: 'c-mind', name: 'Mind' }], habits: habits.map(h => ({ id: h.id, name: h.name, emoji: h.emoji, glaze: h.glaze, created: ago(110), cat: h.cat, retired: null })), grouped: false, spans: [{ id: 'sp1', kind: 'away', from: ago(27), to: ago(24), reason: 'Lisbon', habits: null }], tasks, sessions, scene: 'plant', log, reminder: { on: false, times: [] }, sound: false, notify: false, layouts: [{ mode: 'auto', cols: 0, rows: 0, cells: [], size: 1, id: 'l1', name: 'Layout 1' }], savedAt: Date.now() }; localStorage.setItem('day-rings-v1', JSON.stringify(state)); localStorage.setItem('day-rings-v1:nudged', '1');",
+        "eval:const K = 'day-rings-v1', st = JSON.parse(localStorage.getItem(K)); const p2 = n => String(n).padStart(2, '0'); const day = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }; let q = 11; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647; const jobs = [['coffee', 5, 0.5], ['dw-empty', 10, 0.7], ['dw-load', 10, 0.75], ['counters', 5, 0.7], ['dinner', 45, 0.8], ['v-living', 15, 0.4], ['v-wash', 5, 0.3], ['toilet', 15, 0.15], ['bath', 20, 0.12], ['trash', 10, 0.35]]; const log = []; for (let n = 55; n >= 1; n--) jobs.forEach((j, i) => { if (rn() < j[2]) log.push({ id: 'e' + n + '-' + i, c: j[0], w: rn() < 0.52 ? 'p1' : 'p2', d: day(n), t: p2(8 + i) + ':15', m: j[1], u: 1 }); }); [['dw-empty', 'p1', 10], ['counters', 'p2', 5], ['v-living', 'p1', 15]].forEach((x, i) => log.push({ id: 'n' + i, c: x[0], w: x[1], d: day(0), t: '08:' + p2(10 + i * 9), m: x[2], u: 1 })); st.chores = { v: 2, on: true, people: [{ id: 'p1', name: 'Sam', c: 'indigo' }, { id: 'p2', name: 'Alex', c: 'ochre' }], log }; st.recipes = { on: true }; localStorage.setItem(K, JSON.stringify(st)); localStorage.setItem(K + ':wall-secs', JSON.stringify(['habits', 'tasks', 'chores', 'recipes'])); localStorage.setItem(K + ':chore-who', 'p1');",
+        "reload",
+        "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
+        "wait:800",
+        "click:[data-sec=chores]",
+        "wait:900"
+      ]
+    },
+    {
+      "file": "tally.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "settle": 1500,
+      "steps": [
+        "eval:const pad = n => String(n).padStart(2, '0'); const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); const ago = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return key(d); }; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const habits = [ { id: 'h1', name: 'Move', emoji: '🏃', glaze: 'moss', cat: 'c-body', rate: 0.86 }, { id: 'h2', name: 'Read', emoji: '📖', glaze: 'indigo', cat: 'c-mind', rate: 0.78 }, { id: 'h3', name: 'Water', emoji: '💧', glaze: 'sea', cat: 'c-body', rate: 0.93 }, { id: 'h4', name: 'Stretch', emoji: '🧘', glaze: 'teal', cat: 'c-body', rate: 0.7 }, { id: 'h5', name: 'Journal', emoji: '✍️', glaze: 'plum', cat: 'c-mind', rate: 0.64 } ]; const log = {}; for (let n = 110; n >= 1; n--) { if (n >= 24 && n <= 27) continue; const day = ago(n), done = habits.filter(h => n < 9 ? (h.id !== 'h5' || n % 3) : rnd() < h.rate).map(h => h.id); if (done.length) log[day] = done; } log[ago(0)] = ['h1', 'h3']; const tasks = [ { id: 't1', text: 'Reply to the landlord', mins: 10, day: ago(0), done: true, doneAt: ago(0) + 'T09:40' }, { id: 't2', text: 'Draft the trip budget', mins: 25, day: ago(0), done: false, doneAt: null }, { id: 't3', text: 'Book the dentist', mins: 5, day: ago(0), done: false, doneAt: null }, { id: 't4', text: 'Sort the photo backlog', mins: 45, day: ago(0), done: false, doneAt: null } ]; const sessions = [{ id: 's1', taskId: 't1', text: 'Reply to the landlord', day: ago(0), at: '09:30', spent: 610, done: true }]; const state = { v: 4, categories: [{ id: 'c-body', name: 'Body' }, { id: 'c-mind', name: 'Mind' }], habits: habits.map(h => ({ id: h.id, name: h.name, emoji: h.emoji, glaze: h.glaze, created: ago(110), cat: h.cat, retired: null })), grouped: false, spans: [{ id: 'sp1', kind: 'away', from: ago(27), to: ago(24), reason: 'Lisbon', habits: null }], tasks, sessions, scene: 'plant', log, reminder: { on: false, times: [] }, sound: false, notify: false, layouts: [{ mode: 'auto', cols: 0, rows: 0, cells: [], size: 1, id: 'l1', name: 'Layout 1' }], savedAt: Date.now() }; localStorage.setItem('day-rings-v1', JSON.stringify(state)); localStorage.setItem('day-rings-v1:nudged', '1');",
+        "eval:const K = 'day-rings-v1', st = JSON.parse(localStorage.getItem(K)); const p2 = n => String(n).padStart(2, '0'); const day = n => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }; let q = 11; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647; const jobs = [['coffee', 5, 0.5], ['dw-empty', 10, 0.7], ['dw-load', 10, 0.75], ['counters', 5, 0.7], ['dinner', 45, 0.8], ['v-living', 15, 0.4], ['v-wash', 5, 0.3], ['toilet', 15, 0.15], ['bath', 20, 0.12], ['trash', 10, 0.35]]; const log = []; for (let n = 55; n >= 1; n--) jobs.forEach((j, i) => { if (rn() < j[2]) log.push({ id: 'e' + n + '-' + i, c: j[0], w: rn() < 0.52 ? 'p1' : 'p2', d: day(n), t: p2(8 + i) + ':15', m: j[1], u: 1 }); }); [['dw-empty', 'p1', 10], ['counters', 'p2', 5], ['v-living', 'p1', 15]].forEach((x, i) => log.push({ id: 'n' + i, c: x[0], w: x[1], d: day(0), t: '08:' + p2(10 + i * 9), m: x[2], u: 1 })); st.chores = { v: 2, on: true, people: [{ id: 'p1', name: 'Sam', c: 'indigo' }, { id: 'p2', name: 'Alex', c: 'ochre' }], log }; st.recipes = { on: true }; localStorage.setItem(K, JSON.stringify(st)); localStorage.setItem(K + ':wall-secs', JSON.stringify(['habits', 'tasks', 'chores', 'recipes'])); localStorage.setItem(K + ':chore-who', 'p1');",
+        "reload",
+        "eval:if(!matchMedia('(prefers-color-scheme: dark)').matches) document.getElementById('btn-theme').click()",
+        "wait:800",
+        "click:[data-sec=chores]",
+        "click:[data-cv=tally]",
+        "wait:900"
+      ]
     }
   ]
 }

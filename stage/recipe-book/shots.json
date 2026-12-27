@@ -1,0 +1,95 @@
+{
+  "url": "https://jkw2lo.github.io/recipe_book/",
+  "note": "Recipe Book's pictures on its project page. Made with the launchpad's tools/shoot.mjs.",
+  "shots": [
+    {
+      "file": "recipe.jpg",
+      "steps": [
+        "click:.card[data-id=chocchipcookies-asassyspoon]"
+      ]
+    },
+    {
+      "file": "search.jpg",
+      "steps": [
+        "eval:const q = document.querySelector('input[type=search]'); q.value = 'chicken'; q.dispatchEvent(new Event('input', { bubbles: true }));"
+      ]
+    },
+    {
+      "file": "tonkatsu.jpg",
+      "steps": [
+        "click:.card[data-id=tonkatsu-justonecookbook]"
+      ]
+    },
+    {
+      "file": "steps.png",
+      "size": [
+        1100,
+        1600
+      ],
+      "scale": 2,
+      "steps": [
+        "click:.card[data-id=tonkatsu-justonecookbook]",
+        "click:#mode [data-m=eff]"
+      ],
+      "clip": "#view-eff",
+      "pad": 12,
+      "maxHeight": 430
+    },
+    {
+      "file": "tablet.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "steps": [
+        "eval:store.tablet = true; save(); updateLayout();"
+      ]
+    },
+    {
+      "file": "menu-cook.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "steps": [
+        "eval:const m = newMenu(); m.title = 'Saturday dinner'; m.items = ['tonkatsu-justonecookbook', 'zarusoba-justonecookbook', 'macaronisalad-mykoreankitchen', 'matchacookies-justonecookbook'].map(id => ({ id, course: guessCourse(RECIPES.find(r => r.id === id)) })); store.menus = [m]; store.menuId = m.id; store.menuView = 'chart'; store.tablet = true; updateLayout(); const { dishes, plan } = menuPlan(m); m.done = plan.items.slice(0, 9).map(t => stepKey(dishes, t)); save(); openMenu('cook');"
+      ]
+    },
+    {
+      "file": "menu-columns.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "steps": [
+        "eval:const m = newMenu(); m.title = 'Saturday dinner'; m.items = ['tonkatsu-justonecookbook', 'zarusoba-justonecookbook', 'macaronisalad-mykoreankitchen', 'matchacookies-justonecookbook'].map(id => ({ id, course: guessCourse(RECIPES.find(r => r.id === id)) })); store.menus = [m]; store.menuId = m.id; store.menuView = 'chart'; store.tablet = true; updateLayout(); const { dishes, plan } = menuPlan(m); m.done = plan.items.slice(0, 26).map(t => stepKey(dishes, t)); save(); openMenu('cook');",
+        "eval:const g = document.querySelector('.gantt'); scrollTo(0, g.getBoundingClientRect().top + scrollY - 100);"
+      ]
+    },
+    {
+      "file": "menu-ingredients.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "steps": [
+        "eval:const m = newMenu(); m.title = 'Saturday dinner'; m.items = ['tonkatsu-justonecookbook', 'zarusoba-justonecookbook', 'macaronisalad-mykoreankitchen', 'matchacookies-justonecookbook'].map(id => ({ id, course: guessCourse(RECIPES.find(r => r.id === id)) })); store.menus = [m]; store.menuId = m.id; store.menuView = 'chart'; store.tablet = true; updateLayout(); save(); openMenu('ings');"
+      ]
+    },
+    {
+      "file": "menu-card.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "steps": [
+        "eval:const m = newMenu(); m.title = 'Saturday dinner'; m.items = ['tonkatsu-justonecookbook', 'zarusoba-justonecookbook', 'macaronisalad-mykoreankitchen', 'matchacookies-justonecookbook'].map(id => ({ id, course: guessCourse(RECIPES.find(r => r.id === id)) })); store.menus = [m]; store.menuId = m.id; store.menuView = 'chart'; m.look = 'night'; store.tablet = true; updateLayout(); save(); openMenu('card');"
+      ]
+    }
+  ]
+}
