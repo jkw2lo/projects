@@ -590,7 +590,7 @@ Recipes without the fluff and searching. Recipes from any site, without the ads 
 - App: https://jkw2lo.github.io/recipe_book/
 - Source: https://github.com/jkw2lo/recipe_book
 - On the portfolio: https://jkw2lo.github.io/projects/#recipe-book
-- In numbers: 38 recipes, from 20+ sites; 2 recipe views to follow: normal and efficient; 3 times estimates: hands-on, waiting, cooking
+- In numbers: 39 recipes, from 20+ sites; 2 recipe views to follow: normal and efficient; 3 times estimates: hands-on, waiting, cooking
 
 Features:
 
