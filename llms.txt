@@ -12,10 +12,10 @@ Designed and built by Jennifer Lo, applied AI and analytics leader. There are 24
 
 - **Writers Blocks:** Optional, and off by default: with the writer's own Anthropic API key, Claude gives feedback on structure and flow, suggests line edits, checks the whole story and helps brainstorm. It's prompted to coach rather than take over the writer's voice.
 - **Value Maxxing:** Claude researches the market and writes the report, in separate research and formatting steps, with the results checked against a JSON schema. Copy-paste prompts do the same in any AI chat. The public demo is read-only.
-- **Callback:** Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring.
 - **Shop OS:** Optional: with an Anthropic API key, Claude searches the web for trending drinks the shop could make, and reads four weeks of records (with no staff names) for patterns the rule-based alerts miss. Without a key, it hands over a ready-made prompt instead.
 - **Background Studio:** A choice of four open-source AI models (IS-Net, BiRefNet Lite, BiRefNet and U²-Net) cuts pictures out of their backgrounds, and a fifth, CLIP, suggests categories and finds pictures from a description. All of it runs offline on the Mac.
 - **Trip Planner:** Claude writes itineraries around your dates and tastes, fills gaps, writes guides for cities it doesn't have, reads bookings and gives the finished trip a second look.
+- **Callback:** Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring.
 - **Magpie:** Optional: with the user's own Anthropic API key, Claude reads each saved page and fills in the title, price, a short summary and the specs that matter for that kind of thing.
 
 ## Featured projects
@@ -246,55 +246,54 @@ How it's built: One self-contained HTML file that runs as a Claude artifact: it 
 
 ## More projects
 
-### Callback
+### Browser Buddy
 
-A job hunt, all in one place. A job board and Chrome extension that show how well a posting fits you, then fill in the application.
+A calmer and tidier web experience. A Chrome extension that hides ads and pop-ups, YouTube focus mode, and pinned tabs always one click away.
 
-- Why it exists: Every application asks for the same things, and postings disappear.
-- Area: Planning
-- How it uses AI: Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring.
-- App: https://jkw2lo.github.io/callback/
-- About the demo: The demo is a board of made-up jobs. You can also start fresh and use it for your own.
-- Source: https://github.com/jkw2lo/callback
-- On the portfolio: https://jkw2lo.github.io/projects/#callback
-- In numbers: 15 application systems it can fill in; 208 skills and tools it knows by other names; 0 applications sent without you
+- Why it exists: Ads on every page, the same site open in five tabs, and YouTube searches that turn into an hour.
+- Area: Home
+- Runs as: A Chrome extension, not in the Web Store: add it yourself in two minutes
+- Source: https://github.com/jkw2lo/browser-buddy
+- On the portfolio: https://jkw2lo.github.io/projects/#browser-buddy
+- In numbers: 4 YouTube results at a time, no endless feed; 5 themes, from soft pink to Retro; 8 unique features in one extension
 
 Features:
 
-- **How well it fits:** Open a posting and a side panel checks every line against your saved work history: a fit, partly there, or a gap. It matches what the words mean, so a rollout at your last job counts when a posting asks for change management.
-  - Each match quotes the part of your history that shows it
-  - Close counts as close: Tableau experience helps when they ask for Looker
-  - Pay, level, location and visa sponsorship are checked as well
-- **Forms, filled in:** On the application, one click fills every field it has a clear answer for. Then it lists what it put in and what's left for you, so you check it over and press submit yourself.
-  - Works on 15 application systems, including Greenhouse, Lever, Ashby and Workday, even forms with several steps
-  - Self-identification questions start blank and are never guessed
-  - Answer something yourself and it offers to remember it for next time
-- **Saved once it's sent:** When the site confirms your application, the job goes on your board under Applied by itself, with the posting and how well it fit. A note on the page says so, with an Undo.
-  - A Submit the site turns down doesn't count
-  - If the site doesn't say, it asks whether it went through
-  - If you'd already saved the job, it just moves along
-- **Jobs you've seen:** In a list of openings, the ones you've come across before are tagged: seen, opened, or where they stand on your board. After a new search or filter, what's new stands out.
-  - Works on the big job portals, and on company careers pages if you switch it on
-  - The same job is recognized wherever it's linked from
-  - Kept in your browser, and forgotten 30 days after you last saw it
-- **One board:** Every job, from Saved to Offer. Right-click a posting to add it, and the full description stays with it after the posting comes down.
-  - Follow-up dates, notes and which resume you sent
-  - Once an application has been quiet for 30 days, it offers to archive it
-  - Works without an account; sign in to keep it on every device
-- **Set up from your resume:** Paste your resume and it sorts out your jobs, schools and skills for you to check. Seven short steps, and any of them can wait.
-  - Read in your browser and sent nowhere
-  - Ends on what's ready and what's still worth adding
+- **Ads, hidden:** Known ad networks are blocked before they load, and the slots they leave become a quiet note from the rabbit, a soft blank, or nothing at all. Google's sponsored results move below the real ones, folded away.
+  - Four styles: a note, a soft blank, gone entirely, or Seasons, where each hidden ad sends a few petals, leaves or snowflakes drifting down
+  - The number on the toolbar rabbit counts what it blocked on that page
+  - If a site looks wrong, pause Browser Buddy there from the toolbar
+- **Pinned apps, one tab each:** A small stack of your everyday apps sits on the edge of every page: Messenger, WhatsApp, YouTube, Gmail or anything you add. Click one to jump to its tab, in whatever window it's in. Open a site you already have open and you're taken back to that tab instead of starting another, so the tab strip stays short and tidy.
+  - Faded means not open yet; a badge shows unread counts; ⌥1 to ⌥4 jump from the keyboard
+  - Bring here moves every app tab from other windows into the one you're in, still pinned and without reloading
+  - Icons come as each site's logo, flat circles or thin line symbols, in three sizes
+- **Pop-ups, tucked away:** Cookie banners, newsletter boxes, log-in walls and “turn off your ad blocker” messages slide into a small dock at the side instead of covering the page, and the page scrolls again.
+  - Reddit's log-in prompts are caught too, and Log In still opens when you click it yourself
+  - Show brings one back, for the times it was a dialog you wanted; or block them outright
+  - New windows a page tries to open without a click are cancelled
+- **YouTube Focus:** For when you open YouTube to find one thing and end up scrolling. Its home page and search results become one calm screen: a plain search bar with your own category shortcuts, and four results at a time, with no recommendations, Shorts or sponsored videos.
+  - A video roulette deals a few random picks, with only so many spins an hour
+  - Videos you've watched or skipped stay out of roulette and your categories; a search you type still shows everything
+  - Search today, this week, this month or this year, with up to five sets of results
+- **A clean player:** Videos play on a calm page with only the player and a slim bar: back to Focus, save, or never show this channel again. No description, no Up next, and comments only if you ask for them. When the video ends, a 10-second ring takes you back to search.
+  - Comments open in a panel beside the video, without the recommendations; or turn them off altogether
+  - It's YouTube's own player, so every video works, even ones that block embedding
+  - YouTube ads are stripped out before the video starts, and any that slip through are fast-forwarded
+- **Your time:** See where your browsing time goes, with YouTube split into Shorts, watching and browsing. Set gentle daily limits, and time reminders like bedtime that show a full-screen clock.
+  - Five weeks kept, only on this computer
+  - Each snooze is shorter than the last
+  - Dismissing takes a small challenge you pick: hold, type a phrase, wait, or a quick sum
 
-How it's built: A static page and a Manifest V3 extension, in plain JavaScript with no build step. The two talk through one small script, and your info stays in the extension's own storage until you fill a form with it or ask Claude for a closer read.
+How it's built: A Manifest V3 Chrome extension in plain JavaScript, with no build step and no servers of its own. Nothing leaves your computer except the requests a feature needs.
 
-- Requirements are matched on 208 skills and tools, each with the other ways people say it
-- It types into forms the way a person would, so pages built with React notice
-- Tests drive the real extension in a real browser, on copies of each portal's quirks
-- Runs on: Any browser; the extension needs Chrome
+- Ad networks are blocked with declarativeNetRequest rules, before a request leaves the browser
+- On YouTube it removes the ad list from the player's data before the video starts
+- Test pages in dev/ run each script without installing the extension
+- Runs on: Chrome, Edge, Brave and Arc
 - Built with: Plain JavaScript, Manifest V3
-- Saves to: Your browser, with optional sync
-- Tests: Over 540 checks
-- Code: About 7,900 lines
+- Saves to: Your Chrome profile
+- Installs: From a ZIP, in about two minutes
+- Code: About 10,100 lines
 
 ### Shop OS
 
@@ -348,55 +347,6 @@ How it's built: A full-stack app with a real database, plus an offline edition t
 - Languages: English and Simplified Chinese
 - Offline: Yes, in the offline edition
 - Code: About 43,000 lines
-
-### Browser Buddy
-
-A calmer and tidier web experience. A Chrome extension that hides ads and pop-ups, YouTube focus mode, and pinned tabs always one click away.
-
-- Why it exists: Ads on every page, the same site open in five tabs, and YouTube searches that turn into an hour.
-- Area: Home
-- Runs as: A Chrome extension, not in the Web Store: add it yourself in two minutes
-- Source: https://github.com/jkw2lo/browser-buddy
-- On the portfolio: https://jkw2lo.github.io/projects/#browser-buddy
-- In numbers: 4 YouTube results at a time, no endless feed; 5 themes, from soft pink to Retro; 8 unique features in one extension
-
-Features:
-
-- **Ads, hidden:** Known ad networks are blocked before they load, and the slots they leave become a quiet note from the rabbit, a soft blank, or nothing at all. Google's sponsored results move below the real ones, folded away.
-  - Four styles: a note, a soft blank, gone entirely, or Seasons, where each hidden ad sends a few petals, leaves or snowflakes drifting down
-  - The number on the toolbar rabbit counts what it blocked on that page
-  - If a site looks wrong, pause Browser Buddy there from the toolbar
-- **Pinned apps, one tab each:** A small stack of your everyday apps sits on the edge of every page: Messenger, WhatsApp, YouTube, Gmail or anything you add. Click one to jump to its tab, in whatever window it's in. Open a site you already have open and you're taken back to that tab instead of starting another, so the tab strip stays short and tidy.
-  - Faded means not open yet; a badge shows unread counts; ⌥1 to ⌥4 jump from the keyboard
-  - Bring here moves every app tab from other windows into the one you're in, still pinned and without reloading
-  - Icons come as each site's logo, flat circles or thin line symbols, in three sizes
-- **Pop-ups, tucked away:** Cookie banners, newsletter boxes, log-in walls and “turn off your ad blocker” messages slide into a small dock at the side instead of covering the page, and the page scrolls again.
-  - Reddit's log-in prompts are caught too, and Log In still opens when you click it yourself
-  - Show brings one back, for the times it was a dialog you wanted; or block them outright
-  - New windows a page tries to open without a click are cancelled
-- **YouTube Focus:** For when you open YouTube to find one thing and end up scrolling. Its home page and search results become one calm screen: a plain search bar with your own category shortcuts, and four results at a time, with no recommendations, Shorts or sponsored videos.
-  - A video roulette deals a few random picks, with only so many spins an hour
-  - Videos you've watched or skipped stay out of roulette and your categories; a search you type still shows everything
-  - Search today, this week, this month or this year, with up to five sets of results
-- **A clean player:** Videos play on a calm page with only the player and a slim bar: back to Focus, save, or never show this channel again. No description, no Up next, and comments only if you ask for them. When the video ends, a 10-second ring takes you back to search.
-  - Comments open in a panel beside the video, without the recommendations; or turn them off altogether
-  - It's YouTube's own player, so every video works, even ones that block embedding
-  - YouTube ads are stripped out before the video starts, and any that slip through are fast-forwarded
-- **Your time:** See where your browsing time goes, with YouTube split into Shorts, watching and browsing. Set gentle daily limits, and time reminders like bedtime that show a full-screen clock.
-  - Five weeks kept, only on this computer
-  - Each snooze is shorter than the last
-  - Dismissing takes a small challenge you pick: hold, type a phrase, wait, or a quick sum
-
-How it's built: A Manifest V3 Chrome extension in plain JavaScript, with no build step and no servers of its own. Nothing leaves your computer except the requests a feature needs.
-
-- Ad networks are blocked with declarativeNetRequest rules, before a request leaves the browser
-- On YouTube it removes the ad list from the player's data before the video starts
-- Test pages in dev/ run each script without installing the extension
-- Runs on: Chrome, Edge, Brave and Arc
-- Built with: Plain JavaScript, Manifest V3
-- Saves to: Your Chrome profile
-- Installs: From a ZIP, in about two minutes
-- Code: About 10,100 lines
 
 ### Groundwork
 
@@ -802,6 +752,56 @@ How it's built: One HTML file that packs overlapping plans into lanes, so a clas
 - Saves to: The browser
 - Exports: CSV and print
 - Code: About 1,900 lines
+
+### Callback
+
+A job hunt, all in one place. A job board and Chrome extension that show how well a posting fits you, then fill in the application.
+
+- Why it exists: Every application asks for the same things, and postings disappear.
+- Area: Planning
+- How it uses AI: Optional: with your own Anthropic API key, Claude reads a posting line by line against your work history, and can look the company up on the web. Your contact details are never sent. Without a key, a built-in matcher does the scoring.
+- App: https://jkw2lo.github.io/callback/
+- About the demo: The demo is a board of made-up jobs. You can also start fresh and use it for your own.
+- Source: https://github.com/jkw2lo/callback
+- On the portfolio: https://jkw2lo.github.io/projects/#callback
+- In numbers: 15 application systems it can fill in; 208 skills and tools it knows by other names; 0 applications sent without you
+
+Features:
+
+- **How well it fits:** Open a posting and a side panel checks every line against your saved work history: a fit, partly there, or a gap. It matches what the words mean, so a rollout at your last job counts when a posting asks for change management.
+  - Each match quotes the part of your history that shows it
+  - Close counts as close: Tableau experience helps when they ask for Looker
+  - Pay, level, location and visa sponsorship are checked as well
+- **Forms, filled in:** On the application, one click fills every field it has a clear answer for. Then it lists what it put in and what's left for you, so you check it over and press submit yourself.
+  - Works on 15 application systems, including Greenhouse, Lever, Ashby and Workday, even forms with several steps
+  - Self-identification questions start blank and are never guessed
+  - Answer something yourself and it offers to remember it for next time
+- **Saved once it's sent:** When the site confirms your application, the job goes on your board under Applied by itself, with the posting and how well it fit. A note on the page says so, with an Undo.
+  - A Submit the site turns down doesn't count
+  - If the site doesn't say, it asks whether it went through
+  - If you'd already saved the job, it just moves along
+- **Jobs you've seen:** In a list of openings, the ones you've come across before are tagged: seen, opened, or where they stand on your board. After a new search or filter, what's new stands out.
+  - Works on the big job portals, and on company careers pages if you switch it on
+  - The same job is recognized wherever it's linked from
+  - Kept in your browser, and forgotten 30 days after you last saw it
+- **One board:** Every job, from Saved to Offer. Right-click a posting to add it, and the full description stays with it after the posting comes down.
+  - Follow-up dates, notes and which resume you sent
+  - Once an application has been quiet for 30 days, it offers to archive it
+  - Works without an account; sign in to keep it on every device
+- **Set up from your resume:** Paste your resume and it sorts out your jobs, schools and skills for you to check. Seven short steps, and any of them can wait.
+  - Read in your browser and sent nowhere
+  - Ends on what's ready and what's still worth adding
+
+How it's built: A static page and a Manifest V3 extension, in plain JavaScript with no build step. The two talk through one small script, and your info stays in the extension's own storage until you fill a form with it or ask Claude for a closer read.
+
+- Requirements are matched on 208 skills and tools, each with the other ways people say it
+- It types into forms the way a person would, so pages built with React notice
+- Tests drive the real extension in a real browser, on copies of each portal's quirks
+- Runs on: Any browser; the extension needs Chrome
+- Built with: Plain JavaScript, Manifest V3
+- Saves to: Your browser, with optional sync
+- Tests: Over 540 checks
+- Code: About 7,900 lines
 
 ### Loose Leaf Notes
 
