@@ -598,6 +598,10 @@ Features:
   - Similar prep is grouped, so the chopping for several dishes happens together
   - The current step stays put, with what's cooking meanwhile beside it
   - Running late? One tap re-times the rest
+- **One step at a time, full screen:** Press Start cooking and the recipe fills the screen, one step at a time in large type. Each step counts down and moves on by itself, with extra time to read it and fetch things.
+  - The recipe's notes come first, as warnings, so you don't find them too late
+  - Tap to pause, or scroll down when you're done early
+  - Baking and resting timers wait for you to start them, and you can get ahead while they run
 - **One list to get everything out:** Everything the menu needs, added up across the dishes and sorted by where it's kept.
   - Each dish's share sits beside the total
   - Tick things off as you find them
@@ -611,10 +615,6 @@ Features:
   - No scrolling back up to check how much flour
   - Split into parts (sauce, breading, frying), in the order you make them
   - Full view keeps the source's complete instructions
-- **Fits your kitchen, and your counter:** Change the servings or pan size and every amount recalculates. Tablet mode puts the filters first, with bigger buttons for floury hands.
-  - US or metric, in kitchen fractions like 1/2 cup, not 0.5
-  - Tap a step's time to start a countdown, several at once
-  - Four text sizes, and cook mode keeps the screen awake
 
 How it's built: One HTML file that works offline by double-clicking it, recipes and all.
 
@@ -625,7 +625,7 @@ How it's built: One HTML file that works offline by double-clicking it, recipes 
 - Built with: One HTML file, no framework
 - Saves to: The browser
 - Offline: Yes
-- Code: About 7,100 lines
+- Code: About 7,600 lines
 
 ### Awl & Gusset
 
