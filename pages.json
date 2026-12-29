@@ -1127,6 +1127,10 @@
         "alt": "Cooking a four-dish menu: the current step with its amounts, and what's going on meanwhile beside it"
       },
       {
+        "src": "stage/recipe-book/cook-timer.jpg",
+        "alt": "Cooking oxtail stew, step 1 of 9: the instruction in large type, its amounts, a reminder to heat the oven, and the 20-minute roasting timer running"
+      },
+      {
         "src": "stage/recipe-book/recipe.jpg",
         "alt": "Chewy chocolate chip cookies: the real times, then the ingredients, beside the recipe list and its cuisine and type filters"
       },
@@ -1161,7 +1165,7 @@
         ],
         [
           "Code",
-          "About 7,100 lines"
+          "About 7,600 lines"
         ]
       ]
     },
@@ -1182,6 +1186,25 @@
           {
             "src": "stage/recipe-book/menu-cook.jpg",
             "alt": "The current step, mixing the salad dressing, with the pasta boiling and the cookie dough chilling meanwhile"
+          }
+        ]
+      },
+      {
+        "title": "One step at a time, full screen",
+        "text": "Press Start cooking and the recipe fills the screen, one step at a time in large type. Each step counts down and moves on by itself, with extra time to read it and fetch things.",
+        "details": [
+          "The recipe's notes come first, as warnings, so you don't find them too late",
+          "Tap to pause, or scroll down when you're done early",
+          "Baking and resting timers wait for you to start them, and you can get ahead while they run"
+        ],
+        "media": [
+          {
+            "src": "stage/recipe-book/cook-timer.jpg",
+            "alt": "Cooking oxtail stew, step 1 of 9: the instruction in large type, its amounts, a reminder to heat the oven, and the 20-minute roasting timer running"
+          },
+          {
+            "src": "stage/recipe-book/cook-notes.jpg",
+            "alt": "Before you start: tonkatsu's four notes, each with an × to stop showing it"
           }
         ]
       },

@@ -90,6 +90,28 @@
       "steps": [
         "eval:const m = newMenu(); m.title = 'Saturday dinner'; m.items = ['tonkatsu-justonecookbook', 'zarusoba-justonecookbook', 'macaronisalad-mykoreankitchen', 'matchacookies-justonecookbook'].map(id => ({ id, course: guessCourse(RECIPES.find(r => r.id === id)) })); store.menus = [m]; store.menuId = m.id; store.menuView = 'chart'; m.look = 'night'; store.tablet = true; updateLayout(); save(); openMenu('card');"
       ]
+    },
+    {
+      "file": "cook-notes.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "steps": [
+        "eval:store.tablet = true; store.followSeen = true; updateLayout(); openFollow(RECIPES.find(r => r.id === 'tonkatsu-justonecookbook'));"
+      ]
+    },
+    {
+      "file": "cook-timer.jpg",
+      "size": [
+        1180,
+        820
+      ],
+      "scale": 1.5,
+      "steps": [
+        "eval:store.tablet = true; store.followSeen = true; updateLayout(); openFollow(RECIPES.find(r => r.id === 'oxtailstew-jamieoliver')); fwGo(fw.list.findIndex(x => x.k === 'step' && /^Season and oil/.test(x.s.text))); document.querySelector('[data-fw=start]')?.click();"
+      ]
     }
   ]
 }
