@@ -49,7 +49,7 @@
       "title": "Pop-ups, tucked away",
       "text": "Cookie banners, log-in walls and ad-blocker messages slide into a side dock, off the page.",
       "details": [
-        "Show brings one back if you wanted it",
+        "Country, age and terms questions stay put, so no page gets stuck",
         "Windows opened without a click are cancelled"
       ],
       "screen": {
@@ -62,7 +62,7 @@
       "text": "YouTube's home and search become one calm screen: a search bar and four results at a time.",
       "details": [
         "Or a video roulette that skips what you've already watched",
-        "Videos play without Up next; comments open beside them if you ask"
+        "Videos play alone on the page; comments open beside them if you ask"
       ],
       "screen": {
         "src": "ytsearch.jpg",

@@ -269,14 +269,14 @@ Features:
   - Icons come as each site's logo, flat circles or thin line symbols, in three sizes
 - **Pop-ups, tucked away:** Cookie banners, newsletter boxes, log-in walls and “turn off your ad blocker” messages slide into a small dock at the side instead of covering the page, and the page scrolls again.
   - Reddit's log-in prompts are caught too, and Log In still opens when you click it yourself
-  - Show brings one back, for the times it was a dialog you wanted; or block them outright
-  - New windows a page tries to open without a click are cancelled
+  - Questions a site needs answered, like your country, your age or its terms, stay on the page
+  - Show brings one back if you wanted it, and new windows opened without a click are cancelled
 - **YouTube Focus:** For when you open YouTube to find one thing and end up scrolling. Its home page and search results become one calm screen: a plain search bar with your own category shortcuts, and four results at a time, with no recommendations, Shorts or sponsored videos.
-  - A video roulette deals a few random picks, with only so many spins an hour
-  - Videos you've watched or skipped stay out of roulette and your categories; a search you type still shows everything
-  - Search today, this week, this month or this year, with up to five sets of results
-- **A clean player:** Videos play on a calm page with only the player and a slim bar: back to Focus, save, or never show this channel again. No description, no Up next, and comments only if you ask for them. When the video ends, a 10-second ring takes you back to search.
-  - Comments open in a panel beside the video, without the recommendations; or turn them off altogether
+  - A video roulette deals a few picks you haven't seen, with only so many spins an hour; Watch later, Saved and Watched are one click away
+  - Extra focus is stricter: one video and then a rest, only your own lists, or a timed session
+  - Eight ready-made looks, or pick your own colors, fonts and sizes on a sample page
+- **A clean player:** Videos play alone on a calm page. Point just above one for its title and buttons to save it, watch it later or never show the channel again. No description, no Up next, and comments only if you ask for them. When the video ends, a 10-second ring takes you back to search.
+  - Comments open in the margin beside the video, or roll past by themselves like a stock ticker; or turn them off altogether
   - It's YouTube's own player, so every video works, even ones that block embedding
   - YouTube ads are stripped out before the video starts, and any that slip through are fast-forwarded
 - **Your time:** See where your browsing time goes, with YouTube split into Shorts, watching and browsing. Set gentle daily limits, and time reminders like bedtime that show a full-screen clock.
@@ -293,7 +293,7 @@ How it's built: A Manifest V3 Chrome extension in plain JavaScript, with no buil
 - Built with: Plain JavaScript, Manifest V3
 - Saves to: Your Chrome profile
 - Installs: From a ZIP, in about two minutes
-- Code: About 10,100 lines
+- Code: About 12,300 lines
 
 ### Shop OS
 
