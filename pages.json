@@ -1282,6 +1282,38 @@
       }
     ]
   },
+  "puzzle-table": {
+    "nerdy": {
+      "text": "Both games are written from scratch, down to the code that cuts the pieces and draws the pots in 3D.",
+      "details": [
+        "Every pot cracks differently, and each shard is a solid with the same broken edge as its neighbor",
+        "A lone piece won't click into the right spot: that would give the answer away, unless you turn on the picture underneath",
+        "The GIF is redrawn from your moves, so nothing big is stored as you play"
+      ],
+      "specs": [
+        [
+          "Runs on",
+          "Any modern browser"
+        ],
+        [
+          "Built with",
+          "Plain JavaScript, canvas and WebGL 2"
+        ],
+        [
+          "Saves to",
+          "The browser, with backup files"
+        ],
+        [
+          "Libraries",
+          "None"
+        ],
+        [
+          "Code",
+          "About 4,900 lines"
+        ]
+      ]
+    }
+  },
   "cha-chaan-teng-rush": {
     "slides": [
       {
