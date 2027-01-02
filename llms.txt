@@ -2,7 +2,7 @@
 
 > Precise, personalized, purpose-built projects. I design and build web apps for me to actually use or to learn from. Each one started with a problem or touchpoint, is intuitively designed with low-lift onboarding, and gets tested in my day-to-day.
 
-Designed and built by Jennifer Lo, applied AI and analytics leader. There are 24 projects here, and 7 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
+Designed and built by Jennifer Lo, applied AI and analytics leader. There are 25 projects here, and 7 of them use AI. This is a plain-text copy of https://jkw2lo.github.io/projects/.
 
 - Resume (PDF): https://jkw2lo.github.io/projects/resume.pdf
 - LinkedIn: https://linkedin.com/in/jenniferkwlo
@@ -396,6 +396,45 @@ How it's built: The whole app is one HTML file with no framework: habits, focus 
 - Saves to: The browser, or your account
 - Syncs with: Firebase sign-in and Firestore
 - Code: About 10,600 lines
+
+### Puzzle Table
+
+Jigsaws and broken pottery. Cut any picture into a jigsaw, or break a pot and mend it in 3D with gold.
+
+- Why it exists: A big jigsaw takes over the table for weeks.
+- Area: Games
+- App: https://jkw2lo.github.io/puzzle-table/
+- Source: https://github.com/jkw2lo/puzzle-table
+- On the portfolio: https://jkw2lo.github.io/projects/#puzzle-table
+- In numbers: 2,000 pieces in the biggest jigsaw; 34 figures hidden in the cut, from cat to whale; 200 shards in the most broken pot
+
+Features:
+
+- **Broken pots to mend:** Pick a pot and a glaze, watch it smash, then build it back up in 3D.
+  - Turn it, or tip it up to work underneath
+  - Joins fill with gold, silver or red lacquer
+  - Six shapes, and your own picture as a glaze
+- **Pieces shaped like things:** The unique cut has no rows, odd knobs and pieces shaped like figures.
+  - Or a classic cut, in rows with round knobs
+  - Sort pieces by shape, color or pattern
+  - Turn the pieces for a harder puzzle
+- **Design your own:** No picture? Mix your own colors, or pick a pattern that never ends.
+  - Choose the colors, where they start and how they run
+  - One long line, as tight and thick as you like
+- **Watch it come together:** Save a GIF of your finished jigsaw going together, piece by piece.
+  - Stats for every puzzle, and a shelf of finished ones
+  - Back up puzzles and pots to one file
+
+How it's built: Both games are written from scratch, down to the code that cuts the pieces and draws the pots in 3D.
+
+- Every pot cracks differently, and each shard is a solid with the same broken edge as its neighbor
+- A lone piece won't click into the right spot: that would give the answer away, unless you turn on the picture underneath
+- The GIF is redrawn from your moves, so nothing big is stored as you play
+- Runs on: Any modern browser
+- Built with: Plain JavaScript, canvas and WebGL 2
+- Saves to: The browser, with backup files
+- Libraries: None
+- Code: About 4,900 lines
 
 ### Background Studio
 
