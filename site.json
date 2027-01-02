@@ -10,7 +10,7 @@
 
   "featured": ["learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "value-maxxing"],
 
-  "showFirst": ["browser-buddy", "coffee-shop-os", "groundwork_habits_tasks", "background_studio", "trip_planner_v2", "recipe_book", "awl-gusset", "pyon_mart", "off-script", "ui_field_guide", "yearly_calendar", "callback", "loose_leaf_notes", "learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "value-maxxing"],
+  "showFirst": ["browser-buddy", "coffee-shop-os", "groundwork_habits_tasks", "puzzle-table", "background_studio", "trip_planner_v2", "recipe_book", "awl-gusset", "pyon_mart", "off-script", "ui_field_guide", "yearly_calendar", "callback", "loose_leaf_notes", "learn_japanese_nihongo_quest", "photobook_studio", "writers-blocks", "value-maxxing"],
 
   "timeline": false,
 
@@ -71,6 +71,7 @@
     { "repo": "groundwork_habits_tasks", "group": "planning" },
     { "repo": "recipe_book", "group": "home" },
     { "repo": "cha-chaan-teng-rush", "group": "games" },
+    { "repo": "puzzle-table", "group": "games" },
     { "repo": "pyon_mart", "group": "learning" },
     { "repo": "ui_field_guide", "group": "making" },
     { "repo": "yearly_calendar", "group": "planning" },
